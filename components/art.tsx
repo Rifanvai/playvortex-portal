@@ -1,0 +1,221 @@
+"use client";
+import Link from "next/link";
+import { Play, Flame, Sparkles, Crown } from "lucide-react";
+import type { Game } from "@/lib/games";
+
+/* Rich illustrated SVG cover art — original generic scenes per game type.
+   No copyrighted thumbnails, characters, or hotlinks. */
+
+function Scene({ game }: { game: Game }) {
+  const s = game.slug;
+  const common = (
+    <>
+      <circle cx="330" cy="52" r="70" fill="white" opacity=".14" />
+      <circle cx="52" cy="250" r="86" fill="black" opacity=".18" />
+      {Array.from({ length: 14 }).map((_, i) => (
+        <circle key={i} cx={(i * 67) % 400} cy={(i * 43) % 210} r={i % 3 === 0 ? 3 : 1.8} fill="white" opacity=".5" />
+      ))}
+      <path d="M0 252 Q110 214 210 244 T400 232 V300 H0Z" fill="black" opacity=".28" />
+    </>
+  );
+  let body: React.ReactNode = null;
+
+  if (s === "moto-x3m") body = (<>
+    <path d="M0 238 Q90 150 170 218 T400 190 V300 H0Z" fill="#2A1608" opacity=".55" />
+    <path d="M0 238 Q90 150 170 218 T400 190" fill="none" stroke="#FFD166" strokeWidth="7" strokeLinecap="round" />
+    <circle cx="150" cy="205" r="30" fill="none" stroke="#111827" strokeWidth="13" /><circle cx="150" cy="205" r="8" fill="#E5E7EB" />
+    <circle cx="262" cy="192" r="30" fill="none" stroke="#111827" strokeWidth="13" /><circle cx="262" cy="192" r="8" fill="#E5E7EB" />
+    <path d="M150 205 L205 150 L262 192 M205 150 L238 142 L262 192 M185 168 L232 168" stroke="#EF4444" strokeWidth="13" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="218" cy="96" r="19" fill="#FDE68A" /><path d="M218 114 L202 152 L232 146 L252 122" stroke="#1D4ED8" strokeWidth="15" fill="none" strokeLinecap="round" />
+    <path d="M198 82 Q224 66 240 88 L218 96Z" fill="#111827" />
+  </>);
+  else if (["drift-boss", "smash-karts", "hexgl"].includes(s)) body = (<>
+    <path d="M40 300 L150 120 H250 L360 300Z" fill="#111827" opacity=".72" />
+    <path d="M200 300 L200 130" stroke="white" strokeWidth="8" strokeDasharray="26 22" opacity=".85" />
+    <path d="M92 232 Q110 184 168 178 L196 140 Q210 124 240 140 L268 178 Q326 186 318 232 L306 252 H104Z" fill={s === "drift-boss" ? "#2563EB" : "#EC4899"} />
+    <path d="M178 176 L202 146 H238 L262 176Z" fill="#BAE6FD" />
+    <circle cx="132" cy="252" r="24" fill="#0B1220" /><circle cx="132" cy="252" r="10" fill="#CBD5E1" />
+    <circle cx="284" cy="252" r="24" fill="#0B1220" /><circle cx="284" cy="252" r="10" fill="#CBD5E1" />
+    <rect x="112" y="208" width="34" height="14" rx="7" fill="#FDE68A" /><rect x="272" y="208" width="34" height="14" rx="7" fill="#FDE68A" />
+    <path d="M62 268 Q130 246 180 266 M230 266 Q300 244 348 264" stroke="white" strokeWidth="7" fill="none" opacity=".55" strokeLinecap="round" />
+  </>);
+  else if (game.category === "Shooting") body = (<>
+    <rect x="48" y="196" width="76" height="62" rx="8" fill="#92400E" /><rect x="282" y="188" width="84" height="70" rx="8" fill="#78350F" />
+    <path d="M48 196 L124 258 M124 196 L48 258 M282 188 L366 258 M366 188 L282 258" stroke="#F59E0B" strokeWidth="5" opacity=".7" />
+    <circle cx="202" cy="112" r="58" fill="none" stroke="#F8FAFC" strokeWidth="7" opacity=".92" />
+    <circle cx="202" cy="112" r="34" fill="none" stroke="#EF4444" strokeWidth="7" /><circle cx="202" cy="112" r="8" fill="#EF4444" />
+    <path d="M202 34 V76 M202 148 V190 M124 112 H166 M238 112 H280" stroke="#F8FAFC" strokeWidth="7" strokeLinecap="round" />
+    <ellipse cx="202" cy="252" rx="42" ry="34" fill="#FDE68A" /><path d="M168 238 Q202 214 238 238 L230 258 H176Z" fill="#38BDF8" />
+  </>);
+  else if (s === "2048") body = (<>
+    <rect x="92" y="42" width="216" height="216" rx="22" fill="#7C4A21" />
+    {[2,4,8,16,32,64,128,256,512].map((n,i)=>{const x=108+(i%3)*64,y=58+Math.floor(i/3)*64;const c=["#FDE68A","#FDBA74","#FB923C","#F97316","#EF4444","#EC4899","#A855F7","#6366F1","#06B6D4"][i];return <g key={n}><rect x={x} y={y} width="54" height="54" rx="12" fill={c}/><text x={x+27} y={y+35} textAnchor="middle" fontSize={n>99?17:21} fontWeight="900" fill="white">{n}</text></g>})}
+  </>);
+  else if (["falling-blocks","blockrain"].includes(s)) body = (<>
+    <rect x="118" y="34" width="164" height="232" rx="14" fill="#0B1220" opacity=".82"/>
+    {[[0,0,"#22D3EE"],[1,0,"#22D3EE"],[2,0,"#22D3EE"],[3,0,"#22D3EE"],[0,2,"#FACC15"],[1,2,"#FACC15"],[0,3,"#FACC15"],[1,3,"#FACC15"],[2,4,"#EC4899"],[3,4,"#EC4899"],[3,5,"#EC4899"],[1,6,"#10B981"],[2,6,"#10B981"],[2,7,"#10B981"],[3,7,"#10B981"]].map(([x,y,c],i)=><rect key={i} x={130+(x as number)*38} y={46+(y as number)*26} width="34" height="22" rx="5" fill={c as string}/>)}
+  </>);
+  else if (s === "hex-2048") body = (<>
+    {[[200,86],[142,120],[258,120],[142,188],[258,188],[200,222]].map(([x,y],i)=><g key={i}><polygon points={`${x},${y-42} ${x+37},${y-21} ${x+37},${y+21} ${x},${y+42} ${x-37},${y+21} ${x-37},${y-21}`} fill={["#F59E0B","#EC4899","#06B6D4","#10B981","#A855F7","#EF4444"][i]}/><text x={x} y={y+7} textAnchor="middle" fontSize="19" fontWeight="900" fill="white">{[2,4,8,16,32,64][i]}</text></g>)}
+  </>);
+  else if (s === "water-sort-puzzle") body = (<>
+    {[92,178,264].map((x,i)=>(<g key={x}><path d={`M${x} 62 h44 v22 l12 28 v118 a18 18 0 0 1-18 18 h-32 a18 18 0 0 1-18-18 V112 l12-28Z`} fill="white" opacity=".2" stroke="white" strokeWidth="5"/>
+      {[0,1,2,3].map(j=><rect key={j} x={x-6} y={206-j*28} width="56" height="26" fill={["#06B6D4","#EC4899","#F59E0B","#10B981"][(i+j)%4]} opacity=".92"/>)}
+    </g>))}
+  </>);
+  else if (game.category === "Puzzle" || s === "candy-match") body = (<>
+    {[[110,105,"#EC4899"],[200,82,"#06B6D4"],[292,112,"#F59E0B"],[150,190,"#10B981"],[252,196,"#A855F7"]].map(([x,y,c],i)=>(
+      <g key={i}><circle cx={x as number} cy={y as number} r="42" fill={c as string}/><path d={`M${(x as number)-42} ${y} Q${x} ${(y as number)-34} ${(x as number)+42} ${y} Q${x} ${(y as number)+34} ${(x as number)-42} ${y}`} fill="white" opacity=".45"/><circle cx={(x as number)-14} cy={(y as number)-16} r="10" fill="white" opacity=".75"/></g>
+    ))}
+  </>);
+  else if (s.includes("pool")) body = (<>
+    <rect x="38" y="72" width="324" height="176" rx="34" fill="#065F46" stroke="#92400E" strokeWidth="18"/>
+    {[[58,92],[342,92],[58,228],[342,228],[200,82],[200,238]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="14" fill="#0B1220"/>)}
+    <circle cx="150" cy="160" r="24" fill="white"/><circle cx="248" cy="138" r="25" fill="#111827"/><text x="248" y="147" textAnchor="middle" fontSize="24" fontWeight="900" fill="white">8</text>
+    <circle cx="292" cy="188" r="22" fill="#EF4444"/><path d="M58 238 L142 168" stroke="#FDE68A" strokeWidth="9" strokeLinecap="round"/>
+  </>);
+  else if (game.category === "Sports") body = (<>
+    <path d="M0 226 H400 V300 H0Z" fill="#14532D" opacity=".8"/><path d="M200 226 V300 M110 262 a52 30 0 0 1 180 0" stroke="white" strokeWidth="5" fill="none" opacity=".75"/>
+    <ellipse cx="202" cy="142" rx="72" ry="46" fill="#92400E" transform="rotate(-24 202 142)"/>
+    <path d="M166 158 L238 118 M190 140 l10 14 M210 128 l10 14" stroke="white" strokeWidth="6" strokeLinecap="round"/>
+    <path d="M292 58 V150 M292 150 h58" stroke="#E5E7EB" strokeWidth="9" strokeLinecap="round"/><rect x="322" y="118" width="58" height="42" fill="none" stroke="#F97316" strokeWidth="7"/>
+  </>);
+  else if (s === "slope") body = (<>
+    <path d="M96 300 L178 42 H238 L330 300Z" fill="#111827" opacity=".85"/>
+    <path d="M126 300 L196 42 M300 300 L226 42 M160 210 H268 M176 140 H248" stroke="#22D3EE" strokeWidth="6" opacity=".9"/>
+    <circle cx="214" cy="176" r="27" fill="#A3E635"/><circle cx="204" cy="166" r="8" fill="white" opacity=".8"/>
+    <path d="M52 258 L118 150 M356 250 L292 138" stroke="#EC4899" strokeWidth="8" strokeLinecap="round"/>
+  </>);
+  else if (["subway-surfers","temple-run-adventure","dino-run"].includes(s)) body = (<>
+    <path d="M70 300 L176 96 H228 L338 300Z" fill="#334155"/><path d="M132 300 L190 96 M278 300 L218 96" stroke="#CBD5E1" strokeWidth="7"/>
+    {[0,1,2,3,4].map(i=><path key={i} d={`M${112+i*8} ${272-i*38} H${296-i*8}`} stroke="#92400E" strokeWidth="9"/>)}
+    <rect x="252" y="72" width="92" height="112" rx="16" fill="#2563EB"/><rect x="266" y="88" width="64" height="42" rx="8" fill="#BAE6FD"/><circle cx="278" cy="162" r="10" fill="#FDE68A"/><circle cx="320" cy="162" r="10" fill="#FDE68A"/>
+    <circle cx="168" cy="126" r="18" fill="#FDBA74"/><path d="M168 144 L150 190 L126 224 M150 190 L184 214 L188 252 M162 158 L124 176 M164 158 L198 142" stroke="#EF4444" strokeWidth="14" fill="none" strokeLinecap="round"/>
+  </>);
+  else if (game.category === "Multiplayer (.io)") body = (<>
+    {Array.from({length:8}).map((_,i)=><path key={i} d={`M${i*52} 0 V300 M0 ${i*42} H400`} stroke="white" strokeWidth="1.5" opacity=".13"/>)}
+    <path d="M54 214 Q70 118 166 104 Q252 92 286 154 Q330 232 238 258 Q112 282 54 214Z" fill="#22C55E" opacity=".92"/>
+    <circle cx="166" cy="166" r="34" fill="#06B6D4"/><circle cx="292" cy="96" r="28" fill="#EC4899"/><circle cx="92" cy="82" r="22" fill="#F59E0B"/><circle cx="330" cy="224" r="20" fill="#A855F7"/>
+    <circle cx="154" cy="156" r="6" fill="#0B1220"/><circle cx="180" cy="156" r="6" fill="#0B1220"/><path d="M154 180 Q168 192 184 180" stroke="#0B1220" strokeWidth="5" fill="none" strokeLinecap="round"/>
+  </>);
+  else if (["stickman-hook","vex-7"].includes(s)) body = (<>
+    <path d="M42 252 H168 M226 196 H358 M92 132 H238" stroke="#E5E7EB" strokeWidth="14" strokeLinecap="round"/>
+    <path d="M238 132 L286 58" stroke="#FDE68A" strokeWidth="6"/><circle cx="292" cy="52" r="12" fill="none" stroke="#FDE68A" strokeWidth="6"/>
+    <circle cx="218" cy="104" r="19" fill="white"/><path d="M218 123 L206 166 L176 202 M206 166 L240 190 L252 226 M212 138 L248 116 M210 140 L176 158" stroke="white" strokeWidth="13" fill="none" strokeLinecap="round"/>
+    <path d="M54 84 l18 18 M72 84 L54 102 M330 116 l18 18 M348 116 l-18 18" stroke="#EF4444" strokeWidth="7" strokeLinecap="round"/>
+  </>);
+  else if (s === "fireboy-and-watergirl") body = (<>
+    <path d="M132 52 Q104 112 92 150 Q76 214 132 248 Q192 216 176 148 Q166 104 132 52Z" fill="#F97316"/><path d="M134 126 Q112 164 124 204 Q138 228 158 202 Q166 164 134 126Z" fill="#FDE68A"/>
+    <path d="M278 48 Q226 128 224 178 Q224 242 278 252 Q334 240 332 176 Q330 124 278 48Z" fill="#06B6D4"/><path d="M252 176 Q278 202 306 174" stroke="white" strokeWidth="7" fill="none" strokeLinecap="round"/>
+    <circle cx="118" cy="176" r="7" fill="#431407"/><circle cx="150" cy="176" r="7" fill="#431407"/><circle cx="262" cy="178" r="7" fill="#083344"/><circle cx="294" cy="178" r="7" fill="#083344"/>
+    <rect x="48" y="254" width="304" height="16" rx="8" fill="#334155"/>
+  </>);
+  else if (game.category === "Board & Card") body = (<>
+    <g transform="rotate(-12 150 160)"><rect x="88" y="70" width="124" height="178" rx="18" fill="#F8FAFC"/><circle cx="150" cy="142" r="38" fill="#EF4444"/><text x="150" y="156" textAnchor="middle" fontSize="42" fontWeight="900" fill="white">7</text></g>
+    <g transform="rotate(11 262 160)"><rect x="200" y="70" width="124" height="178" rx="18" fill="#111827" stroke="#FDE68A" strokeWidth="5"/><path d="M262 104 l18 42 44 4-34 28 12 44-40-26-40 26 12-44-34-28 44-4Z" fill="#FDE68A"/></g>
+  </>);
+  else if (game.category === "Tycoon & Idle") body = (<>
+    <circle cx="184" cy="154" r="82" fill="#B45309"/><circle cx="184" cy="154" r="70" fill="#D97706"/>
+    {[[150,112],[214,104],[238,166],[176,198],[126,170]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="13" fill="#451A03"/>)}
+    {[0,1,2].map(i=><g key={i}><circle cx={292+i*18} cy={226-i*28} r="27" fill="#F59E0B" stroke="#FDE68A" strokeWidth="6"/><text x={292+i*18} y={235-i*28} textAnchor="middle" fontSize="26" fontWeight="900" fill="#78350F">$</text></g>)}
+    <path d="M74 252 Q150 214 238 244" stroke="#FDE68A" strokeWidth="8" fill="none" opacity=".7"/>
+  </>);
+  else if (s === "dress-up-studio") body = (<>
+    <path d="M200 54 L226 104 L206 138 L258 252 Q200 276 142 252 L194 138 L174 104Z" fill="#EC4899"/>
+    <path d="M174 104 Q200 126 226 104 L214 140 H186Z" fill="#F9A8D4"/><circle cx="200" cy="46" r="17" fill="#FDE68A"/>
+    {[[96,86],[308,76],[332,180],[72,196],[262,238]].map(([x,y],i)=><path key={i} d={`M${x} ${y-18} L${x+6} ${y-5} L${x+19} ${y} L${x+6} ${y+6} L${x} ${y+19} L${x-6} ${y+6} L${x-19} ${y} L${x-6} ${y-5}Z`} fill="#FDE68A"/>)}
+  </>);
+  else if (["clumsy-bird","floppy-bird"].includes(s)) body = (<>
+    <rect x="292" y="-10" width="62" height="150" rx="10" fill="#16A34A"/><rect x="292" y="196" width="62" height="120" rx="10" fill="#15803D"/>
+    <rect x="282" y="126" width="82" height="26" rx="8" fill="#22C55E"/><rect x="282" y="186" width="82" height="26" rx="8" fill="#22C55E"/>
+    <ellipse cx="160" cy="150" rx="52" ry="42" fill="#FACC15"/><ellipse cx="142" cy="162" rx="28" ry="18" fill="#F59E0B"/>
+    <circle cx="182" cy="136" r="13" fill="white"/><circle cx="186" cy="136" r="6" fill="#111827"/>
+    <path d="M206 148 L244 158 L206 172Z" fill="#F97316"/><path d="M126 104 Q150 78 178 100" stroke="#EF4444" strokeWidth="10" fill="none" strokeLinecap="round"/>
+    <ellipse cx="86" cy="74" rx="44" ry="20" fill="white" opacity=".85"/><ellipse cx="248" cy="58" rx="36" ry="16" fill="white" opacity=".7"/>
+  </>);
+  else if (s === "tower-building") body = (<>
+    {[0,1,2,3,4,5].map(i=><rect key={i} x={150-(i%2)*22} y={238-i*34} width="118" height="30" rx="7" fill={["#6366F1","#06B6D4","#10B981","#F59E0B","#EC4899","#A855F7"][i]} stroke="white" strokeOpacity=".35"/>)}
+    <path d="M200 18 V52 M172 52 H228" stroke="#E5E7EB" strokeWidth="7" strokeLinecap="round"/>
+    <rect x="142" y="54" width="118" height="30" rx="7" fill="#EF4444"/>
+  </>);
+  else if (game.category === "Adventure") body = (<>
+    <path d="M54 254 V86 H176 V168 H282 V66 H348 V254" fill="none" stroke="#E0E7FF" strokeWidth="20" strokeLinejoin="round" opacity=".9"/>
+    <path d="M54 254 V86 H176 V168 H282 V66 H348 V254" fill="none" stroke="#6366F1" strokeWidth="7" strokeLinejoin="round"/>
+    <circle cx="54" cy="254" r="24" fill="#FDE68A"/><circle cx="348" cy="66" r="17" fill="#10B981"/>
+    <path d="M348 44 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#FDE68A"/>
+  </>);
+  else body = (<>
+    <circle cx="200" cy="148" r="76" fill="white" opacity=".2"/><path d="M176 104 L246 148 L176 194Z" fill="white"/>
+    <path d="M70 248 Q150 204 220 240 T356 224" stroke="white" strokeWidth="9" fill="none" opacity=".65" strokeLinecap="round"/>
+  </>);
+
+  return (<>{common}{body}</>);
+}
+
+export function Preview({ game, thumb }: { game: Game; thumb?: boolean }) {
+  const id = `g-${game.slug}`;
+  return (
+    <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden>
+      <svg className="h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={`hsl(${game.hue} 82% 46%)`} />
+            <stop offset=".55" stopColor={`hsl(${(game.hue + 42) % 360} 78% 32%)`} />
+            <stop offset="1" stopColor={`hsl(${(game.hue + 86) % 360} 72% 20%)`} />
+          </linearGradient>
+          <radialGradient id={`${id}-glow`} cx=".72" cy=".16" r=".85">
+            <stop offset="0" stopColor="white" stopOpacity=".34" />
+            <stop offset=".55" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="400" height="300" fill={`url(#${id})`} />
+        <rect width="400" height="300" fill={`url(#${id}-glow)`} />
+        <Scene game={game} />
+        {!thumb && <rect width="400" height="300" fill="none" stroke="white" strokeOpacity=".14" strokeWidth="2" />}
+      </svg>
+    </div>
+  );
+}
+
+export function badgeFor(game: Game) {
+  if (game.trending) return { label: "HOT", icon: <Flame size={11} />, cls: "bg-orange-500 text-white" };
+  if (game.isNew) return { label: "NEW", icon: <Sparkles size={11} />, cls: "bg-cyan-400 text-[#04202B]" };
+  if (game.featured) return { label: "TOP", icon: <Crown size={11} />, cls: "bg-amber-400 text-[#3A2503]" };
+  return null;
+}
+
+export function GameCard({ game, span }: { game: Game; span?: string }) {
+  const badge = badgeFor(game);
+  return (
+    <Link href={`/game/${game.slug}`}
+      className={`group relative block overflow-hidden rounded-[20px] bg-card shadow-[0_10px_30px_rgba(0,0,0,.35)] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_2px_rgba(99,102,241,.85),0_0_26px_rgba(6,182,212,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
+      <Preview game={game} />
+      {badge && (
+        <span className={`absolute left-2.5 top-2.5 z-10 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-black tracking-wide shadow-lg ${badge.cls}`}>
+          {badge.icon}{badge.label}
+        </span>
+      )}
+      <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 pt-12 backdrop-blur-[1px] transition-transform duration-300 lg:translate-y-[38%] lg:group-hover:translate-y-0">
+        <span className="mb-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
+          {game.category}
+        </span>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="min-w-0 truncate text-sm font-extrabold text-white drop-shadow sm:text-[15px]">{game.title}</h3>
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald2 px-2.5 py-1.5 text-xs font-black text-[#03231A] shadow-[0_0_16px_rgba(16,185,129,.65)] transition group-hover:brightness-110">
+            <Play size={12} fill="currentColor" /> Play
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function AdSlot({ label, className }: { label: string; className?: string }) {
+  return (
+    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-[linear-gradient(135deg,rgba(99,102,241,.10),rgba(6,182,212,.05))] text-[11px] font-bold uppercase tracking-[.22em] text-white/35 ${className ?? ""}`}
+      aria-label="Advertisement placeholder">
+      <span className="absolute left-3 top-1.5 text-[8px] opacity-70 tracking-[.28em] text-white/25">Advertisement</span>
+      Ad · {label}
+    </div>
+  );
+}

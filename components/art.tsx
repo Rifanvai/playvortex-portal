@@ -68,8 +68,8 @@ function Scene({ game }: { game: Game }) {
   else if (s === "dino-run") body = (<>
     <path d="M0 248 H400" stroke="#E7ECF5" strokeWidth="6"/>
     {[70,150,250,340].map((x,i)=><path key={i} d={`M${x} 262 h34`} stroke="white" strokeWidth="5" opacity=".55" strokeLinecap="round"/>)}
-    <path d="M118 226 L138 150 Q142 118 178 112 L214 106 Q238 104 238 84 L238 66 L282 66 L282 92 L246 96 Q252 126 232 142 L206 162 L196 226 L172 226 L178 182 L150 196 L146 226Z" fill="#E7ECF5"/>
-    <circle cx="262" cy="80" r="6" fill="#0B1220"/>
+    <path d="M118 226 L138 150 Q142 118 178 112 L214 106 Q238 104 238 84 L238 66 L282 66 L282 92 L246 96 Q252 126 232 142 L206 162 L196 226 L172 226 L178 182 L150 196 L146 226Z" fill="#334155"/>
+    <circle cx="262" cy="80" r="6" fill="white"/>
     <path d="M330 248 V188 M330 210 q-24 2-24-22 M330 198 q24 2 24-24" stroke="#22C55E" strokeWidth="13" fill="none" strokeLinecap="round"/>
     <ellipse cx="92" cy="66" rx="42" ry="17" fill="white" opacity=".8"/><ellipse cx="300" cy="48" rx="34" ry="14" fill="white" opacity=".65"/>
   </>);
@@ -218,12 +218,12 @@ function Scene({ game }: { game: Game }) {
   return (<>{common}{body}</>);
 }
 
-export function Preview({ game, thumb }: { game: Game; thumb?: boolean }) {
+export function Preview({ game, thumb, square }: { game: Game; thumb?: boolean; square?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g-${game.slug}-${uid}`;
   return (
     <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden>
-      <svg className="h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor={`hsl(${game.hue} 82% 46%)`} />
@@ -252,34 +252,24 @@ export function badgeFor(game: Game) {
 export function GameCard({ game, span }: { game: Game; span?: string }) {
   const badge = badgeFor(game);
   return (
-    <Link href={`/game/${game.slug}`}
-      className={`group relative block overflow-hidden rounded-2xl bg-card ring-1 ring-white/10 transition duration-200 hover:ring-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
-      <Preview game={game} />
+    <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
+      className={`group relative block overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:-translate-y-0.5 hover:shadow-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60 active:scale-[.98] ${span ?? "aspect-square"}`}>
+      <Preview game={game} square />
       {badge && (
-        <span className={`absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] ring-1 ring-black/20 font-black tracking-wide shadow-lg ${badge.cls}`}>
-          {badge.icon}{badge.label}
+        <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-black tracking-wide text-navy shadow">
+          <Sparkles size={11} className="text-cyan2" />{badge.label}
         </span>
       )}
-      <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3.5 pt-14 backdrop-blur-[1px] transition-transform duration-300 lg:translate-y-[38%] lg:group-hover:translate-y-0">
-        <span className="mb-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
-          {game.category}
-        </span>
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="line-clamp-2 min-w-0 flex-1 text-sm font-extrabold leading-snug text-white drop-shadow sm:text-[15px]">{game.title}</h3>
-          <span className="flex shrink-0 items-center gap-1 min-h-9 rounded-full bg-emerald2 px-3.5 py-2 text-[13px] font-black text-[#03231A] transition group-hover:brightness-110">
-            <Play size={12} fill="currentColor" /> Play
-          </span>
-        </div>
-      </div>
+      <span className="sr-only">{game.title} — {game.category}</span>
     </Link>
   );
 }
 
 export function AdSlot({ label, className }: { label: string; className?: string }) {
   return (
-    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[.02] text-[11px] font-medium tracking-[.18em] text-white/30 ${className ?? ""}`}
+    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-[18px] bg-white/45 text-[11px] font-semibold tracking-[.18em] text-navy/40 ${className ?? ""}`}
       role="complementary" aria-label="Advertisement placeholder">
-      <span className="absolute left-3 top-1.5 text-[8px] opacity-70 tracking-[.28em] text-white/25">Advertisement</span>
+      <span className="absolute left-3 top-1.5 text-[8px] tracking-[.28em] text-navy/35">Advertisement</span>
       Ad · {label}
     </div>
   );

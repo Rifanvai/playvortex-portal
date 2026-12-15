@@ -45,13 +45,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <AdSlot label="728 × 90" className="hidden h-[90px] w-full max-w-[728px] sm:flex" />
         <AdSlot label="320 × 50" className="h-[50px] w-full max-w-[320px] sm:hidden" />
       </div>
-      <p className="text-sm text-white/45"><Link href="/" className="hover:text-white">Home</Link> / <span className="font-bold text-white">{cat}</span></p>
-      <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{cat} Games</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/60">{descriptions[cat]}</p>
+      <p className="text-sm text-navy/45"><Link href="/" className="hover:text-cyan2">Home</Link> / <span className="font-bold text-navy">{cat}</span></p>
+      <h1 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">{cat} Games</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/60">{descriptions[cat]}</p>
       <nav className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" aria-label="Categories">
         {categories.filter((c) => games.some((g) => g.category === c)).map((c) => (
           <Link key={c} href={`/category/${catSlug(c)}`}
-            className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ring-1 ring-white/10 ${c === cat ? "bg-gradient-to-r from-indigo2 to-cyan2 text-white" : "bg-card text-white/70 hover:text-white"}`}>
+            className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold shadow-sm ${c === cat ? "bg-navy text-white" : "bg-white text-navy hover:bg-[#E6FFFA]"}`}>
             {c}
           </Link>
         ))}

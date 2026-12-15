@@ -15,11 +15,11 @@ export default function CategoryGrid({ items }: { items: Game[] }) {
   return (
     <>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <p className="text-sm text-white/50">{items.length} {items.length === 1 ? "game" : "games"}</p>
-        <label className="flex items-center gap-2 text-sm font-bold text-white/65">
+        <p className="text-sm text-navy/50">{items.length} {items.length === 1 ? "game" : "games"}</p>
+        <label className="flex items-center gap-2 text-sm font-bold text-navy/65">
           Sort
           <select value={sort} onChange={(e) => setSort(e.target.value)}
-            className="min-h-11 rounded-full bg-card px-3 py-2 text-sm font-bold text-white ring-1 ring-white/10 outline-none focus:ring-indigo2">
+            className="min-h-11 rounded-full bg-white px-3 py-2 text-sm font-bold text-navy shadow-sm outline-none focus:ring-indigo2">
             <option value="popular">Featured first</option>
             <option value="newest">Newest</option>
             <option value="az">A–Z</option>
@@ -27,11 +27,11 @@ export default function CategoryGrid({ items }: { items: Game[] }) {
         </label>
       </div>
       {sorted.length === 0 ? (
-        <p className="rounded-[20px] bg-card p-8 text-center text-white/55">
+        <p className="rounded-3xl bg-white p-8 text-center font-semibold text-navy/60 shadow-tile">
           No games in this category yet — new games are added regularly. Browse another category above.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
           {sorted.map((g) => <GameCard key={g.slug} game={g} />)}
         </div>
       )}

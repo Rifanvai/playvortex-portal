@@ -2,26 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { background: #090D16; color: #E7ECF5; }
+html, body { background: #62E3CF; color: #073B5A; }
 body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: rgba(99,102,241,.55); color: #fff; }
+/* Poki-style mint background with subtle geometric shards */
+.poki-bg {
+  background-color: #62E3CF;
+  background-image:
+    linear-gradient(115deg, transparent 0 62%, rgba(255,255,255,.20) 62% 72%, transparent 72%),
+    linear-gradient(65deg, transparent 0 78%, rgba(0,150,199,.14) 78% 88%, transparent 88%),
+    linear-gradient(160deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #6FE8D4 0%, #54DEC9 55%, #62E3CF 100%);
+  background-attachment: fixed;
+}
+::selection { background: rgba(0,150,199,.35); color: #073B5A; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 @keyframes playPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,.35); }
-  50% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); }
+  50% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
 }
 .play-pulse { animation: playPulse 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .play-pulse { animation: none; }
   * { scroll-behavior: auto !important; }
 }
-
-:focus-visible { outline: 2px solid #06B6D4; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #0096C7; outline-offset: 2px; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .game-stage:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 .game-stage:fullscreen iframe { width: 100%; height: 100%; }
+
+/* Exact square-tile bento math: row height = tile width at every breakpoint.
+   Mobile: 3 cols, 12px page padding, 12px gaps -> tile=(100vw-48px)/3.
+   Large tile spans 2x2 = exactly 2 tiles + 1 gap in both directions. */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  grid-auto-rows: calc((100vw - 48px) / 3);
+  grid-auto-flow: dense;
+}
+@media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    grid-auto-rows: calc((100vw - 88px) / 4);
+  }
+}
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    grid-auto-rows: calc((min(100vw, 1240px) - 120px) / 6);
+  }
+}
+.row-tile { width: calc((100vw - 84px) / 3); aspect-ratio: 1 / 1; flex-shrink: 0; }
+@media (min-width: 640px) { .row-tile { width: 180px; } }
+@media (min-width: 1024px) { .row-tile { width: 184px; } }

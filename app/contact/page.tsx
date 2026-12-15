@@ -6,7 +6,7 @@ export default function Page() {
   return <LegalPage title="Contact Us">
     <p>Questions, game suggestions, or a copyright concern? Send us a message.</p>
     {sent ? (
-      <p className="rounded-2xl bg-emerald-500/15 p-5 font-bold text-emerald-200 ring-1 ring-emerald-400/30">
+      <p className="rounded-2xl bg-emerald-500/15 p-5 font-bold text-emerald-800 ring-1 ring-emerald-400/30">
         Thank you — your message is ready in your email app. Press send there and we will reply as soon as we can.
       </p>
     ) : (
@@ -18,11 +18,11 @@ export default function Page() {
         window.location.href = `mailto:?subject=${subject}&body=${body}`;
         setSent(true);
       }}>
-        <input name="name" required placeholder="Your name" className="w-full rounded-xl bg-[#0D1322] px-4 py-3 text-white ring-1 ring-white/10 outline-none focus:ring-indigo2" />
-        <input name="email" type="email" required placeholder="Your email" className="w-full rounded-xl bg-[#0D1322] px-4 py-3 text-white ring-1 ring-white/10 outline-none focus:ring-indigo2" />
-        <input name="subject" required placeholder="Subject" className="w-full rounded-xl bg-[#0D1322] px-4 py-3 text-white ring-1 ring-white/10 outline-none focus:ring-indigo2" />
-        <textarea name="message" required rows={5} placeholder="Your message" className="w-full rounded-xl bg-[#0D1322] px-4 py-3 text-white ring-1 ring-white/10 outline-none focus:ring-indigo2" />
-        <button className="rounded-full bg-gradient-to-r from-indigo2 to-cyan2 px-6 py-3 font-black text-white hover:brightness-110">Send message</button>
+        <input name="name" required placeholder="Your name" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <input name="email" type="email" required placeholder="Your email" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <input name="subject" required placeholder="Subject" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <textarea name="message" required rows={5} placeholder="Your message" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <button className="rounded-full bg-navy px-6 py-3 font-black text-white hover:brightness-110">Send message</button>
       </form>
     )}
   </LegalPage>;

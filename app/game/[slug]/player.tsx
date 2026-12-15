@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor,
+  Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, ArrowLeft, LoaderCircle,
   ChevronRight, Home, X, Check, Keyboard, MousePointerClick, Hand,
   Lightbulb, CircleHelp, Gamepad2,
 } from "lucide-react";
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot, badgeFor } from "@/components/art";
 import { brand } from "@/lib/brand";
+import { catSlug } from "@/components/shell";
 
 export default function Player({ game, similar }: { game: Game; similar: Game[] }) {
   const [started, setStarted] = useState(false);
@@ -17,6 +18,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [theater, setTheater] = useState(false);
   const [share, setShare] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const badge = badgeFor(game);
 
@@ -24,10 +27,25 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try {
       const favs: string[] = JSON.parse(localStorage.getItem("favorites") ?? "[]");
       setFav(favs.includes(game.slug));
+      const savedVote = localStorage.getItem(`vote:${game.slug}`);
+      if (savedVote === "up" || savedVote === "down") setVote(savedVote);
+    } catch { /* local only */ }
+  }, [game.slug]);
+
+  const startGame = () => {
+    setStarted(true); setLoading(true); setLoadSlow(false);
+    try {
       const recent: string[] = JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]");
       localStorage.setItem("recentlyPlayed", JSON.stringify([game.slug, ...recent.filter((s) => s !== game.slug)].slice(0, 12)));
     } catch { /* local only */ }
-  }, [game.slug]);
+    window.setTimeout(() => setLoadSlow(true), 12000);
+  };
+
+  const castVote = (v: "up" | "down") => {
+    const next = vote === v ? "" : v;
+    setVote(next);
+    try { if (next) localStorage.setItem(`vote:${game.slug}`, next); else localStorage.removeItem(`vote:${game.slug}`); } catch { /* local only */ }
+  };
 
   const toggleFav = () => {
     try {
@@ -37,6 +55,13 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     } catch { /* ignore */ }
     setFav(!fav);
   };
+
+  useEffect(() => {
+    if (!share) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setShare(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [share]);
 
   const fullscreen = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -48,7 +73,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
 
-  const btn = "flex items-center gap-1.5 rounded-full bg-card px-3 py-2 text-sm font-bold text-white/80 ring-1 ring-white/10 transition hover:bg-cardhover hover:text-white active:scale-95";
+  const btn = "flex min-h-11 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-white/80 ring-1 ring-white/10 transition hover:bg-cardhover hover:text-white active:scale-95";
 
   return (
     <div className="min-h-screen bg-obsidian pb-16">
@@ -63,13 +88,16 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
           </Link>
           <nav aria-label="Breadcrumb" className="ml-2 hidden min-w-0 items-center gap-1 text-sm text-white/50 sm:flex">
             <Link href="/" className="flex items-center gap-1 hover:text-white"><Home size={14} /> Home</Link>
-            <ChevronRight size={14} /><span>{game.category}</span>
+            <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-white">{game.category}</Link>
             <ChevronRight size={14} /><span className="truncate font-bold text-white">{game.title}</span>
           </nav>
         </div>
       </header>
 
       <main className={`mx-auto px-4 pt-4 sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
+        <Link href="/" className="mb-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-white/75 ring-1 ring-white/10 transition hover:bg-cardhover hover:text-white sm:hidden">
+          <ArrowLeft size={16} /> All games
+        </Link>
         <div className="mb-4">
           <AdSlot label="728 × 90" className="hidden h-[90px] w-full max-w-[728px] sm:flex" />
           <AdSlot label="320 × 50" className="h-[50px] w-full max-w-[320px] sm:hidden" />
@@ -81,11 +109,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             <AdSlot label="160 × 600" className="h-[600px] w-[160px]" />
           </aside>
 
-          <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+          <div className="min-w-0 w-full">
             <div className={`grid gap-6 ${theater ? "" : "lg:grid-cols-[minmax(0,1fr)_340px]"}`}>
               <section>
                 {/* Stage */}
-                <div ref={stageRef} className="group relative aspect-video w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-white/15">
+                <div ref={stageRef} className="game-stage group relative aspect-video w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-white/15">
                   {!started ? (
                     <>
                       <div className="absolute inset-0 scale-110 blur-[6px] brightness-[.65]"><Preview game={game} /></div>
@@ -97,13 +125,14 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                         {badge && <span className={`rounded-full px-2.5 py-1 text-[11px] font-black ${badge.cls}`}>{badge.label}</span>}
                         <h1 className="text-2xl font-black tracking-tight text-white drop-shadow sm:text-4xl">{game.title}</h1>
                         <p className="max-w-md text-sm text-white/70">{game.category} · Free browser game · No download</p>
-                        <button onClick={() => setStarted(true)}
+                        <button onClick={startGame}
                           className="play-pulse mt-1 flex items-center gap-2 rounded-full bg-emerald2 px-8 py-3.5 text-base font-black uppercase tracking-wide text-[#03231A] transition hover:brightness-110 active:scale-95">
                           <Play size={20} fill="currentColor" /> Play Now
                         </button>
                       </div>
                     </>
                   ) : (
+                    <>
                     <iframe
                       src={game.embedUrl}
                       title={`${game.title} — playable game`}
@@ -111,23 +140,32 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                       allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
                       allowFullScreen
                       sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals"
+                      onLoad={() => { setLoading(false); setLoadSlow(false); }}
                     />
+                    {loading && (
+                      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070B14]/92 p-5 text-center" role="status" aria-live="polite">
+                        <LoaderCircle size={34} className="animate-spin text-cyan2" />
+                        <p className="font-extrabold">Loading {game.title}…</p>
+                        {loadSlow && <p className="max-w-sm text-sm text-white/60">This is taking longer than usual. Check your connection, or <a className="font-bold text-cyan-300 underline" href={game.embedUrl} target="_blank" rel="noreferrer">open the original game page</a>.</p>}
+                      </div>
+                    )}
+                    </>
                   )}
                 </div>
 
                 {/* Control bar */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+                  <div className="min-w-0 w-full">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
                     <p className="text-xs font-semibold uppercase tracking-wide text-white/45">{game.category} game · by {game.source} · {game.license}</p>
                   </div>
-                  <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => setVote(vote === "up" ? "" : "up")} aria-label="Like">
+                  <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => castVote("up")} aria-label="Like this game" aria-pressed={vote === "up"}>
                     <ThumbsUp size={16} /> Like
                   </button>
-                  <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => setVote(vote === "down" ? "" : "down")} aria-label="Dislike">
+                  <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
                     <ThumbsDown size={16} />
                   </button>
-                  <button className={`${btn} ${fav ? "!bg-rose-500/20 !text-rose-300 ring-rose-400/40" : ""}`} onClick={toggleFav} aria-label="Favorite">
+                  <button className={`${btn} ${fav ? "!bg-rose-500/20 !text-rose-300 ring-rose-400/40" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
                     <Heart size={16} fill={fav ? "currentColor" : "none"} /> <span className="hidden sm:inline">Favorite</span>
                   </button>
                   <button className={btn} onClick={() => setShare(true)}><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>

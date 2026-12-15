@@ -19,8 +19,8 @@ export default function CategoryGrid({ items }: { items: Game[] }) {
         <label className="flex items-center gap-2 text-sm font-bold text-white/65">
           Sort
           <select value={sort} onChange={(e) => setSort(e.target.value)}
-            className="rounded-full bg-card px-3 py-2 text-sm font-bold text-white ring-1 ring-white/10 outline-none focus:ring-indigo2">
-            <option value="popular">Most Popular</option>
+            className="min-h-11 rounded-full bg-card px-3 py-2 text-sm font-bold text-white ring-1 ring-white/10 outline-none focus:ring-indigo2">
+            <option value="popular">Featured first</option>
             <option value="newest">Newest</option>
             <option value="az">A–Z</option>
           </select>

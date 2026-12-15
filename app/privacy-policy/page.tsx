@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shell";
 import { brand } from "@/lib/brand";
-export const metadata: Metadata = { title: `Privacy Policy | ${brand.name}`, description: `How ${brand.name} handles your data.` };
+export const metadata: Metadata = { title: `Privacy Policy | ${brand.name}`, description: `How ${brand.name} handles your data.`, alternates: { canonical: "/privacy-policy" } };
 export default function Page() {
   return <LegalPage title="Privacy Policy">
     <p>This policy explains what data {brand.name} collects and why. It is written to respect GDPR (EU/UK) and CCPA (California) principles.</p>

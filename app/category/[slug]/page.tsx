@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!cat) return { title: `Category not found | ${brand.name}` };
   const title = `${cat} Games — Play Free Online | ${brand.name}`;
   const description = descriptions[cat];
-  return { title, description, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: `/category/${slug}` }, openGraph: { title, description, type: "website", url: `/category/${slug}`, siteName: brand.name }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shell";
 import { brand } from "@/lib/brand";
-export const metadata: Metadata = { title: `DMCA Policy | ${brand.name}`, description: `Copyright and takedown policy for ${brand.name}.` };
+export const metadata: Metadata = { title: `DMCA Policy | ${brand.name}`, description: `Copyright and takedown policy for ${brand.name}.`, alternates: { canonical: "/dmca" } };
 export default function Page() {
   return <LegalPage title="DMCA & Copyright Policy">
     <p>{brand.name} respects the intellectual property of game developers. Games shown here are open-source titles loaded from their original hosts, with author and license credited on every game page.</p>

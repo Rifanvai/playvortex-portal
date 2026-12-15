@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     keywords: [game.title, `${game.title} online`, "free online games", game.category, ...game.tags],
-    openGraph: { title, description, type: "website" },
+    alternates: { canonical: `/game/${game.slug}` },
+    openGraph: { title, description, type: "website", url: `/game/${game.slug}`, siteName: brand.name },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -38,6 +39,10 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
     name: game.title,
     description: game.description,
     genre: game.category,
+    url: `${brand.url.replace(/\/$/, "")}/game/${game.slug}`,
+    author: { "@type": "Person", name: game.source },
+    inLanguage: "en",
+    isAccessibleForFree: true,
     gamePlatform: ["Web Browser", "Mobile", "Desktop"],
     applicationCategory: "Game",
     operatingSystem: "Any",

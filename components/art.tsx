@@ -1,4 +1,5 @@
 "use client";
+import { useId } from "react";
 import Link from "next/link";
 import { Play, Flame, Sparkles, Crown } from "lucide-react";
 import type { Game } from "@/lib/games";
@@ -63,6 +64,71 @@ function Scene({ game }: { game: Game }) {
       {[0,1,2,3].map(j=><rect key={j} x={x-6} y={206-j*28} width="56" height="26" fill={["#06B6D4","#EC4899","#F59E0B","#10B981"][(i+j)%4]} opacity=".92"/>)}
     </g>))}
   </>);
+
+  else if (s === "dino-run") body = (<>
+    <path d="M0 248 H400" stroke="#E7ECF5" strokeWidth="6"/>
+    {[70,150,250,340].map((x,i)=><path key={i} d={`M${x} 262 h34`} stroke="white" strokeWidth="5" opacity=".55" strokeLinecap="round"/>)}
+    <path d="M118 226 L138 150 Q142 118 178 112 L214 106 Q238 104 238 84 L238 66 L282 66 L282 92 L246 96 Q252 126 232 142 L206 162 L196 226 L172 226 L178 182 L150 196 L146 226Z" fill="#E7ECF5"/>
+    <circle cx="262" cy="80" r="6" fill="#0B1220"/>
+    <path d="M330 248 V188 M330 210 q-24 2-24-22 M330 198 q24 2 24-24" stroke="#22C55E" strokeWidth="13" fill="none" strokeLinecap="round"/>
+    <ellipse cx="92" cy="66" rx="42" ry="17" fill="white" opacity=".8"/><ellipse cx="300" cy="48" rx="34" ry="14" fill="white" opacity=".65"/>
+  </>);
+  else if (s === "chess") body = (<>
+    <g>{Array.from({length:16}).map((_,i)=>{const x=104+(i%4)*48,y=52+Math.floor(i/4)*48;return <rect key={i} x={x} y={y} width="48" height="48" fill={(i+Math.floor(i/4))%2?"#334155":"#E2E8F0"}/>})}</g>
+    <path d="M176 196 v-34 h-16 v-22 l16 12 v-24 h14 v24 l16-12 v22 h-16 v34Z" fill="#F8FAFC" stroke="#0B1220" strokeWidth="4"/>
+    <path d="M262 150 q28-34 8-62 q30 8 24 40 l18 10-20 14 q14 22-4 34 h-34 q-16-16 8-36Z" fill="#111827" stroke="#FDE68A" strokeWidth="4"/>
+    <circle cx="284" cy="104" r="5" fill="#FDE68A"/>
+  </>);
+  else if (s === "baghchal") body = (<>
+    <rect x="92" y="46" width="216" height="216" rx="14" fill="#92400E"/>
+    {[0,1,2,3,4].map(i=><g key={i}><path d={`M${112+i*44} 66 V242 M112 ${66+i*44} H288`} stroke="#FDE68A" strokeWidth="4"/></g>)}
+    <path d="M112 66 L288 242 M288 66 L112 242 M200 66 L288 154 L200 242 L112 154Z" stroke="#FDE68A" strokeWidth="3" fill="none" opacity=".8"/>
+    <circle cx="200" cy="154" r="27" fill="#F97316"/><path d="M182 138 q18-14 36 0 M180 162 q20 12 40 0" stroke="#431407" strokeWidth="6" fill="none"/>
+    {[[112,66],[288,66],[112,242],[288,242]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="15" fill="#F8FAFC"/>)}
+  </>);
+  else if (s === "guitar-bro") body = (<>
+    <path d="M92 236 Q58 196 92 164 Q78 118 126 108 Q168 100 184 134 L300 44 L330 72 L224 168 Q258 188 244 230 Q228 274 172 262 Q128 276 92 236Z" fill="#EC4899"/>
+    <circle cx="168" cy="188" r="34" fill="#431407"/><circle cx="168" cy="188" r="44" fill="none" stroke="#FDE68A" strokeWidth="6"/>
+    <path d="M196 158 L306 62 M208 172 L318 76" stroke="#FDE68A" strokeWidth="5"/>
+    {[[86,72],[330,150],[356,86]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y+16} r="11" fill="#22D3EE"/><path d={`M${x+10} ${y+16} V${y-22} q18 4 16 20`} stroke="#22D3EE" strokeWidth="6" fill="none"/></g>)}
+  </>);
+  else if (s === "beachy-ball") body = (<>
+    <circle cx="200" cy="148" r="86" fill="#F8FAFC"/>
+    <path d="M200 62 A86 86 0 0 1 274 190 L200 148Z" fill="#EF4444"/>
+    <path d="M274 190 A86 86 0 0 1 126 190 L200 148Z" fill="#F59E0B"/>
+    <path d="M126 190 A86 86 0 0 1 200 62 L200 148Z" fill="#06B6D4"/>
+    <circle cx="200" cy="148" r="17" fill="#F8FAFC"/>
+    <path d="M42 262 Q96 236 150 260 T258 260 T366 252" stroke="#7DD3FC" strokeWidth="9" fill="none" strokeLinecap="round"/>
+    <circle cx="332" cy="58" r="27" fill="#FDE68A"/>
+  </>);
+  else if (s === "civis") body = (<>
+    <path d="M36 258 L150 150 L238 214 L316 128 L372 258Z" fill="#14532D" opacity=".85"/>
+    {[[118,196,54,66,"#F59E0B"],[182,168,62,94,"#E2E8F0"],[252,196,52,66,"#38BDF8"]].map(([x,y,w,h,c],i)=><g key={i}><rect x={x as number} y={y as number} width={w as number} height={h as number} rx="6" fill={c as string}/><path d={`M${(x as number)-6} ${y} L${(x as number)+(w as number)/2} ${(y as number)-30} L${(x as number)+(w as number)+6} ${y}Z`} fill="#92400E"/></g>)}
+    <circle cx="322" cy="66" r="28" fill="#FDE68A"/>
+    <path d="M64 262 h272" stroke="#FDE68A" strokeWidth="7" strokeLinecap="round"/>
+  </>);
+  else if (s === "idle-rpg") body = (<>
+    <path d="M258 42 L292 76 L196 196 L162 162Z" fill="#E2E8F0"/>
+    <path d="M162 162 L196 196 L176 216 L142 182Z" fill="#F59E0B"/>
+    <path d="M142 182 L104 246" stroke="#92400E" strokeWidth="17" strokeLinecap="round"/>
+    <path d="M104 92 L150 66 L196 92 V160 Q196 220 150 248 Q104 220 104 160Z" fill="#6366F1" stroke="#C7D2FE" strokeWidth="7"/>
+    <path d="M150 96 l11 28 30 3-23 19 7 29-25-16-25 16 7-29-23-19 30-3Z" fill="#FDE68A"/>
+  </>);
+  else if (s === "untrusted") body = (<>
+    <rect x="66" y="52" width="268" height="196" rx="18" fill="#0B1220" opacity=".92"/>
+    <rect x="66" y="52" width="268" height="38" rx="18" fill="#1E293B"/>
+    {[92,120,148].map((x,i)=><circle key={i} cx={x} cy="71" r="8" fill={["#EF4444","#F59E0B","#22C55E"][i]}/>)}
+    <path d="M112 126 l-28 28 28 28 M288 126 l28 28-28 28" stroke="#22D3EE" strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M218 112 L182 196" stroke="#A3E635" strokeWidth="11" strokeLinecap="round"/>
+  </>);
+  else if (s === "darkstone") body = (<>
+    <path d="M78 262 V128 Q78 58 150 58 H250 Q322 58 322 128 V262Z" fill="#1E293B"/>
+    <path d="M132 262 V146 Q132 104 200 104 Q268 104 268 146 V262Z" fill="#020617"/>
+    <path d="M78 128 H322 M110 262 V92 M290 262 V92" stroke="#475569" strokeWidth="7"/>
+    <path d="M200 150 q-24 34 0 58 q24-24 0-58Z" fill="#F97316"/><path d="M200 176 q-12 18 0 30 q12-12 0-30Z" fill="#FDE68A"/>
+    <path d="M200 208 v34" stroke="#92400E" strokeWidth="10" strokeLinecap="round"/>
+  </>);
+
   else if (game.category === "Puzzle" || s === "candy-match") body = (<>
     {[[110,105,"#EC4899"],[200,82,"#06B6D4"],[292,112,"#F59E0B"],[150,190,"#10B981"],[252,196,"#A855F7"]].map(([x,y,c],i)=>(
       <g key={i}><circle cx={x as number} cy={y as number} r="42" fill={c as string}/><path d={`M${(x as number)-42} ${y} Q${x} ${(y as number)-34} ${(x as number)+42} ${y} Q${x} ${(y as number)+34} ${(x as number)-42} ${y}`} fill="white" opacity=".45"/><circle cx={(x as number)-14} cy={(y as number)-16} r="10" fill="white" opacity=".75"/></g>
@@ -86,7 +152,7 @@ function Scene({ game }: { game: Game }) {
     <circle cx="214" cy="176" r="27" fill="#A3E635"/><circle cx="204" cy="166" r="8" fill="white" opacity=".8"/>
     <path d="M52 258 L118 150 M356 250 L292 138" stroke="#EC4899" strokeWidth="8" strokeLinecap="round"/>
   </>);
-  else if (["subway-surfers","temple-run-adventure","dino-run"].includes(s)) body = (<>
+  else if (["subway-surfers","temple-run-adventure"].includes(s)) body = (<>
     <path d="M70 300 L176 96 H228 L338 300Z" fill="#334155"/><path d="M132 300 L190 96 M278 300 L218 96" stroke="#CBD5E1" strokeWidth="7"/>
     {[0,1,2,3,4].map(i=><path key={i} d={`M${112+i*8} ${272-i*38} H${296-i*8}`} stroke="#92400E" strokeWidth="9"/>)}
     <rect x="252" y="72" width="92" height="112" rx="16" fill="#2563EB"/><rect x="266" y="88" width="64" height="42" rx="8" fill="#BAE6FD"/><circle cx="278" cy="162" r="10" fill="#FDE68A"/><circle cx="320" cy="162" r="10" fill="#FDE68A"/>
@@ -153,7 +219,8 @@ function Scene({ game }: { game: Game }) {
 }
 
 export function Preview({ game, thumb }: { game: Game; thumb?: boolean }) {
-  const id = `g-${game.slug}`;
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const id = `g-${game.slug}-${uid}`;
   return (
     <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden>
       <svg className="h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
@@ -188,20 +255,20 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
   const badge = badgeFor(game);
   return (
     <Link href={`/game/${game.slug}`}
-      className={`group relative block overflow-hidden rounded-[20px] bg-card shadow-[0_10px_30px_rgba(0,0,0,.35)] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_2px_rgba(99,102,241,.85),0_0_26px_rgba(6,182,212,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
+      className={`group relative block overflow-hidden rounded-[22px] bg-card shadow-[0_12px_34px_rgba(0,0,0,.42)] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_2px_rgba(99,102,241,.85),0_0_26px_rgba(6,182,212,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
       <Preview game={game} />
       {badge && (
-        <span className={`absolute left-2.5 top-2.5 z-10 flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-black tracking-wide shadow-lg ${badge.cls}`}>
+        <span className={`absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] ring-1 ring-black/20 font-black tracking-wide shadow-lg ${badge.cls}`}>
           {badge.icon}{badge.label}
         </span>
       )}
-      <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 pt-12 backdrop-blur-[1px] transition-transform duration-300 lg:translate-y-[38%] lg:group-hover:translate-y-0">
+      <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3.5 pt-14 backdrop-blur-[1px] transition-transform duration-300 lg:translate-y-[38%] lg:group-hover:translate-y-0">
         <span className="mb-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-100 ring-1 ring-white/20">
           {game.category}
         </span>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="min-w-0 truncate text-sm font-extrabold text-white drop-shadow sm:text-[15px]">{game.title}</h3>
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-emerald2 px-2.5 py-1.5 text-xs font-black text-[#03231A] shadow-[0_0_16px_rgba(16,185,129,.65)] transition group-hover:brightness-110">
+          <h3 className="line-clamp-2 min-w-0 flex-1 text-sm font-extrabold leading-snug text-white drop-shadow sm:text-[15px]">{game.title}</h3>
+          <span className="flex shrink-0 items-center gap-1 min-h-9 rounded-full bg-emerald2 px-3.5 py-2 text-[13px] font-black text-[#03231A] shadow-[0_0_16px_rgba(16,185,129,.65)] transition group-hover:brightness-110">
             <Play size={12} fill="currentColor" /> Play
           </span>
         </div>
@@ -213,7 +280,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
 export function AdSlot({ label, className }: { label: string; className?: string }) {
   return (
     <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-[linear-gradient(135deg,rgba(99,102,241,.10),rgba(6,182,212,.05))] text-[11px] font-bold uppercase tracking-[.22em] text-white/35 ${className ?? ""}`}
-      aria-label="Advertisement placeholder">
+      role="complementary" aria-label="Advertisement placeholder">
       <span className="absolute left-3 top-1.5 text-[8px] opacity-70 tracking-[.28em] text-white/25">Advertisement</span>
       Ad · {label}
     </div>

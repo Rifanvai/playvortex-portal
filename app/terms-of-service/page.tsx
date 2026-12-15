@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/shell";
 import { brand } from "@/lib/brand";
-export const metadata: Metadata = { title: `Terms of Service | ${brand.name}`, description: `Terms for using ${brand.name}.` };
+export const metadata: Metadata = { title: `Terms of Service | ${brand.name}`, description: `Terms for using ${brand.name}.`, alternates: { canonical: "/terms-of-service" } };
 export default function Page() {
   return <LegalPage title="Terms of Service">
     <p>By using {brand.name} you agree to these terms.</p>

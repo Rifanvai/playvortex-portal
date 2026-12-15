@@ -80,7 +80,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0F1D]/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-2.5 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden className="drop-shadow-[0_0_12px_rgba(99,102,241,.75)]">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6366F1" /><stop offset="1" stopColor="#06B6D4" /></linearGradient></defs>
               <rect width="40" height="40" rx="10" fill="url(#lgp)" /><path d="M16 12 L29 20 L16 28 Z" fill="white" />
             </svg>

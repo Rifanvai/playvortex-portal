@@ -124,7 +124,7 @@ export default function HomePage() {
             <Menu size={20} />
           </button>
           <Link href="/" aria-label={`${brand.name} home`} className="flex shrink-0 items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2">
-            <svg width="36" height="36" className="drop-shadow-[0_0_12px_rgba(99,102,241,.75)]" viewBox="0 0 40 40" aria-hidden>
+            <svg width="36" height="36"  viewBox="0 0 40 40" aria-hidden>
               <defs>
                 <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stopColor="#6366F1" /><stop offset="1" stopColor="#06B6D4" />
@@ -188,7 +188,7 @@ export default function HomePage() {
             <a href="#new" className="hidden items-center gap-1.5 rounded-full bg-card px-3 py-2 text-sm font-bold hover:bg-cardhover md:flex">
               <Sparkles size={16} className="text-cyan2" /> New
             </a>
-            <button onClick={surprise} aria-label="Surprise me — open a random game" className="flex min-h-11 items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo2 to-cyan2 px-3.5 py-2 text-sm font-extrabold text-white shadow-[0_0_18px_rgba(99,102,241,.55)] transition hover:brightness-110 active:scale-95">
+            <button onClick={surprise} aria-label="Surprise me — open a random game" className="flex min-h-11 items-center gap-1.5 rounded-full bg-indigo2 px-3.5 py-2 text-sm font-bold text-white transition hover:brightness-110 active:scale-95">
               <Dices size={16} /> <span className="hidden sm:inline">Surprise Me</span>
             </button>
             <button onClick={() => setFavDrawer(true)} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-card hover:bg-cardhover" aria-label="Favorite games">
@@ -206,14 +206,14 @@ export default function HomePage() {
         {/* Desktop sidebar */}
         <aside className={`sticky top-[57px] hidden h-[calc(100vh-57px)] shrink-0 overflow-y-auto py-4 lg:block ${collapsed ? "w-[68px] px-2" : "w-60 px-3"}`}>
           {!collapsed && <p className="px-3 pb-2 pt-1 text-[11px] font-black uppercase tracking-[.2em] text-white/35">Categories</p>}
-          {["All Games", ...categories].map((c) => (
+          {["All Games", ...categories.filter((c) => countFor(c) > 0)].map((c) => (
             <button
               key={c}
               onClick={() => setActiveCat(c)}
               aria-pressed={activeCat === c}
               title={c}
               className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
-                activeCat === c ? "bg-gradient-to-r from-indigo2 to-cyan2 text-white shadow-[0_6px_20px_rgba(99,102,241,.45)]" : "text-white/70 hover:bg-card hover:text-white"
+                activeCat === c ? "bg-indigo2 text-white" : "text-white/70 hover:bg-card hover:text-white"
               } ${collapsed ? "justify-center px-0" : ""}`}
             >
               <span className="shrink-0">{catIcons[c]}</span>
@@ -234,12 +234,9 @@ export default function HomePage() {
             <AdSlot label="320 × 50" className="h-[50px] w-full max-w-[320px] sm:hidden" />
           </div>
 
-          <div className="relative overflow-hidden rounded-[24px] bg-[radial-gradient(600px_240px_at_85%_-40%,rgba(6,182,212,.35),transparent),radial-gradient(520px_260px_at_0%_120%,rgba(99,102,241,.4),transparent)] px-1 py-2 sm:px-2">
-            <p className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/8 px-2.5 py-1 text-[11px] font-black uppercase tracking-[.16em] text-cyan-200 ring-1 ring-white/15">
-              <Sparkles size={12} /> Free browser games
-            </p>
-            <h1 className="text-[30px] font-black leading-[1.08] tracking-tight sm:text-[42px]">
-              {activeCat === "All Games" ? <>Play Free <span className="bg-gradient-to-r from-indigo-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">Online Games</span></> : `${activeCat} Games`}
+          <div className="px-1 py-2 sm:px-2">
+            <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-tight sm:text-[42px]">
+              {activeCat === "All Games" ? <>Play Free Online Games</> : `${activeCat} Games`}
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-[15px]">
               Instant browser games — no download, no sign-up. Works on phone, tablet and desktop.
@@ -248,7 +245,7 @@ export default function HomePage() {
 
           {/* Mobile category chips */}
           <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 lg:hidden">
-          {["All Games", ...categories].map((c) => (
+          {["All Games", ...categories.filter((c) => countFor(c) > 0)].map((c) => (
               <button
                 key={c}
                 onClick={() => setActiveCat(c)}
@@ -264,7 +261,7 @@ export default function HomePage() {
 
           {visible.length === 0 ? (
             <p className="mt-10 rounded-2xl bg-card p-6 text-center text-white/55">
-              No games in this category yet — new games are added regularly.
+              No games in this category yet.
             </p>
           ) : (
             <div className="mt-5 grid grid-flow-dense auto-rows-[148px] grid-cols-2 gap-3 min-[480px]:auto-rows-[162px] sm:auto-rows-[164px] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[176px] lg:grid-cols-4 xl:auto-rows-[170px] xl:grid-cols-5">
@@ -275,37 +272,30 @@ export default function HomePage() {
           <div id="continue">
             {recent.length > 0
               ? <Carousel title="Continue Playing" items={recent} />
-              : (
-                <section className="mt-10">
-                  <h2 className="mb-3.5 text-lg font-black tracking-tight sm:text-[22px]">Continue Playing</h2>
-                  <p className="rounded-2xl bg-card p-5 text-sm text-white/55">
-                    Games you play will appear here so you can jump back in instantly.
-                  </p>
-                </section>
-              )}
+              : null}
           </div>
 
           <div id="trending">
-            <Carousel title="Trending in USA & Canada" subtitle="Editorial picks players reach for first" items={games.filter((g) => g.trending)} />
+            <Carousel title="Popular Picks" subtitle="A short list to start with" items={games.filter((g) => g.trending)} />
           </div>
-          <Carousel title="Top Puzzle & Arcade" subtitle="Quick games, instant start" items={games.filter((g) => g.category === "Puzzle" || g.category === "Arcade")} />
+          <Carousel title="Puzzle & Arcade" subtitle="Quick games, instant start" items={games.filter((g) => (g.category === "Puzzle" || g.category === "Arcade") && !g.trending)} />
           <div id="new">
             <Carousel title="Newly Added" items={games.filter((g) => g.isNew)} />
           </div>
-          <Carousel title="Editor's Choice" subtitle="Hand-picked from the catalogue" items={games.filter((g) => g.featured)} />
+          <Carousel title="Featured Games" items={games.filter((g) => g.featured && !g.trending)} />
 
           {/* SEO editorial block */}
           <section className="mt-12 rounded-2xl bg-card p-5 text-sm leading-relaxed text-white/65 sm:p-7">
             <h2 className="mb-2 text-lg font-extrabold text-white">Free Online Games at {brand.name}</h2>
             <p>
-              {brand.name} is a free browser gaming portal where you can play racing, puzzle, action,
-              sports, arcade and multiplayer .io games instantly — no downloads and no sign-up needed.
-              Every game runs directly in your web browser on phone, tablet or desktop.
+              {brand.name} is a free browser gaming portal with {games.length} games you can play
+              right away — puzzle, arcade, racing, sports and board games, with no downloads and
+              no sign-up needed. Every game runs in your web browser on phone, tablet or desktop.
             </p>
             <p className="mt-3">
-              Browse categories like Racing, Puzzle and Multiplayer, use search to find a favourite,
-              or tap Surprise Me for a random game. New titles are added regularly, and your recently
-              played games are saved on your device so you can continue where you left off.
+              Browse a category, use search to find a favourite, or tap Surprise Me for a random
+              game. Your recently played games are saved on your device so you can continue where
+              you left off.
             </p>
           </section>
 
@@ -313,7 +303,7 @@ export default function HomePage() {
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <p className="text-base font-black text-white">{brand.name}</p>
-                <p className="mt-2 max-w-xs leading-relaxed">Free browser games you can play instantly — racing, puzzle, action, sports and multiplayer .io.</p>
+                <p className="mt-2 max-w-xs leading-relaxed">Free browser games — puzzle, arcade, racing, sports and board games. No download, no sign-up.</p>
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
                   <span className="flex items-center gap-1 rounded-full bg-card px-2.5 py-1.5 ring-1 ring-white/10"><Download size={12} className="text-emerald-300" /> No download</span>
                   <span className="flex items-center gap-1 rounded-full bg-card px-2.5 py-1.5 ring-1 ring-white/10"><UserRoundX size={12} className="text-cyan-300" /> No sign-up</span>
@@ -323,13 +313,13 @@ export default function HomePage() {
               <nav aria-label="Categories">
                 <p className="mb-3 font-black text-white">Categories</p>
                 <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
-                  {categories.slice(0, 6).map((c) => <li key={c}><Link className="hover:text-cyan-200" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
+                  {categories.filter((c) => countFor(c) > 0).slice(0, 6).map((c) => <li key={c}><Link className="hover:text-cyan-200" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
                 </ul>
               </nav>
               <nav aria-label="More categories">
                 <p className="mb-3 font-black text-white">More Games</p>
                 <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
-                  {categories.slice(6).map((c) => <li key={c}><Link className="hover:text-cyan-200" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
+                  {categories.filter((c) => countFor(c) > 0).slice(6).map((c) => <li key={c}><Link className="hover:text-cyan-200" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
                   <li><a href="#trending" className="hover:text-cyan-200">Trending</a></li>
                 </ul>
               </nav>

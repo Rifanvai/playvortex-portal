@@ -49,7 +49,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{cat} Games</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/60">{descriptions[cat]}</p>
       <nav className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" aria-label="Categories">
-        {categories.map((c) => (
+        {categories.filter((c) => games.some((g) => g.category === c)).map((c) => (
           <Link key={c} href={`/category/${catSlug(c)}`}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold ring-1 ring-white/10 ${c === cat ? "bg-gradient-to-r from-indigo2 to-cyan2 text-white" : "bg-card text-white/70 hover:text-white"}`}>
             {c}

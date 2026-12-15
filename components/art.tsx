@@ -245,9 +245,7 @@ export function Preview({ game, thumb }: { game: Game; thumb?: boolean }) {
 }
 
 export function badgeFor(game: Game) {
-  if (game.trending) return { label: "HOT", icon: <Flame size={11} />, cls: "bg-orange-500 text-white" };
   if (game.isNew) return { label: "NEW", icon: <Sparkles size={11} />, cls: "bg-cyan-400 text-[#04202B]" };
-  if (game.featured) return { label: "TOP", icon: <Crown size={11} />, cls: "bg-amber-400 text-[#3A2503]" };
   return null;
 }
 
@@ -255,7 +253,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
   const badge = badgeFor(game);
   return (
     <Link href={`/game/${game.slug}`}
-      className={`group relative block overflow-hidden rounded-[22px] bg-card shadow-[0_12px_34px_rgba(0,0,0,.42)] ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_2px_rgba(99,102,241,.85),0_0_26px_rgba(6,182,212,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
+      className={`group relative block overflow-hidden rounded-2xl bg-card ring-1 ring-white/10 transition duration-200 hover:ring-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 ${span ?? "aspect-[4/3]"}`}>
       <Preview game={game} />
       {badge && (
         <span className={`absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] ring-1 ring-black/20 font-black tracking-wide shadow-lg ${badge.cls}`}>
@@ -268,7 +266,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
         </span>
         <div className="flex items-center justify-between gap-2">
           <h3 className="line-clamp-2 min-w-0 flex-1 text-sm font-extrabold leading-snug text-white drop-shadow sm:text-[15px]">{game.title}</h3>
-          <span className="flex shrink-0 items-center gap-1 min-h-9 rounded-full bg-emerald2 px-3.5 py-2 text-[13px] font-black text-[#03231A] shadow-[0_0_16px_rgba(16,185,129,.65)] transition group-hover:brightness-110">
+          <span className="flex shrink-0 items-center gap-1 min-h-9 rounded-full bg-emerald2 px-3.5 py-2 text-[13px] font-black text-[#03231A] transition group-hover:brightness-110">
             <Play size={12} fill="currentColor" /> Play
           </span>
         </div>
@@ -279,7 +277,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
 
 export function AdSlot({ label, className }: { label: string; className?: string }) {
   return (
-    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-[linear-gradient(135deg,rgba(99,102,241,.10),rgba(6,182,212,.05))] text-[11px] font-bold uppercase tracking-[.22em] text-white/35 ${className ?? ""}`}
+    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/[.02] text-[11px] font-medium tracking-[.18em] text-white/30 ${className ?? ""}`}
       role="complementary" aria-label="Advertisement placeholder">
       <span className="absolute left-3 top-1.5 text-[8px] opacity-70 tracking-[.28em] text-white/25">Advertisement</span>
       Ad · {label}

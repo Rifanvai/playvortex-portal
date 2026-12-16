@@ -9,7 +9,7 @@ import {
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
 import { brand } from "@/lib/brand";
-import { catSlug } from "@/components/shell";
+import { catSlug, Footer } from "@/components/shell";
 import { QuickActions, BottomNav } from "@/components/quick";
 
 export default function Player({ game, similar }: { game: Game; similar: Game[] }) {
@@ -28,18 +28,35 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [stageW, setStageW] = useState(0);
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
   useEffect(() => {
     const el = stageRef.current; if (!el) return;
-    const ro = new ResizeObserver(() => setStageW(el.clientWidth));
-    ro.observe(el); setStageW(el.clientWidth);
-    return () => ro.disconnect();
+    const measure = () => setStageSize({ w: el.clientWidth, h: el.clientHeight });
+    const ro = new ResizeObserver(measure);
+    ro.observe(el); measure();
+    // Fullscreen entry/exit and phone rotation change the stage size
+    // without a normal window resize on some mobile browsers.
+    document.addEventListener("fullscreenchange", measure);
+    window.addEventListener("orientationchange", measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      document.removeEventListener("fullscreenchange", measure);
+      window.removeEventListener("orientationchange", measure);
+      window.removeEventListener("resize", measure);
+    };
   }, []);
-  // Fixed-layout embeds (no viewport meta / fixed canvas) render at desktop
-  // width and crop on phones. Render them at their virtual width and scale
-  // the whole frame down so the entire game fits the stage — never cropped.
-  const scale = game.virtualWidth && stageW > 0 && stageW < game.virtualWidth
-    ? stageW / game.virtualWidth : 1;
+  // Fit the whole game inside the stage in BOTH normal and fullscreen
+  // mode: the largest box with the game's own aspect ratio that fits the
+  // stage width AND height, centred — letterboxed, never cropped.
+  // Fixed-layout embeds render at their native design size and are scaled
+  // with a CSS transform to that box; responsive embeds fill the box.
+  const fitW = stageSize.w > 0 && stageSize.h > 0
+    ? Math.min(stageSize.w, stageSize.h * game.aspect) : 0;
+  const fitH = fitW > 0 ? fitW / game.aspect : 0;
+  const nativeW = game.virtualWidth ?? 0;
+  const nativeH = nativeW > 0 ? nativeW / game.aspect : 0;
+  const scale = nativeW > 0 && fitW > 0 ? fitW / nativeW : 1;
 
   useEffect(() => {
     try {
@@ -171,7 +188,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                       </button>
                       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
                         <h1 className="text-[26px] font-black leading-tight tracking-tight text-white drop-shadow sm:text-4xl">{game.title}</h1>
-                        <p className="mt-1 text-sm font-semibold text-white/85">by {game.source} · {game.category} · Free · No download</p>
+                        <p className="mt-1 text-sm font-semibold text-white/85">by {game.source} · {game.category} · Free · No download{game.desktopOnly ? " · Desktop only — needs a keyboard" : ""}</p>
                       </div>
                     </>
                   ) : (
@@ -179,11 +196,14 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <iframe key={frameKey}
                       src={game.embedUrl}
                       title={`${game.title} — playable game`}
-                      style={scale < 1 && game.virtualWidth ? {
-                        width: game.virtualWidth, height: game.virtualWidth / game.aspect,
-                        transform: `scale(${scale})`, transformOrigin: "top left",
-                      } : undefined}
-                      className="absolute left-0 top-0 h-full w-full border-0 bg-black"
+                      style={fitW > 0 ? (nativeW > 0 ? {
+                        width: nativeW, height: nativeH,
+                        transform: `translate(-50%, -50%) scale(${scale})`,
+                      } : {
+                        width: fitW, height: fitH,
+                        transform: "translate(-50%, -50%)",
+                      }) : undefined}
+                      className="absolute left-1/2 top-1/2 h-full w-full border-0 bg-black"
                       allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
                       allowFullScreen
                       sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals"
@@ -207,7 +227,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg sm:h-12 sm:w-12 sm:rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}{game.desktopOnly ? " · Desktop only" : ""}</p>
                   </div>
                   <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => castVote("up")} aria-label="Like this game" aria-pressed={vote === "up"}>
                     <ThumbsUp size={16} /> <span className="hidden sm:inline">Like</span> <span aria-label={`${likeCount} likes on this device`} className="tabular-nums">{likeCount}</span>
@@ -231,11 +251,20 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
                 <section aria-label="How to play and controls" className="stage-wrap mt-3 rounded-3xl bg-white p-4 shadow-tile sm:p-5" style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
                   <h3 className="mb-1.5 flex items-center gap-2 text-base font-black text-navy"><Keyboard size={17} className="text-cyan2" /> How to Play &amp; Controls</h3>
-                  <p className="line-clamp-2 text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy/65">
-                    <span className="font-black text-navy">PC:</span> {game.controls.join(" · ")}.{" "}
-                    <span className="font-black text-navy">Mobile:</span> tap, swipe or use the on-screen controls where the game provides them.
-                  </p>
+                  <p className="text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
+                  {game.desktopOnly && (
+                    <p className="mt-2 rounded-2xl bg-amber-100 px-3.5 py-2.5 text-sm font-bold text-amber-900">
+                      Desktop only: {game.title} needs a physical keyboard, so it cannot be played with touch controls on a phone.
+                    </p>
+                  )}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {game.controls.map((c) => (
+                      <span key={c} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-black uppercase tracking-wide text-navy ring-1 ring-navy/15">
+                        {c.toLowerCase().includes("mouse") ? <MousePointerClick size={13} /> : c.toLowerCase().includes("touch") || c.toLowerCase().includes("swipe") || c.toLowerCase().includes("on-screen") ? <Hand size={13} /> : <Keyboard size={13} />}
+                        {c}
+                      </span>
+                    ))}
+                  </div>
                 </section>
 
                 {game.aspect >= 1.3 && !rotateDismissed && (
@@ -263,35 +292,24 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <p className="text-sm leading-relaxed text-navy/65">{game.description}</p>
                     <p className="mt-2 text-sm leading-relaxed text-navy/65">
                       Play {game.title} free online in your browser — no download and no sign-up.
-                      It works on phone, tablet and desktop, and you can switch to theater or fullscreen mode for a bigger view.
+                      {game.desktopOnly
+                        ? " It needs a physical keyboard, so play it on a desktop or laptop — theater and fullscreen mode give you a bigger view."
+                        : " It works on phone, tablet and desktop, and you can switch to theater or fullscreen mode for a bigger view."}
                     </p>
-                  </section>
-                  <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6">
-                    <h3 className="mb-2 text-lg font-black">How to Play</h3>
-                    <p className="text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
-                    <h4 className="mb-2 mt-5 flex items-center gap-2 font-black"><Keyboard size={17} className="text-cyan-300" /> Game Controls</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {game.controls.map((c) => (
-                        <span key={c} className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-black uppercase tracking-wide text-navy ring-1 ring-navy/15 shadow-[inset_0_-3px_0_rgba(255,255,255,.12)]">
-                          {c.toLowerCase().includes("mouse") ? <MousePointerClick size={13} /> : c.toLowerCase().includes("touch") || c.toLowerCase().includes("swipe") ? <Hand size={13} /> : <Keyboard size={13} />}
-                          {c}
-                        </span>
-                      ))}
-                    </div>
                   </section>
                   <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6">
                     <h3 className="mb-3 flex items-center gap-2 text-lg font-black"><Lightbulb size={18} className="text-amber-300" /> Tips</h3>
                     <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-navy/65">
-                      <li>Start on the easiest setting or first level to learn the controls.</li>
-                      <li>Use fullscreen on desktop for a larger, distraction-free view.</li>
-                      <li>On mobile, rotate your phone sideways if the game feels small.</li>
+                      {game.tips.map((t) => <li key={t}>{t}</li>)}
                     </ul>
                     <h3 className="mb-3 mt-6 flex items-center gap-2 text-lg font-black"><CircleHelp size={18} className="text-cyan-300" /> FAQ</h3>
                     <div className="space-y-3 text-sm">
                       <div><p className="font-bold text-navy">Is {game.title} free to play?</p>
                         <p className="mt-0.5 text-navy/60">Yes — it runs free in your browser with no download and no sign-up.</p></div>
                       <div><p className="font-bold text-navy">Can I play on my phone?</p>
-                        <p className="mt-0.5 text-navy/60">Yes, the player is responsive and touch controls are supported where the game provides them.</p></div>
+                        <p className="mt-0.5 text-navy/60">{game.desktopOnly
+                          ? `No — ${game.title} needs a physical keyboard (${game.controls.join(", ")}), so it is desktop only.`
+                          : "Yes, the player is responsive and this game supports touch controls."}</p></div>
                     </div>
                   </section>
                 </div>
@@ -309,18 +327,9 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
         </div>
 
-        <footer className="mt-12 rounded-3xl bg-navy px-5 py-7 text-sm text-white/75">
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/" className="hover:text-white">All Games</Link>
-            <Link href="/about" className="hover:text-white">About Us</Link>
-            <Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="hover:text-white">Terms of Service</Link>
-            <Link href="/dmca" className="hover:text-white">DMCA</Link>
-            <Link href="/contact" className="hover:text-white">Contact</Link>
-          </div>
-          <p className="mt-4 text-xs">© {new Date().getFullYear()} {brand.name}. All games belong to their respective owners.</p>
-        </footer>
+
       </main>
+      <Footer />
 
       {reportOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center" onClick={() => setReportOpen(false)}>

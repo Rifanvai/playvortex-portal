@@ -35,8 +35,11 @@ body {
 }
 :focus-visible { outline: 3px solid #0096C7; outline-offset: 2px; }
 button, a { -webkit-tap-highlight-color: transparent; }
-.game-stage:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
-.game-stage:fullscreen iframe { width: 100% !important; height: 100% !important; transform: none !important; }
+/* Fullscreen: stage fills the screen; the iframe keeps its native design
+   size and is transform-scaled by JS to fit width AND height (letterboxed,
+   never cropped). Do NOT force the iframe to 100%x100% here — that is what
+   cropped fixed-layout games like Chess on mobile. */
+.game-stage:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: #000; }
 
 /* Exact square-tile bento math: row height = tile width at every breakpoint.
    Mobile: 3 cols, 12px page padding, 12px gaps -> tile=(100vw-48px)/3.
@@ -83,3 +86,4 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(min-width:640px){.stage-wrap{width:min(100%,calc(600px * var(--aspect)),var(--maxw))}}
 .game-stage{touch-action:manipulation;overscroll-behavior:none}
 .stage-pseudo{position:fixed!important;inset:0;z-index:70;width:100%!important;max-width:none!important;background:#000;display:flex;flex-direction:column;justify-content:center}
+.stage-pseudo .game-stage{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto}

@@ -295,9 +295,18 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
       <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
         className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
         <Preview game={game} square />
-        {badge && (
-          <span className="absolute left-1.5 top-1.5 z-10 flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-black tracking-wide text-navy shadow sm:left-2 sm:top-2 sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
-            <Sparkles size={11} className="text-cyan2" />{badge.label}
+        {(badge || game.desktopOnly) && (
+          <span className="absolute left-1.5 top-1.5 z-10 flex flex-col items-start gap-1 sm:left-2 sm:top-2">
+            {badge && (
+              <span className="flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-black tracking-wide text-navy shadow sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
+                <Sparkles size={11} className="text-cyan2" />{badge.label}
+              </span>
+            )}
+            {game.desktopOnly && (
+              <span className="flex items-center gap-0.5 rounded-full bg-navy px-1.5 py-0.5 text-[9px] font-black tracking-wide text-white shadow sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
+                DESKTOP ONLY
+              </span>
+            )}
           </span>
         )}
         <span className="absolute left-1/2 top-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={17} fill="currentColor" /></span>

@@ -8,17 +8,14 @@ import { AdSlot, GameCard } from "@/components/art";
 import CategoryGrid from "./grid";
 
 const descriptions: Record<string, string> = {
-  Action: "Fast, reflex-testing action games you can play instantly in your browser.",
   Racing: "Free online racing games — speed, steering and neon tracks, no download needed.",
   Puzzle: "Brain-teasing puzzle games, from tile merging to falling blocks.",
-  "Multiplayer (.io)": "Multiplayer .io style games to play against players around the world.",
   Shooting: "Aim and shoot in free browser shooting games.",
   Sports: "Pool, ball games and more free online sports titles.",
   "Board & Card": "Chess and classic board games, free in your browser.",
   Arcade: "Classic arcade fun — runners, flappers and one-button challenges.",
   "Tycoon & Idle": "Build, grow and automate in tycoon and idle games.",
   Adventure: "Explore mazes, dungeons and story adventures online.",
-  Girls: "Fun, colourful games picked for girls of all ages.",
 };
 
 export function generateStaticParams() {

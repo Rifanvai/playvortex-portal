@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { Preview, GameCard, FavButton } from "@/components/art";
-import { catSlug } from "@/components/shell";
+import { catSlug, Footer } from "@/components/shell";
 import { games, visibleCategories, type Game, type Category } from "@/lib/games";
 
 const catIcons: Record<string, React.ReactNode> = {
@@ -327,7 +327,8 @@ return [tile];
             <h2 className="mb-2 text-lg font-black text-navy">Free Online Games at {brand.name}</h2>
             <p>
               {brand.name} is a free browser gaming portal with {games.length} games you can play
-              right away — puzzle, arcade, racing, sports and board games, with no downloads and
+              right away — puzzle, arcade, adventure, racing, sports, board, shooting and idle
+              games, with no downloads and
               no sign-up needed. Every game runs in your web browser on phone, tablet or desktop.
             </p>
             <p className="mt-3">
@@ -338,41 +339,7 @@ return [tile];
           </section>
         </div>
 
-        <footer className="footer-angled mt-10 bg-white pb-[92px] text-sm text-navy/70 lg:pb-0">
-          <div className="mx-auto grid grid-cols-2 gap-8 px-5 pb-10 pt-14 lg:grid-cols-4 lg:px-6">
-            <div className="col-span-2 lg:col-span-1">
-              <p className="text-lg font-black text-navy">Play<span className="text-cyan2">Vortex</span></p>
-              <p className="mt-2 max-w-xs leading-relaxed">Free browser games — puzzle, arcade, racing, sports and board games. No download, no sign-up.</p>
-            </div>
-            <nav aria-label="Categories">
-              <p className="mb-3 font-black text-navy">Categories</p>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
-                {liveCats.slice(0, 6).map((c) => <li key={c}><Link className="hover:text-cyan2" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
-              </ul>
-            </nav>
-            <nav aria-label="More categories">
-              <p className="mb-3 font-black text-navy">More Games</p>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
-                {liveCats.slice(6).map((c) => <li key={c}><Link className="hover:text-cyan2" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
-                <li><a href="#trending" className="hover:text-cyan2">Trending</a></li>
-                <li><a href="#new" className="hover:text-cyan2">New</a></li>
-              </ul>
-            </nav>
-            <nav aria-label="Company">
-              <p className="mb-3 font-black text-navy">Company</p>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
-                <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
-                <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
-                <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>
-                <li><Link href="/dmca" className="hover:text-cyan2">DMCA</Link></li>
-                <li><Link href="/contact" className="hover:text-cyan2">Contact</Link></li>
-              </ul>
-            </nav>
-          </div>
-          <p className="border-t border-navy/10 px-5 py-5 text-xs text-navy/50 lg:px-6">
-            © {new Date().getFullYear()} {brand.name}. All games belong to their respective owners.
-          </p>
-        </footer>
+        <Footer />
       </main>
 
       {/* Mobile bottom nav — white Poki-style bar */}

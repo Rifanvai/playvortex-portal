@@ -8,6 +8,48 @@ const liveCats = visibleCategories;
 export const catSlug = (c: string) =>
   c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+/** One shared footer for every page — home, category, legal and game pages. */
+export function Footer() {
+  const half = Math.ceil(liveCats.length / 2);
+  return (
+    <footer className="footer-angled mt-10 bg-white pb-[92px] text-sm text-navy/70 lg:pb-0">
+      <div className="mx-auto grid grid-cols-2 gap-8 px-5 pb-10 pt-14 lg:grid-cols-4 lg:px-6">
+        <div className="col-span-2 lg:col-span-1">
+          <p className="text-lg font-black text-navy">Play<span className="text-cyan2">Vortex</span></p>
+          <p className="mt-2 max-w-xs leading-relaxed">Free browser games — puzzle, arcade, adventure, racing, sports, board, shooting and idle games. No download, no sign-up.</p>
+        </div>
+        <nav aria-label="Categories">
+          <p className="mb-3 font-black text-navy">Categories</p>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
+            {liveCats.slice(0, half).map((c) => <li key={c}><Link className="hover:text-cyan2" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="More categories">
+          <p className="mb-3 font-black text-navy">More Games</p>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
+            {liveCats.slice(half).map((c) => <li key={c}><Link className="hover:text-cyan2" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
+            <li><Link href="/games?section=trending" className="hover:text-cyan2">Trending</Link></li>
+            <li><Link href="/games?section=new" className="hover:text-cyan2">New</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <p className="mb-3 font-black text-navy">Company</p>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
+            <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
+            <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
+            <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>
+            <li><Link href="/dmca" className="hover:text-cyan2">DMCA</Link></li>
+            <li><Link href="/contact" className="hover:text-cyan2">Contact</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <p className="border-t border-navy/10 px-5 py-5 text-xs text-navy/50 lg:px-6">
+        © {new Date().getFullYear()} {brand.name}. All games belong to their respective owners and are credited on each game page.
+      </p>
+    </footer>
+  );
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-0">
@@ -28,32 +70,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6">{children}</main>
-      <footer className="footer-angled mt-10 bg-white pb-[92px] text-sm text-navy/70 lg:pb-0">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-8 px-5 py-10 sm:grid-cols-3">
-          <div>
-            <p className="text-lg font-black text-navy">{brand.name}</p>
-            <p className="mt-2 max-w-xs leading-relaxed">Free browser games you can play instantly — no download, no sign-up.</p>
-          </div>
-          <nav aria-label="Game categories">
-            <p className="mb-3 font-black text-navy">Categories</p>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-              {liveCats.map((c) => <li key={c}><Link href={`/category/${catSlug(c)}`} className="hover:text-cyan2">{c}</Link></li>)}
-            </ul>
-          </nav>
-          <nav aria-label="Company">
-            <p className="mb-3 font-black text-navy">Company</p>
-            <ul className="space-y-2">
-              <li><Link href="/games" className="hover:text-cyan2">All Games</Link></li>
-              <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
-              <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>
-              <li><Link href="/dmca" className="hover:text-cyan2">DMCA</Link></li>
-              <li><Link href="/contact" className="hover:text-cyan2">Contact</Link></li>
-            </ul>
-          </nav>
-        </div>
-        <p className="mx-auto max-w-[1240px] border-t border-navy/10 px-5 py-5 text-xs text-navy/50">© {new Date().getFullYear()} {brand.name}. All games belong to their respective owners and are credited on each game page.</p>
-      </footer>
+      <Footer />
       <BottomNav />
     </div>
   );

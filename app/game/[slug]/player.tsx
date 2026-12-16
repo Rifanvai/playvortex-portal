@@ -108,18 +108,18 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
 
-  const btn = "flex h-10 w-9 shrink-0 items-center justify-center gap-1 rounded-full bg-card text-[13px] font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-2.5 xl:px-3";
+  const btn = "flex h-9 w-8 shrink-0 sm:h-10 sm:w-9 items-center justify-center gap-1 rounded-full bg-card text-[13px] font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-2.5 xl:px-3";
 
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-10">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full min-w-0 items-center gap-0.5 rounded-full bg-white py-1.5 pl-2.5 pr-1 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+        <div className="relative mx-auto flex w-full min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Link href="/" aria-label={`${brand.name} home`} className="flex items-center gap-2">
             <svg width="30" height="30" className="shrink-0 sm:h-[34px] sm:w-[34px]" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0096C7" /><stop offset="1" stopColor="#2EC4B6" /></linearGradient></defs>
               <rect width="40" height="40" rx="10" fill="url(#lgp)" /><path d="M16 12 L29 20 L16 28 Z" fill="white" />
             </svg>
-            <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-navy sm:text-lg">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
+            <span className="whitespace-nowrap text-base font-black tracking-tight text-navy sm:text-lg">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
           <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy sm:gap-1">
             <Link href="/games?section=trending" aria-label="Trending games" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Flame size={21} /></Link>
@@ -204,7 +204,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="mx-auto mt-4 flex flex-wrap items-center gap-1.5 rounded-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
+                <div className="mx-auto mt-4 flex min-w-0 flex-wrap items-center gap-1.5 overflow-hidden rounded-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
                   <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
@@ -227,6 +227,16 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={`${btn} !bg-navy !text-white`} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
                   <button className={btn} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
+
+
+                <section aria-label="How to play and controls" className="mx-auto mt-3 rounded-3xl bg-white p-4 shadow-tile sm:p-5" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
+                  <h3 className="mb-1.5 flex items-center gap-2 text-base font-black text-navy"><Keyboard size={17} className="text-cyan2" /> How to Play &amp; Controls</h3>
+                  <p className="line-clamp-2 text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-navy/65">
+                    <span className="font-black text-navy">PC:</span> {game.controls.join(" · ")}.{" "}
+                    <span className="font-black text-navy">Mobile:</span> tap, swipe or use the on-screen controls where the game provides them.
+                  </p>
+                </section>
 
                 {game.aspect >= 1.3 && !rotateDismissed && (
                   <div className="mt-3 flex items-center gap-2 rounded-2xl bg-white/80 px-4 py-2.5 text-xs font-bold text-navy/75 sm:hidden" role="note">

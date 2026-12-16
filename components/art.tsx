@@ -282,8 +282,8 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
           window.dispatchEvent(new Event("favorites-changed"));
         } catch { /* local only */ }
       }}
-      className={`absolute right-1.5 top-1.5 z-20 flex h-7 w-7 sm:right-2 sm:top-2 sm:h-8 sm:w-8 items-center justify-center rounded-full shadow transition active:scale-90 ${fav ? "bg-rose-500 text-white" : "bg-white/95 text-navy hover:text-rose-500"} ${className}`}>
-      <Heart size={15} fill={fav ? "currentColor" : "none"} />
+      className={`absolute right-1.5 top-1.5 z-20 flex h-[26px] w-[26px] sm:right-2 sm:top-2 sm:h-8 sm:w-8 items-center justify-center rounded-full shadow backdrop-blur transition active:scale-90 ${fav ? "bg-rose-500 text-white" : "bg-white/85 text-navy hover:text-rose-500"} ${className}`}>
+      <Heart size={13} className="sm:h-[15px] sm:w-[15px]" fill={fav ? "currentColor" : "none"} />
     </button>
   );
 }

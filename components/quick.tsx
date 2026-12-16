@@ -46,7 +46,7 @@ export function QuickActions() {
               <input ref={inputRef} type="text" inputMode="search" value={query} onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && results[0]) window.location.href = `/game/${results[0].slug}`; if (e.key === "Escape") setMode(""); }}
                 placeholder="Search games…" aria-label="Search games"
-                className="mb-3 min-h-11 w-full rounded-full bg-[#E6FFFA] px-4 py-2.5 text-sm font-semibold text-navy outline-none placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2" />
+                className="mb-3 min-h-11 w-full rounded-full bg-[#E6FFFA] px-4 py-2.5 text-base font-semibold text-navy outline-none sm:text-sm placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2" />
             )}
             {mode === "search" && !query && (
               <div className="mb-3">

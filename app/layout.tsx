@@ -7,6 +7,7 @@ const description = "Play free browser games online — racing, puzzle, action, 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#62E3CF",
 };
 

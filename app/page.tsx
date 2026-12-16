@@ -48,7 +48,7 @@ function Logo() {
         <rect width="40" height="40" rx="11" fill="#0096C7" />
         <path d="M16 12 L29 20 L16 28 Z" fill="white" />
       </svg>
-      <span className="text-[17px] font-black tracking-tight text-navy sm:text-xl">
+      <span className="text-base font-black tracking-tight text-navy sm:text-xl">
         Play<span className="text-cyan2">Vortex</span>
       </span>
     </Link>
@@ -164,7 +164,7 @@ export default function HomePage() {
 
       {/* Floating white pill header */}
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full min-w-0 items-center gap-0.5 rounded-full bg-white py-1.5 pl-2.5 pr-1 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+        <div className="relative mx-auto flex w-full min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Logo />
           {searchOpen ? (
             <div className="relative min-w-0 flex-1">
@@ -182,7 +182,7 @@ export default function HomePage() {
                   if (e.key === "Enter" && results[0]) window.location.href = `/game/${results[0].slug}`;
                 }}
                 placeholder="Search games…"
-                className="min-h-11 w-full rounded-full bg-[#E6FFFA] py-2.5 pl-9 pr-9 text-sm font-semibold text-navy outline-none placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2"
+                className="min-h-11 w-full rounded-full bg-[#E6FFFA] py-2.5 pl-9 pr-9 text-base font-semibold text-navy outline-none sm:text-sm placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2"
               />
               <button onClick={() => { setQuery(""); setSearchOpen(false); }} aria-label="Close search"
                 className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-navy/60 hover:bg-white">
@@ -265,7 +265,7 @@ export default function HomePage() {
                       <span className="mt-0.5 block text-[13px] font-semibold text-white/85">by {g.source}</span>
                     </span>
                   </Link>
-                  <FavButton game={g} className="!h-9 !w-9" />
+                  <FavButton game={g} />
                   </div>
                 ) : (
                   <GameCard key={g.slug} game={g} span={spanFor(i)} />
@@ -338,9 +338,9 @@ return [tile];
           </section>
         </div>
 
-        <footer className="footer-angled mt-10 bg-white text-sm text-navy/70">
-          <div className="mx-auto grid gap-8 px-5 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
-            <div>
+        <footer className="footer-angled mt-10 bg-white pb-[92px] text-sm text-navy/70 lg:pb-0">
+          <div className="mx-auto grid grid-cols-2 gap-8 px-5 pb-10 pt-14 lg:grid-cols-4 lg:px-6">
+            <div className="col-span-2 lg:col-span-1">
               <p className="text-lg font-black text-navy">Play<span className="text-cyan2">Vortex</span></p>
               <p className="mt-2 max-w-xs leading-relaxed">Free browser games — puzzle, arcade, racing, sports and board games. No download, no sign-up.</p>
             </div>
@@ -360,7 +360,7 @@ return [tile];
             </nav>
             <nav aria-label="Company">
               <p className="mb-3 font-black text-navy">Company</p>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
                 <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
                 <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
                 <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>

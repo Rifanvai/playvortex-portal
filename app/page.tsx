@@ -69,7 +69,7 @@ function Section({ title, icon, items, band, href }: {
           ))}
         </div>
         {band && href && (
-          <div className="relative z-10 -mb-10 mt-4 flex justify-center">
+          <div className="relative z-10 mb-1 mt-4 flex justify-center">
             <Link href={href} className="rounded-full bg-white px-6 py-2.5 text-sm font-extrabold text-navy shadow-pill transition hover:scale-105">Show more</Link>
           </div>
         )}
@@ -260,12 +260,12 @@ export default function HomePage() {
                 <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
                   <LayoutGrid size={24} aria-hidden /> All Categories
                 </h2>
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-8">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {liveCats.map((c) => (
                     <Link key={c} href={`/category/${catSlug(c)}`}
-                      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-[18px] bg-white p-3 text-center shadow-tile transition hover:-translate-y-0.5 hover:shadow-pill">
+                      className="flex h-[68px] items-center gap-3 rounded-[18px] bg-white px-4 shadow-tile transition hover:-translate-y-0.5 hover:shadow-pill sm:h-[92px] sm:px-5">
                       <span className="text-cyan2">{catIcons[c]}</span>
-                      <span className="text-[11px] font-black uppercase leading-tight tracking-wide text-navy sm:text-xs">{c}</span>
+                      <span className="text-left text-xs font-black uppercase leading-tight tracking-wide text-navy sm:text-sm">{c}</span>
                     </Link>
                   ))}
                 </div>

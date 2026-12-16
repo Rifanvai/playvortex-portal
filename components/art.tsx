@@ -1,7 +1,7 @@
 "use client";
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { Play, Flame, Sparkles, Crown } from "lucide-react";
+import { Play, Sparkles, Heart } from "lucide-react";
 import type { Game } from "@/lib/games";
 
 /* Rich illustrated SVG cover art — original generic scenes per game type.
@@ -261,19 +261,50 @@ export function badgeFor(game: Game) {
   return null;
 }
 
+export function FavButton({ game, className = "" }: { game: Game; className?: string }) {
+  const [fav, setFav] = useState(false);
+  useEffect(() => {
+    const read = () => { try { setFav((JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[]).includes(game.slug)); } catch { setFav(false); } };
+    read();
+    window.addEventListener("favorites-changed", read);
+    window.addEventListener("storage", read);
+    return () => { window.removeEventListener("favorites-changed", read); window.removeEventListener("storage", read); };
+  }, [game.slug]);
+  return (
+    <button type="button" aria-label={fav ? `Remove ${game.title} from favorites` : `Add ${game.title} to favorites`} aria-pressed={fav}
+      onClick={(e) => {
+        e.preventDefault(); e.stopPropagation();
+        try {
+          const favs: string[] = [...new Set(JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[])];
+          const next = fav ? favs.filter((x) => x !== game.slug) : [game.slug, ...favs];
+          localStorage.setItem("favorites", JSON.stringify(next));
+          setFav(!fav);
+          window.dispatchEvent(new Event("favorites-changed"));
+        } catch { /* local only */ }
+      }}
+      className={`absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-full shadow transition active:scale-90 ${fav ? "bg-rose-500 text-white" : "bg-white/95 text-navy hover:text-rose-500"} ${className}`}>
+      <Heart size={15} fill={fav ? "currentColor" : "none"} />
+    </button>
+  );
+}
+
 export function GameCard({ game, span }: { game: Game; span?: string }) {
   const badge = badgeFor(game);
   return (
-    <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
-      className={`group relative block overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60 active:scale-[.98] ${span ?? "aspect-square"}`}>
-      <Preview game={game} square />
-      {badge && (
-        <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-black tracking-wide text-navy shadow">
-          <Sparkles size={11} className="text-cyan2" />{badge.label}
-        </span>
-      )}
-      <span className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={15} fill="currentColor" /></span><span className="absolute inset-x-0 bottom-0 z-10 truncate bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.35)_50%,transparent_100%)] px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
-    </Link>
+    <div className={`group relative overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill active:scale-[.98] ${span ?? "aspect-square"}`}>
+      <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
+        className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
+        <Preview game={game} square />
+        {badge && (
+          <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-black tracking-wide text-navy shadow">
+            <Sparkles size={11} className="text-cyan2" />{badge.label}
+          </span>
+        )}
+        <span className="absolute left-1/2 top-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={17} fill="currentColor" /></span>
+        <span className="absolute inset-x-0 bottom-0 z-10 truncate bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.35)_50%,transparent_100%)] px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
+      </Link>
+      <FavButton game={game} />
+    </div>
   );
 }
 

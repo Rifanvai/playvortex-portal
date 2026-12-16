@@ -81,9 +81,10 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
   const toggleFav = () => {
     try {
-      const favs: string[] = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+      const favs: string[] = [...new Set(JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[])];
       const next = fav ? favs.filter((s) => s !== game.slug) : [game.slug, ...favs];
       localStorage.setItem("favorites", JSON.stringify(next));
+      window.dispatchEvent(new Event("favorites-changed"));
     } catch { /* ignore */ }
     setFav(!fav);
   };

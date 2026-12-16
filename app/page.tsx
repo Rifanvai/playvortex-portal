@@ -8,7 +8,7 @@ import {
   Gamepad2, Coins, Compass, Heart, Home,
 } from "lucide-react";
 import { brand } from "@/lib/brand";
-import { Preview, GameCard } from "@/components/art";
+import { Preview, GameCard, FavButton } from "@/components/art";
 import { catSlug } from "@/components/shell";
 import { games, visibleCategories, type Game, type Category } from "@/lib/games";
 
@@ -100,6 +100,7 @@ export default function HomePage() {
   const [recent, setRecent] = useState<Game[]>([]);
   const [favorites, setFavorites] = useState<Game[]>([]);
   const [favDrawer, setFavDrawer] = useState(false);
+  const [picking, setPicking] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -112,6 +113,13 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => { if (searchOpen) inputRef.current?.focus(); }, [searchOpen]);
+
+  useEffect(() => {
+    const read = () => { try { const favs: string[] = [...new Set(JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[])]; setFavorites(favs.map((x) => games.find((g) => g.slug === x)).filter(Boolean) as Game[]); } catch { /* empty */ } };
+    window.addEventListener("favorites-changed", read);
+    window.addEventListener("storage", read);
+    return () => { window.removeEventListener("favorites-changed", read); window.removeEventListener("storage", read); };
+  }, []);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -128,8 +136,10 @@ export default function HomePage() {
   );
 
   const surprise = () => {
+    if (picking) return;
+    setPicking(true);
     const g = games[Math.floor(Math.random() * games.length)];
-    window.location.href = `/game/${g.slug}`;
+    window.setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650);
   };
 
   const bySlug = (slug: string) => games.find((g) => g.slug === slug)!;
@@ -178,9 +188,25 @@ export default function HomePage() {
                 className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-navy/60 hover:bg-white">
                 <X size={16} />
               </button>
-              {query.trim() && (
-                <div className="absolute inset-x-0 top-full z-50 mt-3 overflow-hidden rounded-3xl bg-white shadow-pill ring-1 ring-navy/10">
-                  {results.length === 0 ? (
+              {(
+                <div className="absolute inset-x-0 top-full z-50 mt-3 overflow-hidden rounded-3xl bg-white shadow-pill ring-1 ring-navy/10" role="dialog" aria-label="Search games">
+                  {!query.trim() ? (
+                    <div className="px-4 py-4">
+                      <p className="mb-2 text-xs font-black uppercase tracking-wide text-navy/50">Popular Tags</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {["Puzzle", "Arcade", "Adventure", "Racing", "2048", "Chess", "Bird"].map((t) => (
+                          <button key={t} onClick={() => setQuery(t)} className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-xs font-extrabold text-navy hover:bg-cyan2 hover:text-white">{t}</button>
+                        ))}
+                      </div>
+                      <p className="mb-2 mt-4 text-xs font-black uppercase tracking-wide text-navy/50">Trending Games</p>
+                      {games.filter((g) => g.trending).slice(0, 4).map((g) => (
+                        <Link key={g.slug} href={`/game/${g.slug}`} className="-mx-1 flex items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-[#E6FFFA]">
+                          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl"><Preview game={g} square thumb /></span>
+                          <span className="min-w-0"><span className="block truncate text-sm font-bold text-navy">{g.title}</span><span className="block text-xs text-navy/50">{g.category}</span></span>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : results.length === 0 ? (
                     <div className="px-4 py-4 text-sm text-navy/60"><p className="font-bold text-navy">No games found for “{query}”.</p><p className="mt-1">Try a game name, a category like Puzzle, or a keyword like racing.</p></div>
                   ) : results.map((g) => (
                     <Link key={g.slug} href={`/game/${g.slug}`} className="flex items-center gap-3 px-3 py-2 hover:bg-[#E6FFFA]">
@@ -227,8 +253,8 @@ export default function HomePage() {
               {visible.flatMap((g, i) => {
                 const tile = (
                 activeCat === "All Games" && i === 0 ? (
-                  <Link key={g.slug} href={`/game/${g.slug}`} title={g.title} aria-label={`Play ${g.title}`}
-                    className="group relative col-span-2 row-span-2 block h-full w-full overflow-hidden rounded-[18px] bg-white shadow-tile transition hover:shadow-pill active:scale-[.99]">
+                  <div key={g.slug} className="group relative col-span-2 row-span-2 h-full w-full overflow-hidden rounded-[18px] bg-white shadow-tile transition hover:shadow-pill active:scale-[.99]">
+                  <Link href={`/game/${g.slug}`} title={g.title} aria-label={`Play ${g.title}`} className="absolute inset-0 block">
                     <Preview game={g} square />
                     <span className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 50%, transparent 100%)" }} />
                     <span className="absolute left-1/2 top-[42%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-pill transition group-hover:scale-110 sm:h-20 sm:w-20">
@@ -239,6 +265,8 @@ export default function HomePage() {
                       <span className="mt-0.5 block text-[13px] font-semibold text-white/85">by {g.source}</span>
                     </span>
                   </Link>
+                  <FavButton game={g} className="!h-9 !w-9" />
+                  </div>
                 ) : (
                   <GameCard key={g.slug} game={g} span={spanFor(i)} />
                 ));
@@ -363,6 +391,8 @@ return [tile];
         </button>
       </nav>
 
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]" role="status"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+
       {drawer && (
         <div className="fixed inset-0 z-50">
           <div className="absolute inset-0 bg-navy/50" onClick={() => setDrawer(false)} />
@@ -399,15 +429,15 @@ return [tile];
       {favDrawer && (
         <div className="fixed inset-0 z-50">
           <div className="absolute inset-0 bg-navy/50" onClick={() => setFavDrawer(false)} />
-          <aside role="dialog" aria-modal="true" aria-label="Favorite games" className="absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col bg-white p-5 shadow-2xl">
+          <aside role="dialog" aria-modal="true" aria-label="My Favorite Games" className="absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col bg-white p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-black text-navy"><Heart size={19} className="text-rose-500" /> Favorites</h2>
+              <h2 className="flex items-center gap-2 text-lg font-black text-navy"><Heart size={19} className="text-rose-500" /> My Favorite Games</h2>
               <button onClick={() => setFavDrawer(false)} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6FFFA] text-navy" aria-label="Close favorites"><X size={17} /></button>
             </div>
             {favorites.length === 0 ? (
               <div className="rounded-3xl bg-[#E6FFFA] p-5 text-sm leading-relaxed text-navy/60">
                 <p className="font-bold text-navy">No favorite games yet.</p>
-                <p className="mt-1">Open a game and tap the heart button — it will be saved here on this device, no sign-up needed.</p>
+                <p className="mt-1">Tap the heart on any game card or game page — it will be saved here on this device, no sign-up needed.</p>
               </div>
             ) : (
               <div className="space-y-2 overflow-y-auto">
@@ -421,7 +451,7 @@ return [tile];
                       </span>
                     </Link>
                     <button aria-label={`Remove ${g.title} from favorites`}
-                      onClick={() => { const next = favorites.filter((f) => f.slug !== g.slug); setFavorites(next); try { localStorage.setItem("favorites", JSON.stringify(next.map((f) => f.slug))); } catch { /* local only */ } }}
+                      onClick={() => { const next = favorites.filter((f) => f.slug !== g.slug); setFavorites(next); try { localStorage.setItem("favorites", JSON.stringify(next.map((f) => f.slug))); window.dispatchEvent(new Event("favorites-changed")); } catch { /* local only */ } }}
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-rose-500 hover:bg-white">
                       <X size={16} />
                     </button>

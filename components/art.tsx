@@ -272,7 +272,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
           <Sparkles size={11} className="text-cyan2" />{badge.label}
         </span>
       )}
-      <span className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={15} fill="currentColor" /></span><span className="absolute inset-x-0 bottom-0 z-10 truncate bg-gradient-to-t from-black/85 via-black/35 to-transparent px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
+      <span className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={15} fill="currentColor" /></span><span className="absolute inset-x-0 bottom-0 z-10 truncate bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.35)_50%,transparent_100%)] px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
     </Link>
   );
 }

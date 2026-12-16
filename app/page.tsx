@@ -54,7 +54,7 @@ function Section({ title, icon, items, band, href }: {
     </>
   );
   return (
-    <section className={`relative scroll-mt-24 py-7 pb-14 sm:py-9 sm:pb-16 ${band ? `band-angled ${band}` : ""}`}>
+    <section className={`relative scroll-mt-24 pb-16 pt-7 sm:pt-9 ${band ? `band-angled ${band}` : ""}`}>
       <div className="mx-auto px-3 sm:px-5 lg:px-6">
         {href ? (
           <Link href={href} className="mb-3.5 flex items-center justify-between gap-3" aria-label={`See all ${title}`}>{head}</Link>
@@ -90,9 +90,9 @@ export default function HomePage() {
 
   useEffect(() => {
     try {
-      const slugs: string[] = JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]");
+      const slugs: string[] = [...new Set(JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]") as string[])];
       setRecent(slugs.map((s) => games.find((g) => g.slug === s)).filter(Boolean) as Game[]);
-      const favs: string[] = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+      const favs: string[] = [...new Set(JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[])];
       setFavorites(favs.map((s) => games.find((g) => g.slug === s)).filter(Boolean) as Game[]);
     } catch { /* honest empty state */ }
   }, []);
@@ -217,7 +217,7 @@ export default function HomePage() {
                   <Link key={g.slug} href={`/game/${g.slug}`} title={g.title} aria-label={`Play ${g.title}`}
                     className="group relative col-span-2 row-span-2 block h-full w-full overflow-hidden rounded-[18px] bg-white shadow-tile transition hover:shadow-pill active:scale-[.99]">
                     <Preview game={g} square />
-                    <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <span className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 50%, transparent 100%)" }} />
                     <span className="absolute left-1/2 top-[42%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-pill transition group-hover:scale-110 sm:h-20 sm:w-20">
                       <Play size={30} className="ml-1 text-cyan2" fill="currentColor" />
                     </span>

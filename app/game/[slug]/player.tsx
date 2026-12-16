@@ -143,6 +143,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             </svg>
             <span className="whitespace-nowrap text-base font-black tracking-tight text-navy sm:text-lg">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
+          <span aria-hidden className="mx-0.5 h-6 w-px shrink-0 bg-navy/10 sm:mx-1" />
           <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy sm:gap-1">
             <Link href="/games?section=trending" aria-label="Trending games" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Flame size={21} /></Link>
             <Link href="/games?section=new" aria-label="New games" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Sparkles size={21} /></Link>

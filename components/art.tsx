@@ -299,6 +299,9 @@ export function GameCard({ game, span, clean }: { game: Game; span?: string; cle
         <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
           className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
           <Preview game={game} square />
+          {game.isNew && (
+            <span className="absolute left-0 top-2 z-10 rounded-r-full bg-rose-500 py-0.5 pl-1.5 pr-2 text-[9px] font-black uppercase tracking-wide text-white shadow">New</span>
+          )}
           <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>
         </Link>
       </div>

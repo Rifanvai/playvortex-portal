@@ -33,7 +33,7 @@ export function QuickActions() {
         <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
         {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white ring-2 ring-white">{favorites.length}</span>}
       </button>
-      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#7DF5E3]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
       {mode && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/50 p-4 pt-20" onClick={() => setMode("")}>
           <div role="dialog" aria-modal="true" aria-label={mode === "search" ? "Search games" : "My Favorite Games"}
@@ -106,7 +106,7 @@ export function BottomNav() {
         <button onClick={() => { setPicking(true); const pool = games.filter((x) => !window.location.pathname.endsWith("/" + x.slug)); const g = pool[Math.floor(Math.random() * pool.length)]; setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650); }} className={item}><Gamepad2 size={21} /> Random</button>
         <button onClick={() => setRecentOpen(true)} className={item}><History size={21} /> Recent</button>
       </nav>
-      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#7DF5E3]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
       {recentOpen && (
         <div className="fixed inset-0 z-50">
           <div className="absolute inset-0 bg-navy/50" onClick={() => setRecentOpen(false)} />

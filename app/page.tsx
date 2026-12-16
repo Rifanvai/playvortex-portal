@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Search, Flame, Sparkles, History, X,
+  Search, Flame, Sparkles, History, X, ChevronRight,
   LayoutGrid, Zap, Car, Puzzle, Users, Crosshair, Trophy, Spade,
   Gamepad2, Coins, Compass, Heart, Home,
 } from "lucide-react";
@@ -103,9 +103,38 @@ export default function HomePage() {
   const countFor = (c: string) => (c === "All Games" ? games.length : games.filter((g) => g.category === c).length);
   const liveCats = visibleCategories;
 
-  /* Featured 2x2 tiles every 7 tiles for Poki-style rhythm. */
-  const spanFor = (i: number) =>
-    i === 0 || i === 7 || i === 14 ? "col-span-2 row-span-2 h-full w-full" : "h-full w-full";
+  /* Poki bento rhythm, repeating every 11 games:
+     A: 2x2 + 2 stacked · B: 1+1+1 · C: 2 stacked + 2x2 · D: 1x1 + 2x1.
+     Mobile (3 cols) placement is explicit so C stacks on the left;
+     larger screens flow dense with the same spans. */
+  const spanFor = (i: number) => {
+    const pos = i % 11;
+    /* Full literal class names so Tailwind generates them. */
+    const cell: Record<number, string> = {
+      0: "col-span-2 row-span-2 max-[639px]:col-start-1",
+      1: "max-[639px]:col-start-3", 2: "max-[639px]:col-start-3",
+      3: "max-[639px]:col-start-1", 4: "max-[639px]:col-start-2", 5: "max-[639px]:col-start-3",
+      6: "max-[639px]:col-start-1", 7: "max-[639px]:col-start-1",
+      8: "col-span-2 row-span-2 max-[639px]:col-start-2",
+      9: "max-[639px]:col-start-1", 10: "col-span-2 max-[639px]:col-start-2",
+    };
+    const rowStart: Record<number, string[]> = {
+      0: ["max-[639px]:row-start-1", "max-[639px]:row-start-7"],
+      1: ["max-[639px]:row-start-1", "max-[639px]:row-start-7"],
+      2: ["max-[639px]:row-start-2", "max-[639px]:row-start-8"],
+      3: ["max-[639px]:row-start-3", "max-[639px]:row-start-9"],
+      4: ["max-[639px]:row-start-3", "max-[639px]:row-start-9"],
+      5: ["max-[639px]:row-start-3", "max-[639px]:row-start-9"],
+      6: ["max-[639px]:row-start-4", "max-[639px]:row-start-10"],
+      7: ["max-[639px]:row-start-5", "max-[639px]:row-start-11"],
+      8: ["max-[639px]:row-start-4", "max-[639px]:row-start-10"],
+      9: ["max-[639px]:row-start-6"],
+      10: ["max-[639px]:row-start-6"],
+    };
+    /* Desktop (8 cols): three wide tiles so the grid packs with no inner holes. */
+    const lgWide = i === 1 || i === 2 || i === 9 ? "lg:col-span-2" : "";
+    return `${cell[pos]} ${rowStart[pos][Math.floor(i / 11)] ?? ""} ${lgWide} h-full w-full`;
+  };
 
   const iconBtn = "relative flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
@@ -117,6 +146,7 @@ export default function HomePage() {
       <header className="sticky top-2.5 z-40 sm:top-3.5">
         <div className="relative mx-auto flex w-[calc(100%-24px)] min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Logo />
+          <span aria-hidden className="mx-0.5 h-6 w-px shrink-0 bg-navy/10 sm:mx-1" />
           {searchOpen ? (
             <div className="relative min-w-0 flex-1">
               <Search size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-navy/40" />
@@ -197,7 +227,23 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Category tiles — white, icon left, name right */}
+          {/* Category rows — transparent header, horizontal scroll of 112px cards */}
+          {liveCats.map((c) => (
+            <section key={c} className="pt-7 sm:pt-9" aria-label={`${c} games`}>
+              <Link href={`/category/${catSlug(c)}`} className="mb-3 flex items-center gap-2" aria-label={`See all ${c} games`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 [&>svg]:h-[18px] [&>svg]:w-[18px] ${catChips[c] ?? "text-cyan-700"}`}>{catIcons[c]}</span>
+                <span className="text-xl font-black tracking-tight text-navy sm:text-2xl">{c} Games</span>
+                <ChevronRight size={22} className="shrink-0 text-navy/60" aria-hidden />
+              </Link>
+              <div className="no-scrollbar -mx-3 flex snap-x scroll-pl-3 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:scroll-pl-5 sm:px-5 lg:-mx-6 lg:scroll-pl-6 lg:px-6">
+                {games.filter((g) => g.category === c).map((g) => (
+                  <GameCard key={g.slug} game={g} clean span="aspect-square w-[112px] shrink-0 snap-start sm:w-[128px]" />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {/* Category pills — white, 2 columns on mobile */}
           <section className="pt-8 sm:pt-10" aria-label="Game categories">
             <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
               <LayoutGrid size={24} aria-hidden /> Categories
@@ -205,11 +251,11 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {liveCats.map((c) => (
                 <Link key={c} href={`/category/${catSlug(c)}`}
-                  className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3 shadow-sm transition hover:scale-[1.03] hover:shadow-[0_8px_20px_rgba(7,59,90,0.12)] sm:px-4 sm:py-3.5">
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl [&>svg]:h-5 [&>svg]:w-5 ${catChips[c] ?? "bg-cyan-100 text-cyan-700"}`}>{catIcons[c]}</span>
+                  className="flex items-center gap-2.5 rounded-full bg-white py-2 pl-2 pr-4 shadow-sm transition hover:scale-[1.03] hover:shadow-[0_8px_20px_rgba(7,59,90,0.12)]">
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full [&>svg]:h-[18px] [&>svg]:w-[18px] ${catChips[c] ?? "bg-cyan-100 text-cyan-700"}`}>{catIcons[c]}</span>
                   <span className="min-w-0 text-left">
-                    <span className="block truncate text-sm font-extrabold text-navy">{c}</span>
-                    <span className="block text-xs font-semibold text-navy/50">{countFor(c)} games</span>
+                    <span className="block truncate text-sm font-extrabold leading-tight text-navy">{c}</span>
+                    <span className="block text-[11px] font-semibold leading-tight text-navy/50">{countFor(c)} games</span>
                   </span>
                 </Link>
               ))}
@@ -252,7 +298,7 @@ export default function HomePage() {
         </button>
       </nav>
 
-      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#EEF6FF]" role="status"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#7DF5E3]" role="status"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
 
       {drawer && (
         <div className="fixed inset-0 z-50">

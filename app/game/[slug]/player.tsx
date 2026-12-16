@@ -343,10 +343,12 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     </p>
                   </section>
                   <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6">
+                    {game.tips.length > 0 && (<>
                     <h3 className="mb-3 flex items-center gap-2 text-lg font-black"><Lightbulb size={18} className="text-amber-300" /> Tips</h3>
                     <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-navy/65">
                       {game.tips.map((t) => <li key={t}>{t}</li>)}
                     </ul>
+                    </>)}
                     <h3 className="mb-3 mt-6 flex items-center gap-2 text-lg font-black"><CircleHelp size={18} className="text-cyan-300" /> FAQ</h3>
                     <div className="space-y-3 text-sm">
                       <div><p className="font-bold text-navy">Is {game.title} free to play?</p>

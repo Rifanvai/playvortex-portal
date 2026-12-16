@@ -19,6 +19,7 @@ const catIcons: Record<string, React.ReactNode> = {
   Puzzle: <Puzzle size={17} />,
   "Multiplayer (.io)": <Users size={17} />,
   Shooting: <Crosshair size={17} />,
+  "Action & Shooting": <Crosshair size={17} />,
   Sports: <Trophy size={17} />,
   "Board & Card": <Spade size={17} />,
   Arcade: <Gamepad2 size={17} />,
@@ -35,6 +36,7 @@ const catChips: Record<string, string> = {
   Sports: "bg-lime-100 text-lime-700",
   "Board & Card": "bg-indigo-100 text-indigo-600",
   Shooting: "bg-slate-200 text-slate-700",
+  "Action & Shooting": "bg-red-100 text-red-600",
   "Tycoon & Idle": "bg-amber-100 text-amber-600",
   Action: "bg-red-100 text-red-600",
   "Multiplayer (.io)": "bg-cyan-100 text-cyan-700",
@@ -175,7 +177,7 @@ export default function HomePage() {
                     <div className="px-4 py-4">
                       <p className="mb-2 text-xs font-black uppercase tracking-wide text-navy/50">Popular Tags</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {["Puzzle", "Arcade", "Adventure", "Racing", "2048", "Chess", "Bird"].map((t) => (
+                        {["Racing", "Car", "Puzzle", "Stickman", "Soccer", "Chess", "Tycoon"].map((t) => (
                           <button key={t} onClick={() => setQuery(t)} className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-xs font-extrabold text-navy hover:bg-cyan2 hover:text-white">{t}</button>
                         ))}
                       </div>
@@ -225,9 +227,12 @@ export default function HomePage() {
             {[...games]
               /* Touch-friendly games first; keyboard/desktop-only last. */
               .sort((a, b) => {
+                /* Catalog games first (trending order), legacy flat-art
+                   games at the bottom; touch-friendly before keyboard. */
+                const legacy = (g: Game) => (g.thumb ? 0 : 1);
                 const score = (g: Game) => g.desktopOnly ? 2
                   : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
-                return score(a) - score(b);
+                return legacy(a) - legacy(b) || score(a) - score(b);
               })
               .map((g, i) => (
                 <GameCard key={g.slug} game={g} span={spanFor(i)} clean />
@@ -243,7 +248,7 @@ export default function HomePage() {
                 <ChevronRight size={22} className="shrink-0 text-navy/60" aria-hidden />
               </Link>
               <div className="no-scrollbar -mx-3 flex snap-x scroll-pl-3 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:scroll-pl-5 sm:px-5 lg:-mx-6 lg:scroll-pl-6 lg:px-6">
-                {games.filter((g) => g.category === c).map((g) => (
+                {games.filter((g) => g.category === c).slice(0, 14).map((g) => (
                   <GameCard key={g.slug} game={g} clean span="aspect-square w-[112px] shrink-0 snap-start sm:w-[128px]" />
                 ))}
               </div>

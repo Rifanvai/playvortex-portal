@@ -233,8 +233,15 @@ function Scene({ game }: { game: Game }) {
 export function Preview({ game, thumb, square }: { game: Game; thumb?: boolean; square?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g-${game.slug}-${uid}`;
+  const [imgOk, setImgOk] = useState(true);
   return (
     <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden>
+      {game.thumb && imgOk && (
+        // Official GameMonetize cover art; on error the SVG art below shows.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={game.thumb} alt="" loading="lazy" onError={() => setImgOk(false)}
+          className="absolute inset-0 z-[1] h-full w-full object-cover" />
+      )}
       <svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">

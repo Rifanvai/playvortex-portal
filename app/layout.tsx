@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { brand } from "@/lib/brand";
 
-const description = "Play free browser games online — puzzle, arcade, adventure, racing, sports, board, shooting and idle games. No download, no sign-up, works on mobile and desktop.";
+const description = "Play free browser games online — action, racing, puzzle, arcade, adventure, sports, board, girls and tycoon games. No download, no sign-up, works on mobile and desktop.";
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -16,6 +16,8 @@ const descriptions: Record<string, string> = {
   Arcade: "Classic arcade fun — runners, flappers and one-button challenges.",
   "Tycoon & Idle": "Build, grow and automate in tycoon and idle games.",
   Adventure: "Explore mazes, dungeons and story adventures online.",
+  "Action & Shooting": "Stickman fights, snipers, shooters and fast action games, free in your browser.",
+  Girls: "Dress-up, makeup, fashion and cooking games for girls, free online.",
 };
 
 export function generateStaticParams() {

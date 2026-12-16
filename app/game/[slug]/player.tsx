@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, ArrowLeft, LoaderCircle,
   ChevronRight, Home, X, Check, Keyboard, MousePointerClick, Hand,
-  Lightbulb, CircleHelp, Gamepad2,
+  Lightbulb, CircleHelp, Gamepad2, Flag,
 } from "lucide-react";
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
@@ -18,6 +18,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [theater, setTheater] = useState(false);
   const [share, setShare] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [reported, setReported] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -108,9 +109,14 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             <AdSlot label="160 × 600" className="h-[600px] w-[160px]" />
           </aside>
 
-          <div className="min-w-0 w-full">
+          <div className="min-w-0 flex-1">
             <div className={`grid gap-6 ${theater ? "" : "lg:grid-cols-[minmax(0,1fr)_340px]"}`}>
-              <section>
+              <section className="min-w-0">
+                <div className="no-scrollbar mb-3 flex w-full min-w-0 gap-3 overflow-x-auto lg:hidden" aria-label="Similar games">
+                  {similar.slice(0, 6).map((g) => (
+                    <div key={g.slug} className="row-tile"><GameCard game={g} span="h-full w-full" /></div>
+                  ))}
+                </div>
                 {/* Stage */}
                 <div ref={stageRef} className="game-stage group relative aspect-video w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
                   {!started ? (
@@ -149,8 +155,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <div className="min-w-0 w-full">
+                <div className="mt-4 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-tile sm:flex-row sm:flex-wrap sm:items-center sm:p-4">
+                  <div className="min-w-0 flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
                     <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
                   </div>
@@ -168,6 +174,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
                   </button>
                   <button className={btn} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
+                  <button className={btn} onClick={() => setReported(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
 
                 <div className="mt-5">
@@ -217,9 +224,15 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
               {/* Similar games */}
               <aside className={theater ? "mt-2" : ""}>
-                <h3 className="mb-3 text-lg font-black tracking-tight">Similar Games</h3>
+                <h3 className="sr-only">Similar Games</h3>
                 <div className={`grid grid-cols-3 gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
-                  {similar.map((g) => <GameCard key={g.slug} game={g} />)}
+                  {similar.flatMap((g, i) => i === 4 ? [
+                    <div key="similar-ad" role="complementary" aria-label="Advertisement placeholder" className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[18px] bg-white/40">
+                      <span className="absolute left-2.5 top-2 text-[8px] font-semibold uppercase tracking-[.24em] text-navy/40">Advertisement</span>
+                      <span className="text-[11px] font-semibold tracking-[.18em] text-navy/35">Ad</span>
+                    </div>,
+                    <GameCard key={g.slug} game={g} />,
+                  ] : [<GameCard key={g.slug} game={g} />])}
                 </div>
               </aside>
             </div>

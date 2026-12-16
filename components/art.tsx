@@ -296,11 +296,9 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
 }
 
 export function GameCard({ game, span, clean, eager }: { game: Game; span?: string; clean?: boolean; eager?: boolean }) {
-  const badge = badgeFor(game);
   if (clean) {
-    /* Poki-style home tile: pure artwork, no heart/badge covering it.
-       Title pill reveals on hover / tap / keyboard focus. Favorite stays
-       available on the game page. */
+    /* Homepage tile — unchanged design (Md: home was already fine):
+       pure artwork, NEW ribbon, title pill on hover / tap / focus. */
     return (
       <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:z-10 hover:scale-[1.04] hover:shadow-[0_10px_24px_rgba(7,59,90,0.18)] active:scale-[1.02] ${span ?? "aspect-square"}`}>
         <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
@@ -314,29 +312,22 @@ export function GameCard({ game, span, clean, eager }: { game: Game; span?: stri
       </div>
     );
   }
+  /* Related / category tile (Poki game page): pure cover artwork, zero
+     text overlays, no title under the thumbnail; new games get only the
+     tiny white corner ribbon with a blue sparkles icon. */
   return (
-    <div className={`group relative overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill active:scale-[.98] ${span ?? "aspect-square"}`}>
+    <div className={`group relative aspect-square overflow-hidden rounded-2xl bg-white/30 shadow-md transition duration-200 hover:z-10 hover:shadow-[0_10px_24px_rgba(7,59,90,0.18)] ${span ?? ""}`}>
       <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
         className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
-        <Preview game={game} square eager={eager} />
-        {(badge || game.desktopOnly) && (
-          <span className="absolute left-1.5 top-1.5 z-10 flex flex-col items-start gap-1 sm:left-2 sm:top-2">
-            {badge && (
-              <span className="flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-black tracking-wide text-navy shadow sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
-                <Sparkles size={11} className="text-cyan2" />{badge.label}
-              </span>
-            )}
-            {game.desktopOnly && (
-              <span className="flex items-center gap-0.5 rounded-full bg-navy px-1.5 py-0.5 text-[9px] font-black tracking-wide text-white shadow sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
-                DESKTOP ONLY
-              </span>
-            )}
+        <span className="absolute inset-0 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+          <Preview game={game} square eager={eager} />
+        </span>
+        {game.isNew && (
+          <span aria-hidden className="absolute left-0 top-2 z-10 flex items-center rounded-r-full bg-white py-1 pl-1.5 pr-2 shadow">
+            <Sparkles size={12} className="text-[#009CFF]" />
           </span>
         )}
-        <span className="absolute left-1/2 top-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={17} fill="currentColor" /></span>
-        <span className="absolute inset-x-0 bottom-0 z-10 truncate bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.35)_50%,transparent_100%)] px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
       </Link>
-      <FavButton game={game} />
     </div>
   );
 }

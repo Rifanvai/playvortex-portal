@@ -54,14 +54,14 @@ function Section({ title, icon, items, band, href }: {
     </>
   );
   return (
-    <section className={`relative py-7 sm:py-9 ${band ? `band-angled ${band}` : ""}`}>
+    <section className={`relative scroll-mt-24 py-7 pb-10 sm:py-9 sm:pb-12 ${band ? `band-angled ${band}` : ""}`}>
       <div className="mx-auto px-3 sm:px-5 lg:px-6">
         {href ? (
           <Link href={href} className="mb-3.5 flex items-center justify-between gap-3" aria-label={`See all ${title}`}>{head}</Link>
         ) : (
           <div className="mb-3.5 flex items-center justify-between gap-3">{head}</div>
         )}
-        <div className="no-scrollbar -mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:gap-4 sm:px-5">
+        <div className="no-scrollbar -mx-3 flex snap-x scroll-pl-3 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:scroll-pl-5 sm:gap-4 sm:px-5">
           {items.map((g) => (
             <div key={g.slug} className="row-tile snap-start">
               <GameCard game={g} span="h-full w-full" />
@@ -118,6 +118,11 @@ export default function HomePage() {
     window.location.href = `/game/${g.slug}`;
   };
 
+  const bySlug = (slug: string) => games.find((g) => g.slug === slug)!;
+  const popular = games.filter((g) => g.trending && !recent.some((r) => r.slug === g.slug));
+  const popularItems = (popular.length >= 4 ? popular : games.filter((g) => g.trending)).slice().reverse();
+  const newItems = ["tower-building","civis","baghchal","guitar-bro","idle-rpg"].map(bySlug);
+  const featuredItems = ["classic-pool","chess","beachy-ball","darkstone","hex-2048","untrusted"].map(bySlug);
   const countFor = (c: string) => (c === "All Games" ? games.length : games.filter((g) => g.category === c).length);
   const liveCats = categories.filter((c) => countFor(c) > 0);
 
@@ -249,12 +254,12 @@ export default function HomePage() {
               </div>
             )}
             <div id="popular">
-              <Section title="Popular Games" icon={<Flame size={24} />} items={games.filter((g) => g.trending)} band="bg-[#FFD23F]" href="/category/arcade" />
+              <Section title="Popular Games" icon={<Flame size={24} />} items={popularItems} band="bg-[#FFD23F]" href="/category/arcade" />
             </div>
             <div id="new">
-              <Section title="New Games" icon={<Sparkles size={24} />} items={games.filter((g) => g.isNew)} band="bg-[#B9A7F2]" href="/category/puzzle" />
+              <Section title="New Games" icon={<Sparkles size={24} />} items={newItems} band="bg-[#B9A7F2]" href="/category/puzzle" />
             </div>
-            <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={games.filter((g) => g.featured)} band="bg-[#F49AC1]" href="/category/adventure" />
+            <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={featuredItems} band="bg-[#F49AC1]" href="/category/adventure" />
             <section className="py-7 sm:py-9">
               <div className="mx-auto px-3 sm:px-5 lg:px-6">
                 <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">

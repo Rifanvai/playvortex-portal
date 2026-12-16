@@ -35,7 +35,9 @@ export interface Game {
   source: string; // original project / author
   license: string;
   aspect: number; // stage width/height fitted to the real game
-  orientation: "portrait" | "landscape"; // from feed width vs height (aspect for legacy)
+  // Fullscreen orientation. "auto" = fill the phone's current orientation,
+  // never force a rotation (used when the feed size is unreliable).
+  orientation: "portrait" | "landscape" | "auto";
   width?: number; // feed design width, when known
   height?: number; // feed design height, when known
   virtualWidth?: number; // fixed-layout embed: render at this width, scale down to fit
@@ -60,9 +62,10 @@ const g = (
     controls: ["Mouse", "Touch"],
     tips: [],
     aspect,
-    // Taller than wide = portrait, wider than tall = landscape (square
-    // games stay landscape so they never force a rotation).
-    orientation: extra.orientation ?? (aspect < 1 ? "portrait" : "landscape"),
+    // Clearly tall = portrait, clearly wide = landscape; near-square
+    // games are "auto" so they never force a rotation.
+    orientation: extra.orientation ??
+      (aspect <= 0.95 ? "portrait" : aspect >= 1.4 ? "landscape" : "auto"),
     ...extra,
   };
 };
@@ -186,9 +189,36 @@ const legacyGames: Game[] = [
  * Legacy open-source games stay at the bottom with author/license credits.
  */
 
+/**
+ * Feed width/height audit (2026-12-16, Md phone screenshot): GameMonetize
+ * declares a default 800x600 for many games whose real design is a tall
+ * mobile portrait layout (e.g. Mahjong Tasty Pairs) — trusting it rotated
+ * portrait games into landscape with huge side bars. So:
+ *  - declared portrait (aspect < 1) and clearly-wide (>= 1.45, e.g.
+ *    1280x720) sizes are trusted;
+ *  - the 800x600 default (aspect 1.333) is NOT trusted: racing / sports /
+ *    action / driving games are landscape, casual puzzle / board / girls /
+ *    tycoon games are portrait (tall 9:16 stage), the rest are "auto"
+ *    (fullscreen fills the current orientation, never force-rotates).
+ */
+const DRIVING = /car|drift|truck|bus|racing|drive|driving|moto|bike|boat|flight|plane|stunt/;
+function catalogOrientation(c: Record<string, unknown>, rawAspect: number):
+  { orientation: Game["orientation"]; aspect: number } {
+  if (rawAspect < 1) return { orientation: "portrait", aspect: rawAspect };
+  if (rawAspect >= 1.45) return { orientation: "landscape", aspect: rawAspect };
+  const category = c.category as string;
+  const slug = c.slug as string;
+  if (["Racing", "Sports", "Action & Shooting"].includes(category) || DRIVING.test(slug))
+    return { orientation: "landscape", aspect: rawAspect };
+  if (["Puzzle", "Board & Card", "Girls", "Tycoon & Idle"].includes(category))
+    return { orientation: "portrait", aspect: 9 / 16 };
+  return { orientation: "auto", aspect: rawAspect };
+}
+
 const catalogGames: Game[] = (catalog as Array<Record<string, unknown>>).map((c) => {
   const slug = c.slug as string;
-  const aspect = (c.aspect as number) || 4 / 3;
+  const rawAspect = (c.aspect as number) || 4 / 3;
+  const { orientation, aspect } = catalogOrientation(c, rawAspect);
   return {
     slug,
     title: c.title as string,
@@ -204,13 +234,10 @@ const catalogGames: Game[] = (catalog as Array<Record<string, unknown>>).map((c)
     source: "GameMonetize",
     license: "Embedded via the official GameMonetize publisher feed",
     aspect,
-    // Orientation stored in the snapshot from the feed's width/height;
-    // fall back to aspect for older snapshots.
-    orientation: (c.orientation as Game["orientation"]) ??
-      (aspect < 1 ? "portrait" : "landscape"),
+    orientation,
     width: c.width as number | undefined,
     height: c.height as number | undefined,
-    maxWidth: aspect < 1 ? 480 : undefined,
+    maxWidth: orientation === "portrait" ? 480 : undefined,
     featured: Boolean(c.featured),
     trending: Boolean(c.trending),
     isNew: Boolean(c.isNew),

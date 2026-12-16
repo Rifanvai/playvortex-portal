@@ -159,17 +159,19 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     const vw = window.innerWidth, vh = window.innerHeight;
     const viewportPortrait = vh >= vw;
     const phoneLike = Math.min(vw, vh) <= 900; // phones/small tablets rotate; desktops don't
+    // "auto" games (unreliable feed size) never force a rotation: they
+    // fill the phone's current orientation and adapt if the user turns it.
     const mismatch = phoneLike &&
       ((game.orientation === "landscape" && viewportPortrait) ||
        (game.orientation === "portrait" && !viewportPortrait));
-    const lockType = game.orientation === "landscape" ? "landscape" : "portrait";
+    const lockType = game.orientation === "auto" ? null : game.orientation;
     const orientation = screen.orientation as ScreenOrientation & {
       lock?: (t: string) => Promise<void>; unlock?: () => void;
     };
     if (stageRef.current?.requestFullscreen && (!mismatch || orientation?.lock)) {
       try {
         await stageRef.current.requestFullscreen();
-        if (phoneLike && orientation?.lock) {
+        if (phoneLike && lockType && orientation?.lock) {
           try { await orientation.lock(lockType); return; }
           catch {
             // Lock refused (e.g. iPad Safari): drop native fullscreen and

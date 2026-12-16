@@ -265,24 +265,19 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
   const badge = badgeFor(game);
   return (
     <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
-      className={`group relative block overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:-translate-y-0.5 hover:shadow-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60 active:scale-[.98] ${span ?? "aspect-square"}`}>
+      className={`group relative block overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60 active:scale-[.98] ${span ?? "aspect-square"}`}>
       <Preview game={game} square />
       {badge && (
         <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-black tracking-wide text-navy shadow">
           <Sparkles size={11} className="text-cyan2" />{badge.label}
         </span>
       )}
-      <span className="absolute inset-x-0 bottom-0 z-10 truncate bg-gradient-to-t from-black/65 to-transparent px-2 pb-1.5 pt-5 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
+      <span className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-cyan2 opacity-0 shadow transition group-hover:opacity-100 group-active:opacity-100"><Play size={15} fill="currentColor" /></span><span className="absolute inset-x-0 bottom-0 z-10 truncate bg-gradient-to-t from-black/85 via-black/35 to-transparent px-2 pb-1.5 pt-8 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
     </Link>
   );
 }
 
-export function AdSlot({ label, className }: { label: string; className?: string }) {
-  return (
-    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-[18px] bg-white/25 text-[11px] font-semibold tracking-[.18em] text-navy/40 ${className ?? ""}`}
-      role="complementary" aria-label="Advertisement placeholder">
-      <span className="absolute left-3 top-1.5 text-[8px] tracking-[.28em] text-navy/35">Advertisement</span>
-      Ad · {label}
-    </div>
-  );
+export function AdSlot(_: { label: string; className?: string }) {
+  // Hidden until real ads are connected — no dummy Advertisement boxes.
+  return null;
 }

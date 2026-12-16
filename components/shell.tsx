@@ -3,7 +3,7 @@ import { Flame, Sparkles } from "lucide-react";
 import { QuickActions } from "@/components/quick";
 import { brand } from "@/lib/brand";
 import { categories, games } from "@/lib/games";
-const liveCats = categories.filter((c) => games.some((g) => g.category === c));
+const liveCats = categories.filter((c) => games.filter((g) => g.category === c).length >= 4);
 
 export const catSlug = (c: string) =>
   c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

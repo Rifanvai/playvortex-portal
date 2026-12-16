@@ -67,7 +67,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     grid-auto-rows: calc((100vw - 48px - 144px) / 10);
   }
 }
-.band-angled { clip-path: polygon(0 14px, 100% 0, 100% calc(100% - 14px), 0 100%); }
+.band-angled { clip-path: polygon(0 10px, 100% 0, 100% calc(100% - 10px), 0 100%); }
 .footer-angled { clip-path: polygon(0 22px, 100% 0, 100% 100%, 0 100%); }
 .row-tile { width: calc((100vw - 84px) / 3); aspect-ratio: 1 / 1; flex-shrink: 0; }
 @media (min-width: 640px) { .row-tile { width: 180px; } }

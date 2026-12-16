@@ -92,7 +92,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const btn = "flex h-11 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-card text-sm font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-3.5";
 
   return (
-    <div className="min-h-screen poki-bg pb-16">
+    <div className="min-h-screen poki-bg pb-24">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
         <div className="mx-auto flex max-w-[1240px] items-center gap-3 rounded-full bg-white px-4 py-2 shadow-pill sm:px-5">
           <Link href="/" className="flex items-center gap-2">
@@ -199,13 +199,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={`${btn} ${theater ? "!bg-navy !text-white" : ""}`} onClick={() => setTheater(!theater)}>
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
                   </button>
-                  <button className={btn} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
+                  <button className={`${btn} !bg-navy !text-white`} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
                   <button className={btn} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
 
-                <div className="mt-5">
-                  <AdSlot label="336 × 280" className="h-[280px] w-full max-w-[336px] sm:h-[120px] sm:max-w-[728px]" />
-                </div>
+                <p className="mt-3 rounded-2xl bg-white/70 px-4 py-2.5 text-center text-xs font-bold text-navy/70 sm:hidden">Tip: rotate your phone sideways for a bigger game view.</p>
 
                 {/* SEO content */}
                 <div className="mt-6 space-y-4">
@@ -252,13 +250,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
               <aside className={theater ? "mt-2" : ""}>
                 <h3 className="sr-only">Similar Games</h3>
                 <div className={`grid grid-cols-3 gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
-                  {similar.flatMap((g, i) => i === 4 ? [
-                    <div key="similar-ad" role="complementary" aria-label="Advertisement placeholder" className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[18px] bg-white/40">
-                      <span className="absolute left-2.5 top-2 text-[8px] font-semibold uppercase tracking-[.24em] text-navy/40">Advertisement</span>
-                      <span className="text-[11px] font-semibold tracking-[.18em] text-navy/35">Ad</span>
-                    </div>,
-                    <GameCard key={g.slug} game={g} />,
-                  ] : [<GameCard key={g.slug} game={g} />])}
+                  {similar.map((g) => <GameCard key={g.slug} game={g} />)}
                 </div>
               </aside>
             </div>

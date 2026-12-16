@@ -54,7 +54,7 @@ function Section({ title, icon, items, band, href }: {
     </>
   );
   return (
-    <section className={`relative scroll-mt-24 py-7 pb-10 sm:py-9 sm:pb-12 ${band ? `band-angled ${band}` : ""}`}>
+    <section className={`relative scroll-mt-24 py-7 pb-14 sm:py-9 sm:pb-16 ${band ? `band-angled ${band}` : ""}`}>
       <div className="mx-auto px-3 sm:px-5 lg:px-6">
         {href ? (
           <Link href={href} className="mb-3.5 flex items-center justify-between gap-3" aria-label={`See all ${title}`}>{head}</Link>
@@ -69,7 +69,7 @@ function Section({ title, icon, items, band, href }: {
           ))}
         </div>
         {band && href && (
-          <div className="relative z-10 mb-1 mt-4 flex justify-center">
+          <div className="relative z-10 mb-2 mt-5 flex justify-center">
             <Link href={href} className="rounded-full bg-white px-6 py-2.5 text-sm font-extrabold text-navy shadow-pill transition hover:scale-105">Show more</Link>
           </div>
         )}
@@ -124,7 +124,7 @@ export default function HomePage() {
   const newItems = ["tower-building","civis","baghchal","guitar-bro","idle-rpg"].map(bySlug);
   const featuredItems = ["classic-pool","chess","beachy-ball","darkstone","hex-2048","untrusted"].map(bySlug);
   const countFor = (c: string) => (c === "All Games" ? games.length : games.filter((g) => g.category === c).length);
-  const liveCats = categories.filter((c) => countFor(c) > 0);
+  const liveCats = categories.filter((c) => countFor(c) >= 4);
 
   const spanFor = (i: number) => {
     if (activeCat !== "All Games") return "h-full w-full";
@@ -135,7 +135,7 @@ export default function HomePage() {
   const iconBtn = "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
-    <div className="poki-bg min-h-screen pb-20 lg:pb-0">
+    <div className="poki-bg min-h-screen pb-24 lg:pb-0">
       <h1 className="sr-only">Play Free Online Games at {brand.name} — no download, no sign-up</h1>
 
       {/* Floating white pill header */}
@@ -229,17 +229,7 @@ export default function HomePage() {
                 ) : (
                   <GameCard key={g.slug} game={g} span={spanFor(i)} />
                 ));
-                // Poki-style in-grid advertisement tiles (same square size, labeled)
-                if (activeCat === "All Games" && (i === 4)) {
-                  return [tile, (
-                    <div key={`ad-tile-${i}`} role="complementary" aria-label="Advertisement placeholder"
-                      className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[18px] bg-white/40">
-                      <span className="absolute left-2.5 top-2 text-[8px] font-semibold uppercase tracking-[.24em] text-navy/40">Advertisement</span>
-                      <span className="text-[11px] font-semibold tracking-[.18em] text-navy/35">Ad</span>
-                    </div>
-                  )];
-                }
-                return [tile];
+return [tile];
               })}
             </div>
           )}
@@ -268,9 +258,9 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {liveCats.map((c) => (
                     <Link key={c} href={`/category/${catSlug(c)}`}
-                      className="flex h-[68px] items-center gap-3 rounded-[18px] bg-white px-4 shadow-tile transition hover:-translate-y-0.5 hover:shadow-pill sm:h-[92px] sm:px-5">
-                      <span className="text-cyan2">{catIcons[c]}</span>
-                      <span className="text-left text-xs font-black uppercase leading-tight tracking-wide text-navy sm:text-sm">{c}</span>
+                      className={`flex h-[76px] items-center gap-3 rounded-[18px] px-4 shadow-tile transition hover:scale-[1.03] hover:shadow-pill sm:h-[92px] sm:px-5 ${c === "Puzzle" ? "bg-gradient-to-br from-violet-400 to-fuchsia-500" : c === "Arcade" ? "bg-gradient-to-br from-amber-400 to-rose-500" : "bg-gradient-to-br from-cyan-400 to-blue-500"}`}>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-navy">{catIcons[c]}</span>
+                      <span className="text-left text-xs font-black uppercase leading-tight tracking-wide text-white drop-shadow sm:text-sm">{c}<span className="block text-[10px] font-bold normal-case text-white/85">{countFor(c)} games</span></span>
                     </Link>
                   ))}
                 </div>

@@ -24,7 +24,7 @@ export function QuickActions() {
     if (!q) return games.slice(0, 7);
     return games.filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || g.tags.some((t) => t.includes(q))).slice(0, 7);
   }, [query]);
-  const btn = "relative flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-[#E6FFFA]";
+  const btn = "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-navy hover:bg-[#E6FFFA] sm:h-10 sm:w-10";
   return (
     <>
       <button onClick={() => { setPicking(true); const pool = games.filter((x) => !window.location.pathname.endsWith("/" + x.slug)); const g = pool[Math.floor(Math.random() * pool.length)]; setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650); }} aria-label="Surprise me — random game" className={btn}><Gamepad2 size={22} /></button>

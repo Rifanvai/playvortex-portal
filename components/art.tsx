@@ -282,7 +282,7 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
           window.dispatchEvent(new Event("favorites-changed"));
         } catch { /* local only */ }
       }}
-      className={`absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center rounded-full shadow transition active:scale-90 ${fav ? "bg-rose-500 text-white" : "bg-white/95 text-navy hover:text-rose-500"} ${className}`}>
+      className={`absolute right-1.5 top-1.5 z-20 flex h-7 w-7 sm:right-2 sm:top-2 sm:h-8 sm:w-8 items-center justify-center rounded-full shadow transition active:scale-90 ${fav ? "bg-rose-500 text-white" : "bg-white/95 text-navy hover:text-rose-500"} ${className}`}>
       <Heart size={15} fill={fav ? "currentColor" : "none"} />
     </button>
   );
@@ -296,7 +296,7 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
         className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
         <Preview game={game} square />
         {badge && (
-          <span className="absolute left-2 top-2 z-10 flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-black tracking-wide text-navy shadow">
+          <span className="absolute left-1.5 top-1.5 z-10 flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 text-[9px] font-black tracking-wide text-navy shadow sm:left-2 sm:top-2 sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px]">
             <Sparkles size={11} className="text-cyan2" />{badge.label}
           </span>
         )}

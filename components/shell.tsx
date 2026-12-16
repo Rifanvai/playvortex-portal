@@ -12,17 +12,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-0">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full items-center gap-1 rounded-full bg-white py-1.5 pl-3.5 pr-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+        <div className="relative mx-auto flex w-full min-w-0 items-center gap-0.5 rounded-full bg-white py-1.5 pl-2.5 pr-1 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Link href="/" aria-label={`${brand.name} home`} className="flex items-center gap-2 rounded-xl">
-            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
+            <svg width="30" height="30" className="shrink-0 sm:h-[34px] sm:w-[34px]" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0096C7" /><stop offset="1" stopColor="#2EC4B6" /></linearGradient></defs>
               <rect width="40" height="40" rx="10" fill="url(#lgs)" /><path d="M16 12 L29 20 L16 28 Z" fill="white" />
             </svg>
-            <span className="text-lg font-black tracking-tight text-navy">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
+            <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-navy sm:text-lg">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
           <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy">
-            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
-            <Link href="/games?section=new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
+            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Flame size={21} /></Link>
+            <Link href="/games?section=new" aria-label="New games" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Sparkles size={21} /></Link>
             <QuickActions />
           </nav>
         </div>

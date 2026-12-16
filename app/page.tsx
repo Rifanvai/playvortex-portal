@@ -68,7 +68,7 @@ function Section({ title, icon, items, band, href }: {
     </>
   );
   return (
-    <section className={`relative scroll-mt-24 pb-16 pt-7 sm:pt-9 ${band ? `band-angled ${band}` : ""}`}>
+    <section className={`relative scroll-mt-28 pb-16 pt-10 sm:pt-9 ${band ? `band-angled ${band}` : ""}`}>
       <div className="mx-auto px-3 sm:px-5 lg:px-6">
         {href ? (
           <Link href={href} className="mb-3.5 flex items-center justify-between gap-3" aria-label={`See all ${title}`}>{head}</Link>
@@ -156,7 +156,7 @@ export default function HomePage() {
     return "h-full w-full";
   };
 
-  const iconBtn = "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
+  const iconBtn = "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
     <div className="poki-bg min-h-screen pb-[84px] lg:pb-0">
@@ -164,7 +164,7 @@ export default function HomePage() {
 
       {/* Floating white pill header */}
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full items-center gap-1 rounded-full bg-white py-1.5 pl-3.5 pr-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+        <div className="relative mx-auto flex w-full min-w-0 items-center gap-0.5 rounded-full bg-white py-1.5 pl-2.5 pr-1 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Logo />
           {searchOpen ? (
             <div className="relative min-w-0 flex-1">
@@ -284,10 +284,10 @@ return [tile];
                 <Section title="Continue Playing" icon={<History size={24} />} items={recent} band="bg-[#F49AC1]" />
               </div>
             )}
-            <div id="trending">
+            <div id="trending" className="scroll-mt-28">
               <Section title="Trending Games" icon={<Flame size={24} />} items={popularItems} band="bg-[#FFD23F]" href="/games?section=trending" />
             </div>
-            <div id="new">
+            <div id="new" className="scroll-mt-28">
               <Section title="New Games" icon={<Sparkles size={24} />} items={newItems} band="bg-[#B9A7F2]" href="/games?section=new" />
             </div>
             <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={featuredItems} band="bg-[#F49AC1]" href="/games?section=featured" />

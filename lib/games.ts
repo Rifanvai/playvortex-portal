@@ -50,12 +50,12 @@ const g = (
 });
 
 export const games: Game[] = [
-  g("2048", "Puzzle", 36, "https://gabrielecirulli.github.io/2048/", "Gabriele Cirulli", "MIT",
+  g("2048", "Puzzle", 36, "https://classic.play2048.co/", "Gabriele Cirulli", "MIT",
     { aspect: 2/3, maxWidth: 520, tags:["puzzle","tiles","merge","numbers","2048"], featured: true, trending: true, controls: ["Arrow Keys", "Swipe"], description: "Slide numbered tiles and merge matching values to reach the 2048 tile. Simple to learn, hard to put down." }),
   g("Clumsy Bird", "Arcade", 95, "https://ellisonleao.github.io/clumsy-bird/", "Ellison Leão", "GPL-3.0",
     { aspect: 3/2, tags:["bird","flappy","arcade","flying","pipes"], featured: true, trending: true, controls: ["Space", "Mouse", "Touch"], description: "Flap through the pipes and chase a new high score in this cheerful open-source arcade classic." }),
   g("HexGL", "Racing", 210, "https://hexgl.bkcore.com/play/", "BKcore (Thibaut Despoulain)", "MIT",
-    { tags:["racing","car","futuristic","speed","webgl","driving"], featured: true, trending: true, controls: ["Arrow Keys", "WASD"], description: "A futuristic WebGL anti-gravity racer. Steer through the neon track as fast as you dare." }),
+    { virtualWidth: 1280, tags:["racing","car","futuristic","speed","webgl","driving"], featured: true, trending: true, controls: ["Arrow Keys", "WASD"], description: "A futuristic WebGL anti-gravity racer. Steer through the neon track as fast as you dare." }),
   g("Classic Pool", "Sports", 160, "https://henshmi.github.io/Classic-Pool-Game/", "henshmi", "MIT",
     { aspect: 2, virtualWidth: 2000, tags:["pool","billiards","8 ball","cue","sports"], featured: true, controls: ["Mouse", "Touch"], description: "Aim, set your power and sink the balls in this clean browser pool game." }),
   g("Astray", "Adventure", 265, "https://wwwtyro.github.io/Astray/", "Rye Terrell", "Unlicense",
@@ -81,9 +81,9 @@ export const games: Game[] = [
   g("Star Battle", "Shooting", 230, "https://4ark.me/star-battle/", "gd4Ark", "MIT",
     { aspect: 3/4, maxWidth: 540, tags:["space","shooter","spaceship","shooting","aliens"], trending: true, controls: ["Arrow Keys", "Space", "Touch"], description: "Blast waves of enemy ships in this fast vertical space shooter." }),
   g("Civis", "Tycoon & Idle", 75, "https://venerons.github.io/civis/", "Venerons", "GPL-3.0",
-    { aspect: 4/3, maxWidth: 820, tags:["civilization","city","empire","idle","strategy","tycoon"], controls: ["Mouse"], description: "Grow a tiny civilization from a single settlement into an empire." }),
+    { aspect: 4/3, maxWidth: 820, isNew: true, tags:["civilization","city","empire","idle","strategy","tycoon"], controls: ["Mouse"], description: "Grow a tiny civilization from a single settlement into an empire." }),
   g("Guitar Bro", "Arcade", 350, "https://makaroni4.github.io/guitar_bro/", "makaroni4", "MIT",
-    { aspect: 3/2, virtualWidth: 900, tags:["music","guitar","rhythm","notes","rock"], controls: ["Keyboard"], description: "Hit the notes in time and rock the browser stage." }),
+    { aspect: 3/2, virtualWidth: 900, isNew: true, tags:["music","guitar","rhythm","notes","rock"], controls: ["Keyboard"], description: "Hit the notes in time and rock the browser stage." }),
   g("Beachy Ball", "Sports", 45, "https://beachybeachyball.michaelkolesidis.com/", "Michael Kolesidis", "AGPL-3.0",
     { tags:["beach","ball","bounce","summer","3d"], controls: ["Mouse", "Touch"], description: "Keep the beach ball bouncing in this sunny 3D mini game." }),
   g("Darkstone", "Adventure", 260, "https://game3dee.github.io/darkstone/", "Game3DEE", "MIT",

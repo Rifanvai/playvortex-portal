@@ -10,6 +10,7 @@ import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
 import { brand } from "@/lib/brand";
 import { catSlug } from "@/components/shell";
+import { QuickActions } from "@/components/quick";
 
 export default function Player({ game, similar }: { game: Game; similar: Game[] }) {
   const [started, setStarted] = useState(false);
@@ -19,6 +20,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [share, setShare] = useState(false);
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -75,9 +77,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     return () => window.removeEventListener("keydown", onKey);
   }, [share]);
 
-  const fullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void stageRef.current?.requestFullscreen?.();
+  const fullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else { if (!started) startGame(); await stageRef.current?.requestFullscreen(); }
+    } catch { /* browser denied fullscreen */ }
   };
 
   const url = typeof window !== "undefined" ? window.location.href : "";
@@ -99,21 +103,20 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             <span className="text-lg font-black tracking-tight text-navy">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
           <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy sm:gap-1">
-            <Link href="/#popular" aria-label="Popular games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
-            <Link href="/#new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
-            <Link href="/" aria-label="Search games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Search size={21} /></Link>
-            <Link href="/" aria-label="Favorites" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Heart size={21} /></Link>
-          </nav>
-          <nav aria-label="Breadcrumb" className="ml-2 hidden min-w-0 items-center gap-1 text-sm text-navy/50 lg:flex">
-            <Link href="/" className="flex items-center gap-1 hover:text-cyan2"><Home size={14} /> Home</Link>
-            <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-cyan2">{game.category}</Link>
-            <ChevronRight size={14} /><span className="truncate font-bold text-navy">{game.title}</span>
+            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
+            <Link href="/games?section=new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
+            <QuickActions />
           </nav>
         </div>
       </header>
 
       <main className={`mx-auto px-4 pt-4 sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
-        <Link href="/" className="mb-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-navy/75 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 sm:hidden">
+        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm text-navy/60">
+          <Link href="/" className="flex items-center gap-1 hover:text-cyan2"><Home size={14} /> Home</Link>
+          <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-cyan2">{game.category}</Link>
+          <ChevronRight size={14} /><span className="truncate font-bold text-navy">{game.title}</span>
+        </nav>
+        <Link href="/games" className="mb-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-navy/75 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 sm:hidden">
           <ArrowLeft size={16} /> All games
         </Link>
         <div className="mb-4">
@@ -136,15 +139,15 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   ))}
                 </div>
                 {/* Stage */}
-                <div ref={stageRef} style={{ aspectRatio: String(game.aspect), maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}
+                <div ref={stageRef} style={{ aspectRatio: String(game.aspect), maxWidth: `min(${game.maxWidth ?? 1200}px, calc(72vh * ${game.aspect}), 100%)` }}
                   className="game-stage group relative mx-auto w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
                   {!started ? (
                     <>
                       <div className="absolute inset-0"><Preview game={game} /></div>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                       <button onClick={startGame} aria-label={`Play ${game.title} now`}
-                        className="play-pulse absolute left-1/2 top-[42%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-pill transition hover:scale-110 active:scale-95 sm:h-24 sm:w-24">
-                        <Play size={38} className="ml-1.5 text-cyan2" fill="currentColor" />
+                        className="play-pulse absolute left-1/2 top-[42%] flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-full bg-white py-3.5 pl-5 pr-7 whitespace-nowrap text-lg font-black tracking-wide text-navy shadow-pill transition hover:scale-105 active:scale-95 sm:text-xl">
+                        <Play size={26} className="text-cyan2" fill="currentColor" /> PLAY NOW
                       </button>
                       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
                         <h1 className="text-[26px] font-black leading-tight tracking-tight text-white drop-shadow sm:text-4xl">{game.title}</h1>
@@ -189,7 +192,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
                     <ThumbsDown size={16} />
                   </button>
-                  <button className={`${btn} ${fav ? "!bg-rose-500/20 !text-rose-300 ring-rose-400/40" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
+                  <button className={`${btn} ${fav ? "!bg-rose-500 !text-white ring-rose-500" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
                     <Heart size={16} fill={fav ? "currentColor" : "none"} /> <span className="hidden sm:inline">Favorite</span>
                   </button>
                   <button className={btn} onClick={() => setShare(true)}><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>
@@ -197,7 +200,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
                   </button>
                   <button className={btn} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
-                  <button className={btn} onClick={() => setReported(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
+                  <button className={btn} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
 
                 <div className="mt-5">
@@ -279,6 +282,24 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
         </footer>
       </main>
 
+      {reportOpen && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center" onClick={() => setReportOpen(false)}>
+          <div className="w-full max-w-sm rounded-[24px] bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between"><h3 className="text-lg font-black text-navy">Report {game.title}</h3>
+              <button onClick={() => setReportOpen(false)} className="rounded-lg bg-card p-2" aria-label="Close report"><X size={16} /></button></div>
+            {reported ? <p className="rounded-2xl bg-emerald-500/15 p-4 font-bold text-emerald-800">Thank you — your report was noted. We will check this game.</p> : (
+              <form onSubmit={(e) => { e.preventDefault(); setReported(true); try { localStorage.setItem(`report:${game.slug}`, String(new FormData(e.currentTarget).get("reason") ?? "")); } catch { /* local */ } }}>
+                <label className="mb-1 block text-sm font-bold text-navy" htmlFor="report-reason">What is wrong?</label>
+                <select id="report-reason" name="reason" className="mb-3 w-full rounded-xl bg-[#E6FFFA] px-3 py-3 text-sm font-semibold text-navy">
+                  <option>Game does not load</option><option>Game is too big / cropped</option><option>Controls do not work</option><option>Wrong game or picture</option><option>Other problem</option>
+                </select>
+                <label className="mb-1 block text-sm font-bold text-navy" htmlFor="report-details">Details (optional)</label>
+                <textarea id="report-details" name="details" rows={3} className="mb-3 w-full rounded-xl bg-[#E6FFFA] px-3 py-3 text-sm text-navy" />
+                <button className="w-full rounded-full bg-navy py-3 font-black text-white">Send report</button>
+              </form>)}
+          </div>
+        </div>
+      )}
       {share && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-4 sm:items-center" onClick={() => setShare(false)}>
           <div className="w-full max-w-sm rounded-[24px] bg-white p-5 shadow-2xl ring-1 ring-navy/15" onClick={(e) => e.stopPropagation()}>

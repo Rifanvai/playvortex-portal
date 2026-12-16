@@ -18,10 +18,10 @@ export default function Page() {
         window.location.href = `mailto:?subject=${subject}&body=${body}`;
         setSent(true);
       }}>
-        <input name="name" required placeholder="Your name" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
-        <input name="email" type="email" required placeholder="Your email" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
-        <input name="subject" required placeholder="Subject" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
-        <textarea name="message" required rows={5} placeholder="Your message" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <label className="block text-sm font-bold text-navy">Your name</label><input name="name" aria-label="Your name" required placeholder="Your name" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <label className="block text-sm font-bold text-navy">Your email</label><input name="email" aria-label="Your email" type="email" required placeholder="Your email" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <label className="block text-sm font-bold text-navy">Subject</label><input name="subject" aria-label="Subject" required placeholder="Subject" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
+        <label className="block text-sm font-bold text-navy">Your message</label><textarea name="message" aria-label="Your message" required rows={5} placeholder="Your message" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />
         <button className="rounded-full bg-navy px-6 py-3 font-black text-white hover:brightness-110">Send message</button>
       </form>
     )}

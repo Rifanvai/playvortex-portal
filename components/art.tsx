@@ -52,7 +52,12 @@ function Scene({ game }: { game: Game }) {
     <rect x="92" y="42" width="216" height="216" rx="22" fill="#7C4A21" />
     {[2,4,8,16,32,64,128,256,512].map((n,i)=>{const x=108+(i%3)*64,y=58+Math.floor(i/3)*64;const c=["#FDE68A","#FDBA74","#FB923C","#F97316","#EF4444","#EC4899","#A855F7","#6366F1","#06B6D4"][i];return <g key={n}><rect x={x} y={y} width="54" height="54" rx="12" fill={c}/><text x={x+27} y={y+35} textAnchor="middle" fontSize={n>99?17:21} fontWeight="900" fill="white">{n}</text></g>})}
   </>);
-  else if (["falling-blocks","blockrain"].includes(s)) body = (<>
+  else if (s === "blockrain") body = (<>
+    <rect x="70" y="60" width="260" height="180" rx="16" fill="#1E1B4B" opacity=".9"/>
+    {[[0,0,"#F472B6"],[1,0,"#F472B6"],[2,0,"#F472B6"],[1,1,"#F472B6"],[4,2,"#38BDF8"],[5,2,"#38BDF8"],[4,3,"#38BDF8"],[5,3,"#38BDF8"],[2,4,"#A3E635"],[3,4,"#A3E635"],[3,5,"#A3E635"],[4,5,"#A3E635"]].map(([x,y,c],i)=><rect key={i} x={88+(x as number)*38} y={76+(y as number)*26} width="34" height="22" rx="11" fill={c as string}/>)}
+    <path d="M70 262 Q200 232 330 262" stroke="#FDE68A" strokeWidth="8" fill="none" strokeLinecap="round"/>
+  </>);
+  else if (s === "falling-blocks") body = (<>
     <rect x="118" y="34" width="164" height="232" rx="14" fill="#0B1220" opacity=".82"/>
     {[[0,0,"#22D3EE"],[1,0,"#22D3EE"],[2,0,"#22D3EE"],[3,0,"#22D3EE"],[0,2,"#FACC15"],[1,2,"#FACC15"],[0,3,"#FACC15"],[1,3,"#FACC15"],[2,4,"#EC4899"],[3,4,"#EC4899"],[3,5,"#EC4899"],[1,6,"#10B981"],[2,6,"#10B981"],[2,7,"#10B981"],[3,7,"#10B981"]].map(([x,y,c],i)=><rect key={i} x={130+(x as number)*38} y={46+(y as number)*26} width="34" height="22" rx="5" fill={c as string}/>)}
   </>);
@@ -191,7 +196,14 @@ function Scene({ game }: { game: Game }) {
     <path d="M174 104 Q200 126 226 104 L214 140 H186Z" fill="#F9A8D4"/><circle cx="200" cy="46" r="17" fill="#FDE68A"/>
     {[[96,86],[308,76],[332,180],[72,196],[262,238]].map(([x,y],i)=><path key={i} d={`M${x} ${y-18} L${x+6} ${y-5} L${x+19} ${y} L${x+6} ${y+6} L${x} ${y+19} L${x-6} ${y+6} L${x-19} ${y} L${x-6} ${y-5}Z`} fill="#FDE68A"/>)}
   </>);
-  else if (["clumsy-bird","floppy-bird"].includes(s)) body = (<>
+  else if (s === "floppy-bird") body = (<>
+    <circle cx="322" cy="58" r="30" fill="#FDE68A"/><circle cx="310" cy="50" r="26" fill="#312E81" opacity=".55"/>
+    <rect x="36" y="-10" width="58" height="150" rx="10" fill="#065F46"/><rect x="36" y="210" width="58" height="110" rx="10" fill="#065F46"/>
+    <ellipse cx="218" cy="150" rx="54" ry="44" fill="#38BDF8"/><ellipse cx="200" cy="164" rx="30" ry="19" fill="#0369A1"/>
+    <circle cx="240" cy="136" r="13" fill="white"/><circle cx="244" cy="136" r="6" fill="#111827"/>
+    <path d="M264 148 L304 158 L264 174Z" fill="#F97316"/><path d="M188 104 Q214 76 242 100" stroke="#1D4ED8" strokeWidth="10" fill="none" strokeLinecap="round"/>
+  </>);
+  else if (s === "clumsy-bird") body = (<>
     <rect x="292" y="-10" width="62" height="150" rx="10" fill="#16A34A"/><rect x="292" y="196" width="62" height="120" rx="10" fill="#15803D"/>
     <rect x="282" y="126" width="82" height="26" rx="8" fill="#22C55E"/><rect x="282" y="186" width="82" height="26" rx="8" fill="#22C55E"/>
     <ellipse cx="160" cy="150" rx="52" ry="42" fill="#FACC15"/><ellipse cx="142" cy="162" rx="28" ry="18" fill="#F59E0B"/>

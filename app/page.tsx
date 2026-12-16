@@ -50,7 +50,7 @@ function Section({ title, icon, items, band, href }: {
       <span className="flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
         <span aria-hidden>{icon}</span>{title}
       </span>
-      <ChevronRight size={26} className="shrink-0 text-navy/70" aria-hidden />
+      {href && <ChevronRight size={26} className="shrink-0 text-navy/70" aria-hidden />}
     </>
   );
   return (
@@ -149,7 +149,7 @@ export default function HomePage() {
               <input
                 ref={inputRef}
                 id="game-search"
-                type="search"
+                type="text" inputMode="search"
                 autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -184,13 +184,13 @@ export default function HomePage() {
             </div>
           ) : (
             <nav className="ml-auto flex shrink-0 items-center" aria-label="Quick actions">
-              <a href="#popular" className={iconBtn} aria-label="Popular games"><Flame size={21} /></a>
+              <a href="#trending" className={iconBtn} aria-label="Trending games"><Flame size={21} /></a>
               <a href="#new" className={iconBtn} aria-label="New games"><Sparkles size={21} /></a>
               <button onClick={surprise} className={iconBtn} aria-label="Surprise me — random game"><Gamepad2 size={22} /></button>
               <button onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search games"><Search size={21} /></button>
               <button onClick={() => setFavDrawer(true)} className={iconBtn} aria-label="Favorite games">
                 <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
-                {favorites.length > 0 && <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white">{favorites.length}</span>}
+                {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 ring-2 ring-white min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white">{favorites.length}</span>}
               </button>
               <button onClick={() => setDrawer(true)} className={`${iconBtn} hidden min-[420px]:flex`} aria-label="Recently played"><History size={21} /></button>
             </nav>
@@ -250,16 +250,16 @@ export default function HomePage() {
           <>
             {recent.length > 0 && (
               <div id="continue">
-                <Section title="Continue Playing" icon={<History size={24} />} items={recent} band="bg-[#F49AC1]" href="/category/arcade" />
+                <Section title="Continue Playing" icon={<History size={24} />} items={recent} band="bg-[#F49AC1]" />
               </div>
             )}
-            <div id="popular">
-              <Section title="Popular Games" icon={<Flame size={24} />} items={popularItems} band="bg-[#FFD23F]" href="/category/arcade" />
+            <div id="trending">
+              <Section title="Trending Games" icon={<Flame size={24} />} items={popularItems} band="bg-[#FFD23F]" href="/games?section=trending" />
             </div>
             <div id="new">
-              <Section title="New Games" icon={<Sparkles size={24} />} items={newItems} band="bg-[#B9A7F2]" href="/category/puzzle" />
+              <Section title="New Games" icon={<Sparkles size={24} />} items={newItems} band="bg-[#B9A7F2]" href="/games?section=new" />
             </div>
-            <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={featuredItems} band="bg-[#F49AC1]" href="/category/adventure" />
+            <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={featuredItems} band="bg-[#F49AC1]" href="/games?section=featured" />
             <section className="py-7 sm:py-9">
               <div className="mx-auto px-3 sm:px-5 lg:px-6">
                 <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
@@ -321,7 +321,7 @@ export default function HomePage() {
               <p className="mb-3 font-black text-navy">More Games</p>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
                 {liveCats.slice(6).map((c) => <li key={c}><Link className="hover:text-cyan2" href={`/category/${catSlug(c)}`}>{c}</Link></li>)}
-                <li><a href="#popular" className="hover:text-cyan2">Popular</a></li>
+                <li><a href="#trending" className="hover:text-cyan2">Trending</a></li>
                 <li><a href="#new" className="hover:text-cyan2">New</a></li>
               </ul>
             </nav>
@@ -347,7 +347,7 @@ export default function HomePage() {
         <button onClick={() => { setActiveCat("All Games"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-cyan2">
           <Home size={21} /> Home
         </button>
-        <a href="#popular" className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">
+        <a href="#trending" className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">
           <Flame size={21} /> Trending
         </a>
         <button onClick={surprise} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">

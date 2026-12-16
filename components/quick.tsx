@@ -1,0 +1,65 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { Search, Heart, X } from "lucide-react";
+import { games, type Game } from "@/lib/games";
+import { Preview } from "@/components/art";
+
+export function QuickActions() {
+  const [mode, setMode] = useState<"" | "search" | "fav">("");
+  const [query, setQuery] = useState("");
+  const [favorites, setFavorites] = useState<Game[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    try {
+      const favs: string[] = JSON.parse(localStorage.getItem("favorites") ?? "[]");
+      setFavorites(favs.map((s) => games.find((g) => g.slug === s)).filter(Boolean) as Game[]);
+    } catch { /* empty */ }
+  }, [mode]);
+  useEffect(() => { if (mode === "search") inputRef.current?.focus(); }, [mode]);
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return games.slice(0, 7);
+    return games.filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q) || g.tags.some((t) => t.includes(q))).slice(0, 7);
+  }, [query]);
+  const btn = "relative flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-[#E6FFFA]";
+  return (
+    <>
+      <button onClick={() => setMode("search")} aria-label="Search games" className={btn}><Search size={21} /></button>
+      <button onClick={() => setMode("fav")} aria-label="Favorite games" className={btn}>
+        <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
+        {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white ring-2 ring-white">{favorites.length}</span>}
+      </button>
+      {mode && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/50 p-4 pt-20" onClick={() => setMode("")}>
+          <div role="dialog" aria-modal="true" aria-label={mode === "search" ? "Search games" : "Favorite games"}
+            className="w-full max-w-md rounded-3xl bg-white p-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-lg font-black text-navy">{mode === "search" ? "Search games" : "Favorites"}</h2>
+              <button onClick={() => setMode("")} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6FFFA] text-navy"><X size={17} /></button>
+            </div>
+            {mode === "search" && (
+              <input ref={inputRef} type="text" inputMode="search" value={query} onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && results[0]) window.location.href = `/game/${results[0].slug}`; if (e.key === "Escape") setMode(""); }}
+                placeholder="Search games…" aria-label="Search games"
+                className="mb-3 min-h-11 w-full rounded-full bg-[#E6FFFA] px-4 py-2.5 text-sm font-semibold text-navy outline-none placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2" />
+            )}
+            <div className="space-y-1">
+              {(mode === "search" ? results : favorites).length === 0 ? (
+                <p className="rounded-2xl bg-[#E6FFFA] p-4 text-sm font-semibold text-navy/60">
+                  {mode === "search" ? `No games found for “${query}”.` : "No favorite games yet. Open a game and tap the heart button."}
+                </p>
+              ) : (mode === "search" ? results : favorites).map((g) => (
+                <Link key={g.slug} href={`/game/${g.slug}`} className="flex items-center gap-3 rounded-2xl px-2 py-2 hover:bg-[#E6FFFA]">
+                  <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl"><Preview game={g} square thumb /></span>
+                  <span className="min-w-0"><span className="block truncate text-sm font-bold text-navy">{g.title}</span>
+                  <span className="block text-xs text-navy/50">{g.category}</span></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

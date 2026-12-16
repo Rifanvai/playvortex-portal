@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Flame, Sparkles, Search, Heart } from "lucide-react";
+import { Flame, Sparkles } from "lucide-react";
+import { QuickActions } from "@/components/quick";
 import { brand } from "@/lib/brand";
 import { categories, games } from "@/lib/games";
 const liveCats = categories.filter((c) => games.some((g) => g.category === c));
@@ -19,45 +20,39 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </svg>
             <span className="text-lg font-black tracking-tight text-navy">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
-          <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy md:hidden">
-            <Link href="/#popular" aria-label="Popular games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
-            <Link href="/#new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
-            <Link href="/" aria-label="Search games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Search size={21} /></Link>
-            <Link href="/" aria-label="Favorites" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Heart size={21} /></Link>
-          </nav>
-          <nav aria-label="Categories" className="ml-auto hidden gap-1 text-sm font-bold text-navy/70 md:flex">
-            {liveCats.slice(0, 5).map((c) => (
-              <Link key={c} href={`/category/${catSlug(c)}`} className="rounded-full px-3 py-2 hover:bg-[#E6FFFA] hover:text-navy">{c}</Link>
-            ))}
+          <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy">
+            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
+            <Link href="/games?section=new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
+            <QuickActions />
           </nav>
         </div>
       </header>
       <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6">{children}</main>
-      <footer className="mt-10 bg-navy text-sm text-white/75">
+      <footer className="footer-angled mt-10 bg-white text-sm text-navy/70">
         <div className="mx-auto grid max-w-[1240px] gap-8 px-5 py-10 sm:grid-cols-3">
           <div>
-            <p className="text-lg font-black text-white">{brand.name}</p>
+            <p className="text-lg font-black text-navy">{brand.name}</p>
             <p className="mt-2 max-w-xs leading-relaxed">Free browser games you can play instantly — no download, no sign-up.</p>
           </div>
           <nav aria-label="Game categories">
-            <p className="mb-3 font-black text-white">Categories</p>
+            <p className="mb-3 font-black text-navy">Categories</p>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-              {liveCats.map((c) => <li key={c}><Link href={`/category/${catSlug(c)}`} className="hover:text-white">{c}</Link></li>)}
+              {liveCats.map((c) => <li key={c}><Link href={`/category/${catSlug(c)}`} className="hover:text-cyan2">{c}</Link></li>)}
             </ul>
           </nav>
           <nav aria-label="Company">
-            <p className="mb-3 font-black text-white">Company</p>
+            <p className="mb-3 font-black text-navy">Company</p>
             <ul className="space-y-2">
-              <li><Link href="/" className="hover:text-white">All Games</Link></li>
-              <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-              <li><Link href="/terms-of-service" className="hover:text-white">Terms of Service</Link></li>
-              <li><Link href="/dmca" className="hover:text-white">DMCA</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+              <li><Link href="/games" className="hover:text-cyan2">All Games</Link></li>
+              <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
+              <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>
+              <li><Link href="/dmca" className="hover:text-cyan2">DMCA</Link></li>
+              <li><Link href="/contact" className="hover:text-cyan2">Contact</Link></li>
             </ul>
           </nav>
         </div>
-        <p className="mx-auto max-w-[1240px] border-t border-white/10 px-5 py-5 text-xs text-white/50">© {new Date().getFullYear()} {brand.name}. All games belong to their respective owners and are credited on each game page.</p>
+        <p className="mx-auto max-w-[1240px] border-t border-navy/10 px-5 py-5 text-xs text-navy/50">© {new Date().getFullYear()} {brand.name}. All games belong to their respective owners and are credited on each game page.</p>
       </footer>
     </div>
   );

@@ -10,7 +10,7 @@ import {
 import { brand } from "@/lib/brand";
 import { Preview, GameCard } from "@/components/art";
 import { catSlug } from "@/components/shell";
-import { games, categories, type Game, type Category } from "@/lib/games";
+import { games, visibleCategories, type Game, type Category } from "@/lib/games";
 
 const catIcons: Record<string, React.ReactNode> = {
   "All Games": <LayoutGrid size={17} />,
@@ -25,6 +25,20 @@ const catIcons: Record<string, React.ReactNode> = {
   "Tycoon & Idle": <Coins size={17} />,
   Adventure: <Compass size={17} />,
   Girls: <Heart size={17} />,
+};
+
+const catGradients: Record<string, string> = {
+  Puzzle: "bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500",
+  Arcade: "bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500",
+  Adventure: "bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600",
+  Racing: "bg-gradient-to-br from-red-500 via-rose-500 to-orange-400",
+  Sports: "bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600",
+  "Board & Card": "bg-gradient-to-br from-indigo-500 via-blue-500 to-sky-400",
+  Shooting: "bg-gradient-to-br from-slate-700 via-indigo-600 to-violet-500",
+  "Tycoon & Idle": "bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600",
+  Action: "bg-gradient-to-br from-rose-500 via-red-500 to-orange-500",
+  "Multiplayer (.io)": "bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-500",
+  Girls: "bg-gradient-to-br from-pink-400 via-rose-400 to-fuchsia-500",
 };
 
 function Logo() {
@@ -124,7 +138,7 @@ export default function HomePage() {
   const newItems = ["tower-building","civis","baghchal","guitar-bro","idle-rpg"].map(bySlug);
   const featuredItems = ["classic-pool","chess","beachy-ball","darkstone","hex-2048","untrusted"].map(bySlug);
   const countFor = (c: string) => (c === "All Games" ? games.length : games.filter((g) => g.category === c).length);
-  const liveCats = categories.filter((c) => countFor(c) >= 4);
+  const liveCats = visibleCategories;
 
   const spanFor = (i: number) => {
     if (activeCat !== "All Games") return "h-full w-full";
@@ -192,7 +206,6 @@ export default function HomePage() {
                 <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
                 {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 ring-2 ring-white min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white">{favorites.length}</span>}
               </button>
-              <button onClick={() => setDrawer(true)} className={`${iconBtn} hidden min-[420px]:flex`} aria-label="Recently played"><History size={21} /></button>
             </nav>
           )}
         </div>
@@ -258,9 +271,11 @@ return [tile];
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                   {liveCats.map((c) => (
                     <Link key={c} href={`/category/${catSlug(c)}`}
-                      className={`flex h-[76px] items-center gap-3 rounded-[18px] px-4 shadow-tile transition hover:scale-[1.03] hover:shadow-pill sm:h-[92px] sm:px-5 ${c === "Puzzle" ? "bg-gradient-to-br from-violet-400 to-fuchsia-500" : c === "Arcade" ? "bg-gradient-to-br from-amber-400 to-rose-500" : "bg-gradient-to-br from-cyan-400 to-blue-500"}`}>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-navy">{catIcons[c]}</span>
-                      <span className="text-left text-xs font-black uppercase leading-tight tracking-wide text-white drop-shadow sm:text-sm">{c}<span className="block text-[10px] font-bold normal-case text-white/85">{countFor(c)} games</span></span>
+                      className={`relative flex h-[76px] items-center gap-3 overflow-hidden rounded-[18px] px-4 shadow-tile transition hover:scale-[1.03] hover:shadow-pill sm:h-[92px] sm:px-5 ${catGradients[c] ?? "bg-gradient-to-br from-cyan-400 to-blue-500"}`}>
+                      <span aria-hidden className="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/20" />
+                      <span aria-hidden className="absolute -bottom-9 right-12 h-20 w-20 rounded-full bg-black/10" />
+                      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/95 text-navy shadow-tile [&>svg]:h-7 [&>svg]:w-7">{catIcons[c]}</span>
+                      <span className="relative text-left text-xs font-black uppercase leading-tight tracking-wide text-white drop-shadow sm:text-sm">{c}<span className="block text-[10px] font-bold normal-case text-white/85">{countFor(c)} games</span></span>
                     </Link>
                   ))}
                 </div>

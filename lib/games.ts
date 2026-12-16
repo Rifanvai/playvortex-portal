@@ -10,6 +10,8 @@ export type Category =
   | "Action" | "Racing" | "Puzzle" | "Multiplayer (.io)" | "Shooting"
   | "Sports" | "Board & Card" | "Arcade" | "Tycoon & Idle" | "Adventure" | "Girls";
 
+export const MIN_CATEGORY_GAMES = 3;
+
 export const categories: Category[] = [
   "Action", "Racing", "Puzzle", "Multiplayer (.io)", "Shooting",
   "Sports", "Board & Card", "Arcade", "Tycoon & Idle", "Adventure", "Girls",
@@ -91,3 +93,8 @@ export const games: Game[] = [
   g("Idle RPG", "Tycoon & Idle", 300, "https://miktaew.github.io/yet-another-idle-rpg/", "miktaew", "MIT",
     { aspect: 1.6, virtualWidth: 1280, tags:["rpg","idle","battle","loot","level up","fantasy"], isNew: true, controls: ["Mouse", "Touch"], description: "Battle, loot and level up automatically in this idle role-playing game." }),
 ];
+
+/** Categories shown in menus/cards/pills: hide under-populated (<3 games). */
+export const visibleCategories: Category[] = categories.filter(
+  (c) => games.filter((g) => g.category === c).length >= MIN_CATEGORY_GAMES,
+);

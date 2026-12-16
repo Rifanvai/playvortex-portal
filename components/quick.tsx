@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, Heart, X, Gamepad2 } from "lucide-react";
+import { Search, Heart, X, Gamepad2, Home, Flame, History } from "lucide-react";
 import { games, type Game } from "@/lib/games";
 import { Preview } from "@/components/art";
 
@@ -68,6 +68,54 @@ export function QuickActions() {
               ))}
             </div>
           </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function BottomNav() {
+  const [recentOpen, setRecentOpen] = useState(false);
+  const [recent, setRecent] = useState<Game[]>([]);
+  const [picking, setPicking] = useState(false);
+  useEffect(() => {
+    if (!recentOpen) return;
+    try {
+      const slugs: string[] = [...new Set(JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]") as string[])];
+      setRecent(slugs.map((s) => games.find((g) => g.slug === s)).filter(Boolean) as Game[]);
+    } catch { setRecent([]); }
+  }, [recentOpen]);
+  const item = "flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70";
+  return (
+    <>
+      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(7,59,90,.18)] lg:hidden">
+        <Link href="/" className={`${item} text-cyan2`}><Home size={21} /> Home</Link>
+        <Link href="/games?section=trending" className={item}><Flame size={21} /> Trending</Link>
+        <button onClick={() => { setPicking(true); const g = games[Math.floor(Math.random() * games.length)]; setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650); }} className={item}><Gamepad2 size={21} /> Random</button>
+        <button onClick={() => setRecentOpen(true)} className={item}><History size={21} /> Recent</button>
+      </nav>
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+      {recentOpen && (
+        <div className="fixed inset-0 z-50">
+          <div className="absolute inset-0 bg-navy/50" onClick={() => setRecentOpen(false)} />
+          <aside role="dialog" aria-modal="true" aria-label="Recently played games" className="absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col bg-white p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="flex items-center gap-2 text-lg font-black text-navy"><History size={19} /> Recently Played</h2>
+              <button onClick={() => setRecentOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6FFFA] text-navy" aria-label="Close"><X size={17} /></button>
+            </div>
+            {recent.length === 0 ? (
+              <p className="rounded-3xl bg-[#E6FFFA] p-5 text-sm font-semibold text-navy/60">You have not played any games yet. Pick a game and it will show up here.</p>
+            ) : (
+              <div className="space-y-2 overflow-y-auto">
+                {recent.map((g) => (
+                  <Link key={g.slug} href={`/game/${g.slug}`} className="flex items-center gap-3 rounded-2xl bg-[#E6FFFA] px-3 py-2 hover:bg-[#CFFAF1]">
+                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl"><Preview game={g} square thumb /></span>
+                    <span className="min-w-0"><span className="block truncate text-sm font-bold text-navy">{g.title}</span><span className="block text-xs text-navy/50">{g.category}</span></span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </aside>
         </div>
       )}
     </>

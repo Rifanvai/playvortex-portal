@@ -10,7 +10,7 @@ import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
 import { brand } from "@/lib/brand";
 import { catSlug } from "@/components/shell";
-import { QuickActions } from "@/components/quick";
+import { QuickActions, BottomNav } from "@/components/quick";
 
 export default function Player({ game, similar }: { game: Game; similar: Game[] }) {
   const [started, setStarted] = useState(false);
@@ -95,8 +95,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-10">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="mx-auto flex max-w-[1240px] items-center gap-3 rounded-full bg-white px-4 py-2 shadow-pill sm:px-5">
-          <Link href="/" className="flex items-center gap-2">
+        <div className="relative mx-auto flex w-full items-center gap-1 rounded-full bg-white py-1.5 pl-3.5 pr-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+          <Link href="/" aria-label={`${brand.name} home`} className="flex items-center gap-2">
             <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0096C7" /><stop offset="1" stopColor="#2EC4B6" /></linearGradient></defs>
               <rect width="40" height="40" rx="10" fill="url(#lgp)" /><path d="M16 12 L29 20 L16 28 Z" fill="white" />
@@ -320,6 +320,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
           </div>
         </div>
       )}
+      <BottomNav />
     </div>
   );
 }

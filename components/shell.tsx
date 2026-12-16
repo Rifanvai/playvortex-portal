@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { Flame, Sparkles } from "lucide-react";
-import { QuickActions } from "@/components/quick";
+import { QuickActions, BottomNav } from "@/components/quick";
 import { brand } from "@/lib/brand";
-import { categories, games } from "@/lib/games";
-const liveCats = categories.filter((c) => games.filter((g) => g.category === c).length >= 4);
+import { visibleCategories } from "@/lib/games";
+const liveCats = visibleCategories;
 
 export const catSlug = (c: string) =>
   c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen poki-bg">
+    <div className="min-h-screen poki-bg pb-[84px] lg:pb-0">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="mx-auto flex max-w-[1240px] items-center gap-4 rounded-full bg-white px-4 py-2 shadow-pill sm:px-5">
+        <div className="relative mx-auto flex w-full items-center gap-1 rounded-full bg-white py-1.5 pl-3.5 pr-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Link href="/" aria-label={`${brand.name} home`} className="flex items-center gap-2 rounded-xl">
             <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0096C7" /><stop offset="1" stopColor="#2EC4B6" /></linearGradient></defs>
@@ -54,6 +54,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <p className="mx-auto max-w-[1240px] border-t border-navy/10 px-5 py-5 text-xs text-navy/50">© {new Date().getFullYear()} {brand.name}. All games belong to their respective owners and are credited on each game page.</p>
       </footer>
+      <BottomNav />
     </div>
   );
 }

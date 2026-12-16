@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { categories, games } from "@/lib/games";
+import { categories, games, visibleCategories } from "@/lib/games";
 import { brand } from "@/lib/brand";
 import { Shell, catSlug } from "@/components/shell";
 import { AdSlot, GameCard } from "@/components/art";
@@ -48,8 +48,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <p className="text-sm text-navy/45"><Link href="/" className="hover:text-cyan2">Home</Link> / <span className="font-bold text-navy">{cat}</span></p>
       <h1 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">{cat} Games</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/60">{descriptions[cat]}</p>
-      <nav className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 pr-10 [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:mx-0 sm:px-0 sm:pr-10" aria-label="Categories">
-        {categories.filter((c) => games.filter((g) => g.category === c).length >= 4).map((c) => (
+      <nav className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-40px),transparent)] sm:mx-0 sm:pl-0 sm:pr-6" aria-label="Categories">
+        {[...new Set([cat, ...visibleCategories])].map((c) => (
           <Link key={c} href={`/category/${catSlug(c)}`}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold shadow-sm ${c === cat ? "bg-navy text-white" : "bg-white text-navy hover:bg-[#E6FFFA]"}`}>
             {c}

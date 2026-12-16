@@ -84,4 +84,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(min-width:640px){.stage-wrap{width:min(100%,calc(600px * var(--aspect)),var(--maxw))}}
 .game-stage{touch-action:manipulation;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 .stage-pseudo{position:fixed!important;inset:0;z-index:99999;width:100vw!important;height:100dvh;max-width:none!important;background:#000;display:flex;flex-direction:column;justify-content:center}
-.stage-pseudo .game-stage{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto}
+.stage-pseudo .game-stage{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto;border-radius:0}
+.stage-pseudo .control-bar{display:none}
+/* CSS rotation fallback (iOS / no screen.orientation.lock): swap the
+   stage dimensions and rotate 90deg around the screen centre so a
+   landscape game fills a portrait phone (cw) or a portrait game fills a
+   landscape phone (ccw). The Exit button is rendered outside this
+   rotated box, so it stays upright at the physical top-right. */
+.stage-rotated-cw,.stage-rotated-ccw{inset:auto;top:50%;left:50%;width:100dvh!important;height:100vw;margin:0}
+.stage-rotated-cw{transform:translate(-50%,-50%) rotate(90deg)}
+.stage-rotated-ccw{transform:translate(-50%,-50%) rotate(-90deg)}

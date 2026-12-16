@@ -35,6 +35,9 @@ export interface Game {
   source: string; // original project / author
   license: string;
   aspect: number; // stage width/height fitted to the real game
+  orientation: "portrait" | "landscape"; // from feed width vs height (aspect for legacy)
+  width?: number; // feed design width, when known
+  height?: number; // feed design height, when known
   virtualWidth?: number; // fixed-layout embed: render at this width, scale down to fit
   maxWidth?: number; // cap stage width (portrait/square games on desktop)
   desktopOnly?: boolean; // needs a physical keyboard — labelled honestly
@@ -46,17 +49,23 @@ export interface Game {
 const g = (
   title: string, category: Category, hue: number, embedUrl: string,
   source: string, license: string, extra: Partial<Game> = {},
-): Game => ({
-  slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-  title, category, hue, embedUrl, source, license,
-  tags: [category.toLowerCase()],
-  description: `Play ${title} online free in your browser — no download, no sign-up.`,
-  howToPlay: "Press PLAY NOW and use the controls below.",
-  controls: ["Mouse", "Touch"],
-  tips: [],
-  aspect: 16 / 9,
-  ...extra,
-});
+): Game => {
+  const aspect = extra.aspect ?? 16 / 9;
+  return {
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+    title, category, hue, embedUrl, source, license,
+    tags: [category.toLowerCase()],
+    description: `Play ${title} online free in your browser — no download, no sign-up.`,
+    howToPlay: "Press PLAY NOW and use the controls below.",
+    controls: ["Mouse", "Touch"],
+    tips: [],
+    aspect,
+    // Taller than wide = portrait, wider than tall = landscape (square
+    // games stay landscape so they never force a rotation).
+    orientation: extra.orientation ?? (aspect < 1 ? "portrait" : "landscape"),
+    ...extra,
+  };
+};
 
 const legacyGames: Game[] = [
   g("2048", "Puzzle", 36, "https://classic.play2048.co/", "Gabriele Cirulli", "MIT",
@@ -195,6 +204,12 @@ const catalogGames: Game[] = (catalog as Array<Record<string, unknown>>).map((c)
     source: "GameMonetize",
     license: "Embedded via the official GameMonetize publisher feed",
     aspect,
+    // Orientation stored in the snapshot from the feed's width/height;
+    // fall back to aspect for older snapshots.
+    orientation: (c.orientation as Game["orientation"]) ??
+      (aspect < 1 ? "portrait" : "landscape"),
+    width: c.width as number | undefined,
+    height: c.height as number | undefined,
     maxWidth: aspect < 1 ? 480 : undefined,
     featured: Boolean(c.featured),
     trending: Boolean(c.trending),

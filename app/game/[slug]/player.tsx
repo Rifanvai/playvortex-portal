@@ -29,6 +29,10 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const [nativeFs, setNativeFs] = useState(false);
+  // CSS rotation fallback (iOS / no orientation.lock): the stage is
+  // rotated 90deg so a landscape game fills a portrait phone (cw), or a
+  // portrait game fills a landscape phone (ccw). "" = not rotated.
+  const [rotated, setRotated] = useState<"" | "cw" | "ccw">("");
   const loadTimer = useRef<number | undefined>(undefined);
   // 8s smart timeout: if the iframe has not fired onLoad, offer Reload
   // plus instant-play alternatives instead of a frozen black screen.
@@ -38,7 +42,13 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   };
   useEffect(() => () => window.clearTimeout(loadTimer.current), []);
   useEffect(() => {
-    const onFs = () => setNativeFs(Boolean(document.fullscreenElement));
+    const onFs = () => {
+      setNativeFs(Boolean(document.fullscreenElement));
+      if (!document.fullscreenElement) {
+        setRotated("");
+        try { screen.orientation?.unlock?.(); } catch { /* unsupported */ }
+      }
+    };
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
@@ -132,13 +142,53 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     return () => window.removeEventListener("keydown", onKey);
   }, [share]);
 
-  const fullscreen = async () => {
+  const exitFullscreen = async () => {
+    setRotated("");
+    try { screen.orientation?.unlock?.(); } catch { /* unsupported */ }
     if (pseudoFs) { setPseudoFs(false); return; }
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (stageRef.current?.requestFullscreen) { if (!started) startGame(); await stageRef.current.requestFullscreen(); }
-      else { if (!started) startGame(); setPseudoFs(true); } // iOS Safari pseudo-fullscreen
-    } catch { if (!started) startGame(); setPseudoFs(true); }
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+  };
+
+  // Poki-style smart fullscreen: portrait games stay upright filling the
+  // tall screen; landscape games rotate the phone to landscape. Native
+  // fullscreen + screen.orientation.lock where supported (Android
+  // Chrome), CSS 90deg rotation fallback where not (iOS Safari).
+  const fullscreen = async () => {
+    if (pseudoFs || document.fullscreenElement) { await exitFullscreen(); return; }
+    if (!started) startGame();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const viewportPortrait = vh >= vw;
+    const phoneLike = Math.min(vw, vh) <= 900; // phones/small tablets rotate; desktops don't
+    const mismatch = phoneLike &&
+      ((game.orientation === "landscape" && viewportPortrait) ||
+       (game.orientation === "portrait" && !viewportPortrait));
+    const lockType = game.orientation === "landscape" ? "landscape" : "portrait";
+    const orientation = screen.orientation as ScreenOrientation & {
+      lock?: (t: string) => Promise<void>; unlock?: () => void;
+    };
+    if (stageRef.current?.requestFullscreen && (!mismatch || orientation?.lock)) {
+      try {
+        await stageRef.current.requestFullscreen();
+        if (phoneLike && orientation?.lock) {
+          try { await orientation.lock(lockType); return; }
+          catch {
+            // Lock refused (e.g. iPad Safari): drop native fullscreen and
+            // use the CSS rotation fallback instead, if a rotation is needed.
+            if (mismatch) {
+              await document.exitFullscreen().catch(() => {});
+              setRotated(game.orientation === "landscape" ? "cw" : "ccw");
+              setPseudoFs(true);
+            }
+            return;
+          }
+        }
+        return;
+      } catch { /* fall through to pseudo-fullscreen */ }
+    }
+    // Pseudo-fullscreen: portrait game upright at 100vw/100dvh, or rotated
+    // 90deg when the game orientation mismatches the phone orientation.
+    setRotated(mismatch ? (game.orientation === "landscape" ? "cw" : "ccw") : "");
+    setPseudoFs(true);
   };
 
   const url = typeof window !== "undefined" ? window.location.href : "";
@@ -146,6 +196,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
 
+  const isFs = pseudoFs || nativeFs;
   const btn = "flex h-9 w-8 shrink-0 sm:h-10 sm:w-9 items-center justify-center gap-1 rounded-full bg-card text-[13px] font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-2.5 xl:px-3";
 
   return (
@@ -196,11 +247,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   </p>
                 )}
                 {/* Stage — related games are below the player on mobile */}
-                <div className={`stage-wrap ${pseudoFs ? "stage-pseudo" : ""}`} style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
-                <div ref={stageRef} style={{ aspectRatio: String(game.aspect) }}
+                <div className={`stage-wrap ${pseudoFs ? "stage-pseudo" : ""} ${rotated ? `stage-rotated-${rotated}` : ""}`} style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
+                <div ref={stageRef} data-orientation={game.orientation} data-rotated={rotated || undefined} style={{ aspectRatio: String(game.aspect) }}
                   className="game-stage group relative w-full select-none overflow-hidden rounded-t-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
-                  {(pseudoFs || nativeFs) && (
-                    <button onClick={() => { if (pseudoFs) setPseudoFs(false); else document.exitFullscreen?.().catch(() => {}); }}
+                  {nativeFs && !pseudoFs && (
+                    <button onClick={exitFullscreen}
                       aria-label="Exit fullscreen"
                       style={{ top: 14, right: 14, zIndex: 2147483647 }}
                       className="absolute flex items-center gap-1 rounded-full bg-white/95 py-2 pl-3 pr-3.5 text-sm font-black text-navy shadow-pill backdrop-blur transition active:scale-95">
@@ -226,8 +277,15 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                       src={game.embedUrl}
                       title={`${game.title} — playable game`}
                       style={fitW > 0 ? (nativeW > 0 ? {
+                        // Fixed-layout embed: native size, transform-scaled
+                        // to fit — letterboxed, never cropped.
                         width: nativeW, height: nativeH,
                         transform: `translate(-50%, -50%) scale(${scale})`,
+                      } : isFs ? {
+                        // Responsive embed in fullscreen: fill the whole
+                        // screen (game adapts), so no black bars.
+                        width: "100%", height: "100%",
+                        transform: "translate(-50%, -50%)",
                       } : {
                         width: fitW, height: fitH,
                         transform: "translate(-50%, -50%)",
@@ -269,7 +327,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="no-scrollbar flex min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto rounded-b-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4">
+                <div className="control-bar no-scrollbar flex min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto rounded-b-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4">
                   <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg sm:h-12 sm:w-12 sm:rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-base font-black tracking-tight sm:text-2xl">{game.title}</h2>
@@ -295,6 +353,16 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
 
                 </div>
+                {/* Pseudo-fullscreen Exit lives OUTSIDE the (possibly rotated)
+                    stage so it always sits upright at the physical top-right
+                    corner and stays tappable in both orientations. */}
+                {pseudoFs && (
+                  <button onClick={exitFullscreen} aria-label="Exit fullscreen"
+                    style={{ top: 14, right: 14, zIndex: 2147483647 }}
+                    className="fixed flex items-center gap-1 rounded-full bg-white/95 py-2 pl-3 pr-3.5 text-sm font-black text-navy shadow-pill backdrop-blur transition active:scale-95">
+                    <X size={16} /> Exit
+                  </button>
+                )}
                 <section aria-label="How to play and controls" className="stage-wrap mt-3 rounded-3xl bg-white p-4 shadow-tile sm:p-5" style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
                   <h3 className="mb-1.5 flex items-center gap-2 text-base font-black text-navy"><Keyboard size={17} className="text-cyan2" /> How to Play &amp; Controls</h3>
                   <p className="text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
@@ -315,7 +383,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
                 {game.aspect >= 1.3 && !rotateDismissed && (
                   <div className="mt-3 flex items-center gap-2 rounded-2xl bg-white/80 px-4 py-2.5 text-xs font-bold text-navy/75 sm:hidden" role="note">
-                    <span className="flex-1">Rotate your phone for landscape view — this game is wide.</span>
+                    <span className="flex-1">This is a landscape game — tap Fullscreen and it will rotate to fill your screen.</span>
                     <button aria-label="Dismiss rotate tip" className="rounded-full bg-navy/10 p-1.5"
                       onClick={() => { setRotateDismissed(true); try { localStorage.setItem("rotateTipDismissed", "1"); } catch { /* local */ } }}>
                       <X size={14} />

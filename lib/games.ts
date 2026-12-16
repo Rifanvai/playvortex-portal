@@ -128,14 +128,14 @@ export const games: Game[] = [
       description: "A JavaScript adventure where you edit the game's code to escape each level.",
       howToPlay: "Move with the arrow keys. In each level you can edit the JavaScript code shown on screen — remove walls, create items, change the rules — then run it to reach the exit. This game needs a physical keyboard, so it is best played on a desktop or laptop.",
       tips: ["Read the code and its comments first — the level usually hints at what to change.", "Change one thing at a time so you know what worked.", "You can only use objects the level already defines."] }),
-  // Star Battle's own page gives its rules in Chinese and lists keyboard
-  // controls only (W A S D + Space, P pause, M mute) — no touch controls.
-  // The English rules below are a faithful translation of that page.
-  g("Star Battle", "Shooting", 230, "https://4ark.me/star-battle/", "gd4Ark", "MIT",
-    { aspect: 3/4, maxWidth: 540, desktopOnly: true, tags:["space","shooter","spaceship","shooting","aliens"], trending: true, controls: ["W A S D", "Space", "P — Pause", "M — Mute"],
-      description: "Blast waves of enemy ships in this fast vertical space shooter.",
-      howToPlay: "Desktop only — this game needs a keyboard. Move your ship with W, A, S and D, and shoot with Space. Your fuel starts at 15 and drops by 1 every second; at 0 the game ends. Touch a falling fuel bottle to gain 15 fuel (maximum 30). Shooting an enemy ship scores 5 points, a planet takes two hits and scores 10, and shooting a friendly ship costs 10 points. Crashing into an enemy loses 15 fuel, crashing into a friendly ship costs 10 points, and your score can go negative. Press P to pause and M to mute.",
-      tips: ["Grab fuel bottles early — the clock is always draining your fuel.", "Do not shoot friendly ships; the 10-point penalty adds up fast.", "Planets need two hits but are worth 10 points, so finish what you start."] }),
+  // Replaced Star Battle (2026-12-16): its own UI/instructions are Chinese
+  // and keyboard-only. Evade and Destroy is English (lang="en"), MIT, and
+  // its code handles touch + mouse; canvas is 320x480 portrait.
+  g("Evade and Destroy", "Shooting", 230, "https://mikkun.github.io/evade-and-destroy/", "KUSANAGI Mitsuhisa (mikkun)", "MIT",
+    { aspect: 2/3, virtualWidth: 320, maxWidth: 480, tags:["space","shooter","spaceship","shooting","aliens"], trending: true, controls: ["Touch", "Mouse"],
+      description: "Dodge enemy fire and blast waves of ships in this vertical space shooter.",
+      howToPlay: "Drag with your finger or mouse to move your ship — it fires as you play. Dodge the enemy shots, destroy the waves of ships, and survive the boss fights. You start with three lives and earn an extra life every 100,000 points.",
+      tips: ["Keep moving in small drags so you never sit in the line of fire.", "Stay near the bottom to give yourself more time to dodge.", "Focus on surviving boss patterns first; damage comes second."] }),
   g("Civis", "Tycoon & Idle", 75, "https://venerons.github.io/civis/", "Venerons", "GPL-3.0",
     { aspect: 4/3, maxWidth: 820, isNew: true, tags:["civilization","city","empire","idle","strategy","tycoon"], controls: ["Mouse", "Touch"],
       description: "Grow a tiny civilization from a single settlement into an empire.",

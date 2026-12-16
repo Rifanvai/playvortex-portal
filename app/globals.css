@@ -82,6 +82,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Player stage: mobile 58dvh (360-460px), desktop aspect capped 600px tall; portrait whole game visible */
 .stage-wrap{width:min(100%,calc(clamp(360px,58dvh,460px) * var(--aspect)));margin-inline:auto}
 @media(min-width:640px){.stage-wrap{width:min(100%,calc(600px * var(--aspect)),var(--maxw))}}
-.game-stage{touch-action:manipulation;overscroll-behavior:none}
-.stage-pseudo{position:fixed!important;inset:0;z-index:70;width:100%!important;max-width:none!important;background:#000;display:flex;flex-direction:column;justify-content:center}
+.game-stage{touch-action:manipulation;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+.stage-pseudo{position:fixed!important;inset:0;z-index:99999;width:100vw!important;height:100dvh;max-width:none!important;background:#000;display:flex;flex-direction:column;justify-content:center}
 .stage-pseudo .game-stage{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto}

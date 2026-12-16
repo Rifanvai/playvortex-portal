@@ -222,9 +222,16 @@ export default function HomePage() {
         <div className="mx-auto px-3 sm:px-5 lg:px-6">
           {/* One continuous Poki-style bento grid — all games, no row breaks */}
           <div className="bento-grid mt-3.5">
-            {games.map((g, i) => (
-              <GameCard key={g.slug} game={g} span={spanFor(i)} clean />
-            ))}
+            {[...games]
+              /* Touch-friendly games first; keyboard/desktop-only last. */
+              .sort((a, b) => {
+                const score = (g: Game) => g.desktopOnly ? 2
+                  : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
+                return score(a) - score(b);
+              })
+              .map((g, i) => (
+                <GameCard key={g.slug} game={g} span={spanFor(i)} clean />
+              ))}
           </div>
 
           {/* Category rows — transparent header, horizontal scroll of 112px cards */}

@@ -27,6 +27,23 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [frameKey, setFrameKey] = useState(0);
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
+  const [nativeFs, setNativeFs] = useState(false);
+  const loadTimer = useRef<number | undefined>(undefined);
+  // 8s smart timeout: if the iframe has not fired onLoad, offer Reload
+  // plus instant-play alternatives instead of a frozen black screen.
+  const armLoadTimeout = () => {
+    window.clearTimeout(loadTimer.current);
+    loadTimer.current = window.setTimeout(() => setLoadSlow(true), 8000);
+  };
+  useEffect(() => () => window.clearTimeout(loadTimer.current), []);
+  useEffect(() => {
+    const onFs = () => setNativeFs(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+  const keyboardBest = game.desktopOnly ||
+    (game.controls.some((c) => /wasd|arrow|keyboard|space/i.test(c)) &&
+     !game.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)));
   const stageRef = useRef<HTMLDivElement>(null);
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
   useEffect(() => {
@@ -74,12 +91,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const startGame = () => {
     setStarted(true);
     // Bring the whole stage into view so portrait games are never cut by the bottom nav.
-    requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })); setLoading(true); setLoadSlow(false);
+    requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })); setLoading(true); setLoadSlow(false); armLoadTimeout();
     try {
       const recent: string[] = JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]");
       localStorage.setItem("recentlyPlayed", JSON.stringify([game.slug, ...recent.filter((s) => s !== game.slug)].slice(0, 12)));
     } catch { /* local only */ }
-    window.setTimeout(() => setLoadSlow(true), 12000);
   };
 
   const castVote = (v: "up" | "down") => {
@@ -95,8 +111,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
   const restartGame = () => {
     if (!started) { startGame(); return; }
-    setFrameKey((k) => k + 1); setLoading(true); setLoadSlow(false);
-    window.setTimeout(() => setLoadSlow(true), 12000);
+    setFrameKey((k) => k + 1); setLoading(true); setLoadSlow(false); armLoadTimeout();
   };
 
   const toggleFav = () => {
@@ -171,14 +186,26 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             </div>
           </aside>
 
-          <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+          <div className="min-w-0 flex-1">
             <div className={`grid gap-6 ${theater ? "" : "lg:grid-cols-[minmax(0,1fr)_340px]"}`}>
               <section className="min-w-0">
+                {keyboardBest && (
+                  <p className="mb-2 flex w-fit items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-[11px] font-black text-white shadow sm:hidden">
+                    <Keyboard size={13} /> Best played with Keyboard (WASD / Arrows)
+                  </p>
+                )}
                 {/* Stage — related games are below the player on mobile */}
                 <div className={`stage-wrap ${pseudoFs ? "stage-pseudo" : ""}`} style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
                 <div ref={stageRef} style={{ aspectRatio: String(game.aspect) }}
-                  className="game-stage group relative w-full overflow-hidden rounded-t-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
-                  {pseudoFs && <button onClick={() => setPseudoFs(false)} aria-label="Exit fullscreen" className="absolute right-3 top-3 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy shadow"><X size={18} /></button>}
+                  className="game-stage group relative w-full select-none overflow-hidden rounded-t-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
+                  {(pseudoFs || nativeFs) && (
+                    <button onClick={() => { if (pseudoFs) setPseudoFs(false); else document.exitFullscreen?.().catch(() => {}); }}
+                      aria-label="Exit fullscreen"
+                      style={{ top: 14, right: 14, zIndex: 2147483647 }}
+                      className="absolute flex items-center gap-1 rounded-full bg-white/95 py-2 pl-3 pr-3.5 text-sm font-black text-navy shadow-pill backdrop-blur transition active:scale-95">
+                      <X size={16} /> Exit
+                    </button>
+                  )}
                   {!started ? (
                     <>
                       <div className="absolute inset-0"><Preview game={game} /></div>
@@ -205,10 +232,14 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                         transform: "translate(-50%, -50%)",
                       }) : undefined}
                       className="absolute left-1/2 top-1/2 h-full w-full border-0 bg-black"
-                      allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                      allow="autoplay; fullscreen *; payment; focus-without-user-activation *; screen-wake-lock; gamepad; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope"
                       allowFullScreen
-                      sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals"
-                      onLoad={() => { setLoading(false); setLoadSlow(false); }}
+                      /* allow-same-origin + allow-scripts is safe here: every
+                         embed is a different origin from PlayVortex, so a game
+                         can only reach its own origin storage, never ours.
+                         allow-modals kept so games using alert/confirm work. */
+                      sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-pointer-lock allow-orientation-lock allow-modals"
+                      onLoad={() => { window.clearTimeout(loadTimer.current); setLoading(false); setLoadSlow(false); }}
                     />
                     {loading && (
                       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070B14]/92 p-5 text-center" role="status" aria-live="polite">
@@ -216,7 +247,20 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                         <p className="text-lg font-black text-white">{game.title}</p>
                         <span className="h-1.5 w-48 overflow-hidden rounded-full bg-white/20"><span className="loadbar block h-full rounded-full bg-cyan2" /></span>
                         <p className="flex items-center gap-2 font-bold text-white/80"><LoaderCircle size={16} className="animate-spin" /> Loading…</p>
-                        {loadSlow && <p className="max-w-sm text-sm text-white/70">This is taking longer than usual. Check your connection, or <a className="font-bold text-cyan-300 underline" href={game.embedUrl} target="_blank" rel="noreferrer">open the original game page</a>.</p>}
+                        {loadSlow && (
+                          <div className="flex max-w-md flex-col items-center gap-3">
+                            <p className="text-sm text-white/75">This game is taking longer than usual to load. Check your connection and reload, or play one of these instant games instead.</p>
+                            <button onClick={restartGame} className="rounded-full bg-white px-5 py-2.5 font-black text-navy shadow transition active:scale-95">Reload Game</button>
+                            <div className="flex flex-wrap items-center justify-center gap-2">
+                              {similar.filter((g) => !g.desktopOnly && g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c))).slice(0, 3).map((g) => (
+                                <Link key={g.slug} href={`/game/${g.slug}`} className="flex items-center gap-2 rounded-full bg-white/15 py-1 pl-1 pr-3 text-xs font-extrabold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/25">
+                                  <span className="relative h-7 w-7 overflow-hidden rounded-full"><Preview game={g} square thumb /></span>{g.title}
+                                </Link>
+                              ))}
+                            </div>
+                            <a className="text-xs font-bold text-cyan-300 underline" href={game.embedUrl} target="_blank" rel="noreferrer">Open the original game page</a>
+                          </div>
+                        )}
                       </div>
                     )}
                     </>
@@ -224,28 +268,28 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="flex min-w-0 flex-wrap items-center gap-1.5 overflow-hidden rounded-b-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4">
+                <div className="no-scrollbar flex min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto rounded-b-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4">
                   <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg sm:h-12 sm:w-12 sm:rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
-                    <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}{game.desktopOnly ? " · Desktop only" : ""}</p>
+                    <h2 className="truncate text-base font-black tracking-tight sm:text-2xl">{game.title}</h2>
+                    <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-navy/45 sm:text-xs">{game.category} game · by {game.source} · {game.license}{game.desktopOnly ? " · Desktop only" : ""}</p>
                   </div>
                   <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => castVote("up")} aria-label="Like this game" aria-pressed={vote === "up"}>
                     <ThumbsUp size={16} /> <span className="hidden sm:inline">Like</span> <span aria-label={`${likeCount} likes on this device`} className="tabular-nums">{likeCount}</span>
                   </button>
-                  <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
+                  <button className={`${btn} max-sm:hidden ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
                     <ThumbsDown size={16} />
                   </button>
                   <button className={`${btn} ${fav ? "!bg-rose-500 !text-white ring-rose-500" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
                     <Heart size={16} fill={fav ? "currentColor" : "none"} /> <span className="hidden sm:inline">Favorite</span>
                   </button>
                   <button className={btn} onClick={restartGame} aria-label="Restart game"><History size={16} /> <span className="hidden md:inline">Restart</span></button>
-                  <button className={btn} onClick={() => setShare(true)}><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>
-                  <button className={`${btn} ${theater ? "!bg-navy !text-white" : ""}`} onClick={() => setTheater(!theater)}>
+                  <button className={btn} onClick={() => setShare(true)} aria-label="Share game"><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>
+                  <button className={`${btn} max-sm:hidden ${theater ? "!bg-navy !text-white" : ""}`} onClick={() => setTheater(!theater)} aria-label="Theater mode">
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
                   </button>
-                  <button className={`${btn} !bg-navy !text-white`} onClick={fullscreen}><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
-                  <button className={btn} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
+                  <button className={`${btn} !bg-navy !text-white`} onClick={fullscreen} aria-label="Fullscreen"><Maximize size={16} /> <span className="hidden md:inline">Fullscreen</span></button>
+                  <button className={`${btn} max-sm:hidden`} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
 
 

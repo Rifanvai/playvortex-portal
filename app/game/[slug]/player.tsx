@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, ArrowLeft, LoaderCircle,
   ChevronRight, Home, X, Check, Keyboard, MousePointerClick, Hand,
-  Lightbulb, CircleHelp, Gamepad2, Flag,
+  Lightbulb, CircleHelp, Gamepad2, Flag, Flame, Sparkles, Search,
 } from "lucide-react";
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
@@ -22,6 +22,18 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [stageW, setStageW] = useState(0);
+  useEffect(() => {
+    const el = stageRef.current; if (!el) return;
+    const ro = new ResizeObserver(() => setStageW(el.clientWidth));
+    ro.observe(el); setStageW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  // Fixed-layout embeds (no viewport meta / fixed canvas) render at desktop
+  // width and crop on phones. Render them at their virtual width and scale
+  // the whole frame down so the entire game fits the stage — never cropped.
+  const scale = game.virtualWidth && stageW > 0 && stageW < game.virtualWidth
+    ? stageW / game.virtualWidth : 1;
 
   useEffect(() => {
     try {
@@ -73,7 +85,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
 
-  const btn = "flex min-h-11 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95";
+  const btn = "flex h-11 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-card text-sm font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-3.5";
 
   return (
     <div className="min-h-screen poki-bg pb-16">
@@ -86,7 +98,13 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             </svg>
             <span className="text-lg font-black tracking-tight text-navy">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
-          <nav aria-label="Breadcrumb" className="ml-2 hidden min-w-0 items-center gap-1 text-sm text-navy/50 sm:flex">
+          <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy sm:gap-1">
+            <Link href="/#popular" aria-label="Popular games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
+            <Link href="/#new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
+            <Link href="/" aria-label="Search games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Search size={21} /></Link>
+            <Link href="/" aria-label="Favorites" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Heart size={21} /></Link>
+          </nav>
+          <nav aria-label="Breadcrumb" className="ml-2 hidden min-w-0 items-center gap-1 text-sm text-navy/50 lg:flex">
             <Link href="/" className="flex items-center gap-1 hover:text-cyan2"><Home size={14} /> Home</Link>
             <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-cyan2">{game.category}</Link>
             <ChevronRight size={14} /><span className="truncate font-bold text-navy">{game.title}</span>
@@ -109,7 +127,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             <AdSlot label="160 × 600" className="h-[600px] w-[160px]" />
           </aside>
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
             <div className={`grid gap-6 ${theater ? "" : "lg:grid-cols-[minmax(0,1fr)_340px]"}`}>
               <section className="min-w-0">
                 <div className="no-scrollbar mb-3 flex w-full min-w-0 gap-3 overflow-x-auto lg:hidden" aria-label="Similar games">
@@ -118,7 +136,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   ))}
                 </div>
                 {/* Stage */}
-                <div ref={stageRef} className="game-stage group relative aspect-video w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
+                <div ref={stageRef} style={{ aspectRatio: String(game.aspect), maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}
+                  className="game-stage group relative mx-auto w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
                   {!started ? (
                     <>
                       <div className="absolute inset-0"><Preview game={game} /></div>
@@ -137,7 +156,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <iframe
                       src={game.embedUrl}
                       title={`${game.title} — playable game`}
-                      className="absolute inset-0 h-full w-full border-0 bg-black"
+                      style={scale < 1 && game.virtualWidth ? {
+                        width: game.virtualWidth, height: game.virtualWidth / game.aspect,
+                        transform: `scale(${scale})`, transformOrigin: "top left",
+                      } : undefined}
+                      className="absolute left-0 top-0 h-full w-full border-0 bg-black"
                       allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
                       allowFullScreen
                       sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals"
@@ -155,13 +178,13 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="mt-4 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-tile sm:flex-row sm:flex-wrap sm:items-center sm:p-4">
-                  <div className="min-w-0 flex-1">
+                <div className="mx-auto mt-4 flex flex-wrap items-center gap-1.5 rounded-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
+                  <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
                     <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
                   </div>
                   <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => castVote("up")} aria-label="Like this game" aria-pressed={vote === "up"}>
-                    <ThumbsUp size={16} /> Like
+                    <ThumbsUp size={16} /> <span className="hidden sm:inline">Like</span>
                   </button>
                   <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
                     <ThumbsDown size={16} />

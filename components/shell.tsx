@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Flame, Sparkles, Search, Heart } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { categories, games } from "@/lib/games";
 const liveCats = categories.filter((c) => games.some((g) => g.category === c));
@@ -18,6 +19,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </svg>
             <span className="text-lg font-black tracking-tight text-navy">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
+          <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy md:hidden">
+            <Link href="/#popular" aria-label="Popular games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Flame size={21} /></Link>
+            <Link href="/#new" aria-label="New games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Sparkles size={21} /></Link>
+            <Link href="/" aria-label="Search games" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Search size={21} /></Link>
+            <Link href="/" aria-label="Favorites" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-[#E6FFFA]"><Heart size={21} /></Link>
+          </nav>
           <nav aria-label="Categories" className="ml-auto hidden gap-1 text-sm font-bold text-navy/70 md:flex">
             {liveCats.slice(0, 5).map((c) => (
               <Link key={c} href={`/category/${catSlug(c)}`} className="rounded-full px-3 py-2 hover:bg-[#E6FFFA] hover:text-navy">{c}</Link>

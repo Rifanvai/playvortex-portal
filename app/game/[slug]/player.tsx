@@ -15,6 +15,8 @@ import { QuickActions, BottomNav } from "@/components/quick";
 export default function Player({ game, similar }: { game: Game; similar: Game[] }) {
   const [started, setStarted] = useState(false);
   const [vote, setVote] = useState<"" | "up" | "down">("");
+  const [likeCount, setLikeCount] = useState(0);
+  const [rotateDismissed, setRotateDismissed] = useState(true);
   const [fav, setFav] = useState(false);
   const [theater, setTheater] = useState(false);
   const [share, setShare] = useState(false);
@@ -44,6 +46,10 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
       setFav(favs.includes(game.slug));
       const savedVote = localStorage.getItem(`vote:${game.slug}`);
       if (savedVote === "up" || savedVote === "down") setVote(savedVote);
+      // Honest local counter: only this device's own like, never a fake total.
+      const savedCount = Number(localStorage.getItem(`likeCount:${game.slug}`) ?? (savedVote === "up" ? 1 : 0));
+      setLikeCount(Number.isFinite(savedCount) ? Math.max(0, savedCount) : 0);
+      setRotateDismissed(localStorage.getItem("rotateTipDismissed") === "1");
     } catch { /* local only */ }
   }, [game.slug]);
 
@@ -59,7 +65,18 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const castVote = (v: "up" | "down") => {
     const next = vote === v ? "" : v;
     setVote(next);
-    try { if (next) localStorage.setItem(`vote:${game.slug}`, next); else localStorage.removeItem(`vote:${game.slug}`); } catch { /* local only */ }
+    const nextCount = Math.max(0, likeCount + (next === "up" ? 1 : 0) - (vote === "up" ? 1 : 0));
+    setLikeCount(nextCount);
+    try {
+      if (next) localStorage.setItem(`vote:${game.slug}`, next); else localStorage.removeItem(`vote:${game.slug}`);
+      localStorage.setItem(`likeCount:${game.slug}`, String(nextCount));
+    } catch { /* local only */ }
+  };
+
+  const restartGame = () => {
+    if (!started) { startGame(); return; }
+    setFrameKey((k) => k + 1); setLoading(true); setLoadSlow(false);
+    window.setTimeout(() => setLoadSlow(true), 12000);
   };
 
   const toggleFav = () => {
@@ -90,7 +107,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
     try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ }
   };
 
-  const btn = "flex h-11 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-card text-sm font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-3.5";
+  const btn = "flex h-10 w-9 shrink-0 items-center justify-center gap-1 rounded-full bg-card text-[13px] font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-2.5 xl:px-3";
 
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-10">
@@ -111,7 +128,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
         </div>
       </header>
 
-      <main className={`mx-auto px-4 pt-4 sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
+      <main className={`mx-auto px-4 pt-4 transition-[max-width] duration-500 ease-out sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
         <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm text-navy/60">
           <Link href="/" className="flex items-center gap-1 hover:text-cyan2"><Home size={14} /> Home</Link>
           <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-cyan2">{game.category}</Link>
@@ -126,9 +143,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
         </div>
 
         <div className="flex gap-5">
-          {/* Left skyscraper */}
-          <aside className="sticky top-20 hidden h-fit shrink-0 xl:block" aria-hidden>
-            <AdSlot label="160 × 600" className="h-[600px] w-[160px]" />
+          {/* Left related rail — player surrounded by games on desktop */}
+          <aside className="sticky top-20 hidden h-fit w-[150px] shrink-0 xl:block" aria-label="More games">
+            <div className="grid gap-3">
+              {similar.slice(0, 3).map((g) => <GameCard key={g.slug} game={g} />)}
+            </div>
           </aside>
 
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
@@ -141,7 +160,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
                 {/* Stage */}
                 <div ref={stageRef} style={{ aspectRatio: String(game.aspect), maxWidth: `min(${game.maxWidth ?? 1200}px, calc(72vh * ${game.aspect}), 100%)` }}
-                  className="game-stage group relative mx-auto w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
+                  className="game-stage group relative mx-auto w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15 [overscroll-behavior:none]">
                   {!started ? (
                     <>
                       <div className="absolute inset-0"><Preview game={game} /></div>
@@ -191,7 +210,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
                   </div>
                   <button className={`${btn} ${vote === "up" ? "!bg-emerald2 !text-[#03231A]" : ""}`} onClick={() => castVote("up")} aria-label="Like this game" aria-pressed={vote === "up"}>
-                    <ThumbsUp size={16} /> <span className="hidden sm:inline">Like</span>
+                    <ThumbsUp size={16} /> <span className="hidden sm:inline">Like</span> <span aria-label={`${likeCount} likes on this device`} className="tabular-nums">{likeCount}</span>
                   </button>
                   <button className={`${btn} ${vote === "down" ? "!bg-rose-500 !text-white" : ""}`} onClick={() => castVote("down")} aria-label="Dislike this game" aria-pressed={vote === "down"}>
                     <ThumbsDown size={16} />
@@ -199,7 +218,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={`${btn} ${fav ? "!bg-rose-500 !text-white ring-rose-500" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
                     <Heart size={16} fill={fav ? "currentColor" : "none"} /> <span className="hidden sm:inline">Favorite</span>
                   </button>
-                  <button className={btn} onClick={() => { setFrameKey((k) => k + 1); setLoading(true); }} aria-label="Restart game"><History size={16} /> <span className="hidden md:inline">Restart</span></button>
+                  <button className={btn} onClick={restartGame} aria-label="Restart game"><History size={16} /> <span className="hidden md:inline">Restart</span></button>
                   <button className={btn} onClick={() => setShare(true)}><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>
                   <button className={`${btn} ${theater ? "!bg-navy !text-white" : ""}`} onClick={() => setTheater(!theater)}>
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
@@ -208,7 +227,23 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={btn} onClick={() => setReportOpen(true)} aria-label="Report a problem with this game"><Flag size={16} /> <span className="hidden md:inline">{reported ? "Reported" : "Report"}</span></button>
                 </div>
 
-                <p className="mt-3 rounded-2xl bg-white/70 px-4 py-2.5 text-center text-xs font-bold text-navy/70 sm:hidden">Tip: rotate your phone sideways for a bigger game view.</p>
+                {game.aspect >= 1.3 && !rotateDismissed && (
+                  <div className="mt-3 flex items-center gap-2 rounded-2xl bg-white/80 px-4 py-2.5 text-xs font-bold text-navy/75 sm:hidden" role="note">
+                    <span className="flex-1">Rotate your phone for landscape view — this game is wide.</span>
+                    <button aria-label="Dismiss rotate tip" className="rounded-full bg-navy/10 p-1.5"
+                      onClick={() => { setRotateDismissed(true); try { localStorage.setItem("rotateTipDismissed", "1"); } catch { /* local */ } }}>
+                      <X size={14} />
+                    </button>
+                  </div>
+                )}
+
+                {/* Related games immediately below the player on mobile */}
+                <div className="mt-6 lg:hidden">
+                  <h3 className="mb-3 text-lg font-black text-navy">More Games You'll Like</h3>
+                  <div className="grid grid-cols-3 gap-3">
+                    {similar.slice(0, 9).map((g) => <GameCard key={g.slug} game={g} />)}
+                  </div>
+                </div>
 
                 {/* SEO content */}
                 <div className="mt-6 space-y-4">
@@ -252,18 +287,15 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
               </section>
 
               {/* Similar games */}
-              <aside className={theater ? "mt-2" : ""}>
+              <aside className={`hidden lg:block ${theater ? "mt-2" : ""}`}>
                 <h3 className="mb-3 text-lg font-black text-navy">More Games You'll Like</h3>
-                <div className={`grid grid-cols-3 gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
-                  {similar.map((g) => <GameCard key={g.slug} game={g} />)}
+                <div className={`grid gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
+                  {(theater ? similar : similar.slice(3)).map((g) => <GameCard key={g.slug} game={g} />)}
                 </div>
               </aside>
             </div>
           </div>
 
-          <aside className="sticky top-20 hidden h-fit shrink-0 xl:block" aria-hidden>
-            <AdSlot label="160 × 600" className="h-[600px] w-[160px]" />
-          </aside>
         </div>
 
         <footer className="mt-12 rounded-3xl bg-navy px-5 py-7 text-sm text-white/75">

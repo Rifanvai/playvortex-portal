@@ -3,14 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Search, Flame, Sparkles, History, Play, X, ChevronRight,
+  Search, Flame, Sparkles, History, X,
   LayoutGrid, Zap, Car, Puzzle, Users, Crosshair, Trophy, Spade,
   Gamepad2, Coins, Compass, Heart, Home,
 } from "lucide-react";
 import { brand } from "@/lib/brand";
-import { Preview, GameCard, FavButton } from "@/components/art";
+import { Preview, GameCard } from "@/components/art";
 import { catSlug, Footer } from "@/components/shell";
-import { games, visibleCategories, type Game, type Category } from "@/lib/games";
+import { games, visibleCategories, type Game } from "@/lib/games";
 
 const catIcons: Record<string, React.ReactNode> = {
   "All Games": <LayoutGrid size={17} />,
@@ -27,18 +27,18 @@ const catIcons: Record<string, React.ReactNode> = {
   Girls: <Heart size={17} />,
 };
 
-const catGradients: Record<string, string> = {
-  Puzzle: "bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500",
-  Arcade: "bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500",
-  Adventure: "bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600",
-  Racing: "bg-gradient-to-br from-red-500 via-rose-500 to-orange-400",
-  Sports: "bg-gradient-to-br from-lime-400 via-green-500 to-emerald-600",
-  "Board & Card": "bg-gradient-to-br from-indigo-500 via-blue-500 to-sky-400",
-  Shooting: "bg-gradient-to-br from-slate-700 via-indigo-600 to-violet-500",
-  "Tycoon & Idle": "bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600",
-  Action: "bg-gradient-to-br from-rose-500 via-red-500 to-orange-500",
-  "Multiplayer (.io)": "bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-500",
-  Girls: "bg-gradient-to-br from-pink-400 via-rose-400 to-fuchsia-500",
+const catChips: Record<string, string> = {
+  Puzzle: "bg-violet-100 text-violet-600",
+  Arcade: "bg-orange-100 text-orange-600",
+  Adventure: "bg-emerald-100 text-emerald-600",
+  Racing: "bg-rose-100 text-rose-600",
+  Sports: "bg-lime-100 text-lime-700",
+  "Board & Card": "bg-indigo-100 text-indigo-600",
+  Shooting: "bg-slate-200 text-slate-700",
+  "Tycoon & Idle": "bg-amber-100 text-amber-600",
+  Action: "bg-red-100 text-red-600",
+  "Multiplayer (.io)": "bg-cyan-100 text-cyan-700",
+  Girls: "bg-pink-100 text-pink-600",
 };
 
 function Logo() {
@@ -55,47 +55,9 @@ function Logo() {
   );
 }
 
-function Section({ title, icon, items, band, href }: {
-  title: string; icon: React.ReactNode; items: Game[]; band?: string; href?: string;
-}) {
-  if (!items.length) return null;
-  const head = (
-    <>
-      <span className="flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
-        <span aria-hidden>{icon}</span>{title}
-      </span>
-      {href && <ChevronRight size={26} className="shrink-0 text-navy/70" aria-hidden />}
-    </>
-  );
-  return (
-    <section className={`relative scroll-mt-28 pb-16 pt-10 sm:pt-9 ${band ? `band-angled ${band}` : ""}`}>
-      <div className="mx-auto px-3 sm:px-5 lg:px-6">
-        {href ? (
-          <Link href={href} className="mb-3.5 flex items-center justify-between gap-3" aria-label={`See all ${title}`}>{head}</Link>
-        ) : (
-          <div className="mb-3.5 flex items-center justify-between gap-3">{head}</div>
-        )}
-        <div className="no-scrollbar -mx-3 flex snap-x scroll-pl-3 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:scroll-pl-5 sm:gap-4 sm:px-5">
-          {items.map((g) => (
-            <div key={g.slug} className="row-tile snap-start">
-              <GameCard game={g} span="h-full w-full" />
-            </div>
-          ))}
-        </div>
-        {band && href && (
-          <div className="relative z-10 mb-2 mt-5 flex justify-center">
-            <Link href={href} className="rounded-full bg-white px-6 py-2.5 text-sm font-extrabold text-navy shadow-pill transition hover:scale-105">Show more</Link>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
 export default function HomePage() {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [activeCat, setActiveCat] = useState<string>("All Games");
   const [drawer, setDrawer] = useState(false);
   const [recent, setRecent] = useState<Game[]>([]);
   const [favorites, setFavorites] = useState<Game[]>([]);
@@ -130,10 +92,6 @@ export default function HomePage() {
     ).slice(0, 7);
   }, [query]);
 
-  const visible = useMemo(
-    () => (activeCat === "All Games" ? games : games.filter((g) => g.category === (activeCat as Category))),
-    [activeCat],
-  );
 
   const surprise = () => {
     if (picking) return;
@@ -142,24 +100,17 @@ export default function HomePage() {
     window.setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650);
   };
 
-  const bySlug = (slug: string) => games.find((g) => g.slug === slug)!;
-  const popular = games.filter((g) => g.trending && !recent.some((r) => r.slug === g.slug));
-  const popularItems = (popular.length >= 4 ? popular : games.filter((g) => g.trending)).slice().reverse();
-  const newItems = ["tower-building","civis","baghchal","guitar-bro","idle-rpg"].map(bySlug);
-  const featuredItems = ["classic-pool","chess","beachy-ball","darkstone","hex-2048","untrusted"].map(bySlug);
   const countFor = (c: string) => (c === "All Games" ? games.length : games.filter((g) => g.category === c).length);
   const liveCats = visibleCategories;
 
-  const spanFor = (i: number) => {
-    if (activeCat !== "All Games") return "h-full w-full";
-    if (i === 0 || i === 6 || i === 13) return "col-span-2 row-span-2 h-full w-full";
-    return "h-full w-full";
-  };
+  /* Featured 2x2 tiles every 7 tiles for Poki-style rhythm. */
+  const spanFor = (i: number) =>
+    i === 0 || i === 7 || i === 14 ? "col-span-2 row-span-2 h-full w-full" : "h-full w-full";
 
   const iconBtn = "relative flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
-    <div className="poki-bg min-h-screen pb-[84px] lg:pb-0">
+    <div className="home-canvas min-h-screen pb-[84px] lg:pb-0">
       <h1 className="sr-only">Play Free Online Games at {brand.name} — no download, no sign-up</h1>
 
       {/* Floating white pill header */}
@@ -224,8 +175,8 @@ export default function HomePage() {
             </div>
           ) : (
             <nav className="ml-auto flex shrink-0 items-center" aria-label="Quick actions">
-              <a href="#trending" className={iconBtn} aria-label="Trending games"><Flame size={21} /></a>
-              <a href="#new" className={iconBtn} aria-label="New games"><Sparkles size={21} /></a>
+              <Link href="/games?section=trending" className={iconBtn} aria-label="Trending games"><Flame size={21} /></Link>
+              <Link href="/games?section=new" className={iconBtn} aria-label="New games"><Sparkles size={21} /></Link>
               <button onClick={surprise} className={iconBtn} aria-label="Surprise me — random game"><Gamepad2 size={22} /></button>
               <button onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search games"><Search size={21} /></button>
               <button onClick={() => setFavDrawer(true)} className={iconBtn} aria-label="Favorite games">
@@ -239,92 +190,35 @@ export default function HomePage() {
 
       <main>
         <div className="mx-auto px-3 sm:px-5 lg:px-6">
-          {activeCat !== "All Games" && (
-            <h2 className="mt-5 flex items-center gap-2 text-[26px] font-black tracking-tight text-navy">
-              <span aria-hidden>{catIcons[activeCat]}</span>{activeCat} Games
-            </h2>
-          )}
-
-          {/* Bento grid — uniform square tiles, large = exact 2x2 */}
-          {visible.length === 0 ? (
-            <p className="mt-8 rounded-3xl bg-white p-6 text-center font-semibold text-navy/60">No games in this category yet.</p>
-          ) : (
-            <div className="bento-grid mt-3.5">
-              {visible.flatMap((g, i) => {
-                const tile = (
-                activeCat === "All Games" && i === 0 ? (
-                  <div key={g.slug} className="group relative col-span-2 row-span-2 h-full w-full overflow-hidden rounded-[18px] bg-white shadow-tile transition hover:shadow-pill active:scale-[.99]">
-                  <Link href={`/game/${g.slug}`} title={g.title} aria-label={`Play ${g.title}`} className="absolute inset-0 block">
-                    <Preview game={g} square />
-                    <span className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 50%, transparent 100%)" }} />
-                    <span className="absolute left-1/2 top-[42%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-pill transition group-hover:scale-110 sm:h-20 sm:w-20">
-                      <Play size={30} className="ml-1 text-cyan2" fill="currentColor" />
-                    </span>
-                    <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                      <span className="block text-[22px] font-black leading-tight text-white drop-shadow sm:text-[30px]">{g.title}</span>
-                      <span className="mt-0.5 block text-[13px] font-semibold text-white/85">by {g.source}</span>
-                    </span>
-                  </Link>
-                  <FavButton game={g} />
-                  </div>
-                ) : (
-                  <GameCard key={g.slug} game={g} span={spanFor(i)} />
-                ));
-return [tile];
-              })}
-            </div>
-          )}
-
-        </div>
-
-        {activeCat === "All Games" && (
-          <>
-            {recent.length > 0 && (
-              <div id="continue">
-                <Section title="Continue Playing" icon={<History size={24} />} items={recent} band="bg-[#F49AC1]" />
-              </div>
-            )}
-            <div id="trending" className="scroll-mt-28">
-              <Section title="Trending Games" icon={<Flame size={24} />} items={popularItems} band="bg-[#FFD23F]" href="/games?section=trending" />
-            </div>
-            <div id="new" className="scroll-mt-28">
-              <Section title="New Games" icon={<Sparkles size={24} />} items={newItems} band="bg-[#B9A7F2]" href="/games?section=new" />
-            </div>
-            <Section title="Featured Games" icon={<Gamepad2 size={24} />} items={featuredItems} band="bg-[#F49AC1]" href="/games?section=featured" />
-            <section className="py-7 sm:py-9">
-              <div className="mx-auto px-3 sm:px-5 lg:px-6">
-                <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
-                  <LayoutGrid size={24} aria-hidden /> All Categories
-                </h2>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-                  {liveCats.map((c) => (
-                    <Link key={c} href={`/category/${catSlug(c)}`}
-                      className={`relative flex h-[76px] items-center gap-3 overflow-hidden rounded-[18px] px-4 shadow-tile transition hover:scale-[1.03] hover:shadow-pill sm:h-[92px] sm:px-5 ${catGradients[c] ?? "bg-gradient-to-br from-cyan-400 to-blue-500"}`}>
-                      <span aria-hidden className="absolute -right-5 -top-7 h-24 w-24 rounded-full bg-white/20" />
-                      <span aria-hidden className="absolute -bottom-9 right-12 h-20 w-20 rounded-full bg-black/10" />
-                      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/95 text-navy shadow-tile [&>svg]:h-7 [&>svg]:w-7">{catIcons[c]}</span>
-                      <span className="relative text-left text-xs font-black uppercase leading-tight tracking-wide text-white drop-shadow sm:text-sm">{c}<span className="block text-[10px] font-bold normal-case text-white/85">{countFor(c)} games</span></span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </section>
-            {liveCats.map((c) => (
-              <Section
-                key={c}
-                title={`${c} Games`}
-                icon={catIcons[c]}
-                items={games.filter((g) => g.category === c)}
-                href={`/category/${catSlug(c)}`}
-              />
+          {/* One continuous Poki-style bento grid — all games, no row breaks */}
+          <div className="bento-grid mt-3.5">
+            {games.map((g, i) => (
+              <GameCard key={g.slug} game={g} span={spanFor(i)} clean />
             ))}
-          </>
-        )}
+          </div>
 
-        {/* SEO editorial block */}
-        <div className="mx-auto px-3 sm:px-5 lg:px-6">
-          <section className="mt-4 rounded-3xl bg-white p-5 text-sm leading-relaxed text-navy/70 shadow-tile sm:p-7">
-            <h2 className="mb-2 text-lg font-black text-navy">Free Online Games at {brand.name}</h2>
+          {/* Category tiles — white, icon left, name right */}
+          <section className="pt-8 sm:pt-10" aria-label="Game categories">
+            <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
+              <LayoutGrid size={24} aria-hidden /> Categories
+            </h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {liveCats.map((c) => (
+                <Link key={c} href={`/category/${catSlug(c)}`}
+                  className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3 shadow-sm transition hover:scale-[1.03] hover:shadow-[0_8px_20px_rgba(7,59,90,0.12)] sm:px-4 sm:py-3.5">
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl [&>svg]:h-5 [&>svg]:w-5 ${catChips[c] ?? "bg-cyan-100 text-cyan-700"}`}>{catIcons[c]}</span>
+                  <span className="min-w-0 text-left">
+                    <span className="block truncate text-sm font-extrabold text-navy">{c}</span>
+                    <span className="block text-xs font-semibold text-navy/50">{countFor(c)} games</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* SEO editorial block */}
+          <section className="mt-8 rounded-2xl bg-white p-5 text-sm leading-relaxed text-navy/70 shadow-sm sm:p-7">
+            <h2 className="mb-2 text-lg font-black text-navy">Free Online Games at {brand.name} — no download, no sign-up</h2>
             <p>
               {brand.name} is a free browser gaming portal with {games.length} games you can play
               right away — puzzle, arcade, adventure, racing, sports, board, shooting and idle
@@ -344,12 +238,12 @@ return [tile];
 
       {/* Mobile bottom nav — white Poki-style bar */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(7,59,90,.18)] lg:hidden">
-        <button onClick={() => { setActiveCat("All Games"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-cyan2">
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-cyan2">
           <Home size={21} /> Home
         </button>
-        <a href="#trending" className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">
+        <Link href="/games?section=trending" className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">
           <Flame size={21} /> Trending
-        </a>
+        </Link>
         <button onClick={surprise} className="flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-extrabold text-navy/70">
           <Gamepad2 size={21} /> Random
         </button>
@@ -358,7 +252,7 @@ return [tile];
         </button>
       </nav>
 
-      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]" role="status"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#EEF6FF]" role="status"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
 
       {drawer && (
         <div className="fixed inset-0 z-50">
@@ -404,7 +298,7 @@ return [tile];
             {favorites.length === 0 ? (
               <div className="rounded-3xl bg-[#E6FFFA] p-5 text-sm leading-relaxed text-navy/60">
                 <p className="font-bold text-navy">No favorite games yet.</p>
-                <p className="mt-1">Tap the heart on any game card or game page — it will be saved here on this device, no sign-up needed.</p>
+                <p className="mt-1">Tap the heart on any game page — it will be saved here on this device, no sign-up needed.</p>
               </div>
             ) : (
               <div className="space-y-2 overflow-y-auto">

@@ -21,6 +21,11 @@ body {
     linear-gradient(180deg, #6FE8D4 0%, #54DEC9 55%, #62E3CF 100%);
   background-attachment: fixed;
 }
+/* Home: one unified light sky canvas (authentic Poki), no colored bands */
+.home-canvas {
+  background-color: #EEF6FF;
+  background-image: linear-gradient(180deg, #EEF6FF 0%, #F5F9FF 100%);
+}
 ::selection { background: rgba(0,150,199,.35); color: #073B5A; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
@@ -65,13 +70,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
     grid-auto-rows: calc((100vw - 48px - 112px) / 8);
   }
 }
-@media (min-width: 1280px) {
-  .bento-grid {
-    grid-template-columns: repeat(10, 1fr);
-    gap: 16px;
-    grid-auto-rows: calc((100vw - 48px - 144px) / 10);
-  }
-}
+/* Desktop stays at 8 columns: with 20 games + three 2x2 featured tiles
+   (29 cells) the grid packs into 4 rows with no inner holes, instead of
+   leaving a half-empty tail at 10 columns. */
 .band-angled { clip-path: polygon(0 10px, 100% 0, 100% calc(100% - 10px), 0 100%); }
 .footer-angled { clip-path: polygon(0 22px, 100% 0, 100% 100%, 0 100%); }
 .row-tile { width: calc((100vw - 84px) / 3); aspect-ratio: 1 / 1; flex-shrink: 0; }

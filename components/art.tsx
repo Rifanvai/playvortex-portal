@@ -288,8 +288,22 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
   );
 }
 
-export function GameCard({ game, span }: { game: Game; span?: string }) {
+export function GameCard({ game, span, clean }: { game: Game; span?: string; clean?: boolean }) {
   const badge = badgeFor(game);
+  if (clean) {
+    /* Poki-style home tile: pure artwork, no heart/badge covering it.
+       Title pill reveals on hover / tap / keyboard focus. Favorite stays
+       available on the game page. */
+    return (
+      <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:z-10 hover:scale-[1.04] hover:shadow-[0_10px_24px_rgba(7,59,90,0.18)] active:scale-[1.02] ${span ?? "aspect-square"}`}>
+        <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
+          className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
+          <Preview game={game} square />
+          <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>
+        </Link>
+      </div>
+    );
+  }
   return (
     <div className={`group relative overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill active:scale-[.98] ${span ?? "aspect-square"}`}>
       <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}

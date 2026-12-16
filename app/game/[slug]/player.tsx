@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, ArrowLeft, LoaderCircle,
+  Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, LoaderCircle,
   ChevronRight, Home, X, Check, Keyboard, MousePointerClick, Hand,
   Lightbulb, CircleHelp, Gamepad2, Flag, Flame, Sparkles, Search, History,
 } from "lucide-react";
@@ -19,6 +19,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [rotateDismissed, setRotateDismissed] = useState(true);
   const [fav, setFav] = useState(false);
   const [theater, setTheater] = useState(false);
+  const [pseudoFs, setPseudoFs] = useState(false);
   const [share, setShare] = useState(false);
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
@@ -54,7 +55,9 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   }, [game.slug]);
 
   const startGame = () => {
-    setStarted(true); setLoading(true); setLoadSlow(false);
+    setStarted(true);
+    // Bring the whole stage into view so portrait games are never cut by the bottom nav.
+    requestAnimationFrame(() => stageRef.current?.scrollIntoView({ block: "center", behavior: "smooth" })); setLoading(true); setLoadSlow(false);
     try {
       const recent: string[] = JSON.parse(localStorage.getItem("recentlyPlayed") ?? "[]");
       localStorage.setItem("recentlyPlayed", JSON.stringify([game.slug, ...recent.filter((s) => s !== game.slug)].slice(0, 12)));
@@ -97,10 +100,12 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   }, [share]);
 
   const fullscreen = async () => {
+    if (pseudoFs) { setPseudoFs(false); return; }
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else { if (!started) startGame(); await stageRef.current?.requestFullscreen(); }
-    } catch { /* browser denied fullscreen */ }
+      else if (stageRef.current?.requestFullscreen) { if (!started) startGame(); await stageRef.current.requestFullscreen(); }
+      else { if (!started) startGame(); setPseudoFs(true); } // iOS Safari pseudo-fullscreen
+    } catch { if (!started) startGame(); setPseudoFs(true); }
   };
 
   const url = typeof window !== "undefined" ? window.location.href : "";
@@ -112,8 +117,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
   return (
     <div className="min-h-screen poki-bg pb-[84px] lg:pb-10">
-      <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+      <header className="sticky top-2.5 z-40 sm:top-3.5">
+        <div className="relative mx-auto flex w-[calc(100%-24px)] min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Link href="/" aria-label={`${brand.name} home`} className="flex items-center gap-2">
             <svg width="30" height="30" className="shrink-0 sm:h-[34px] sm:w-[34px]" viewBox="0 0 40 40" aria-hidden>
               <defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0096C7" /><stop offset="1" stopColor="#2EC4B6" /></linearGradient></defs>
@@ -122,23 +127,20 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             <span className="whitespace-nowrap text-base font-black tracking-tight text-navy sm:text-lg">{brand.name.slice(0, 4)}<span className="text-cyan2">{brand.name.slice(4)}</span></span>
           </Link>
           <nav aria-label="Quick links" className="ml-auto flex items-center gap-0.5 text-navy sm:gap-1">
-            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Flame size={21} /></Link>
-            <Link href="/games?section=new" aria-label="New games" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Sparkles size={21} /></Link>
+            <Link href="/games?section=trending" aria-label="Trending games" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Flame size={21} /></Link>
+            <Link href="/games?section=new" aria-label="New games" className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full hover:bg-[#E6FFFA] sm:h-10 sm:w-10"><Sparkles size={21} /></Link>
             <QuickActions />
           </nav>
         </div>
       </header>
 
-      <main className={`mx-auto px-4 pt-4 transition-[max-width] duration-500 ease-out sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm text-navy/60">
+      <main className={`mx-auto px-3 pt-2 sm:px-6 sm:pt-4 transition-[max-width] duration-500 ease-out sm:px-6 ${theater ? "max-w-[1600px]" : "max-w-[1440px]"}`}>
+        <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1 truncate text-xs text-navy/60 sm:mb-3 sm:text-sm">
           <Link href="/" className="flex items-center gap-1 hover:text-cyan2"><Home size={14} /> Home</Link>
           <ChevronRight size={14} /><Link href={`/category/${catSlug(game.category)}`} className="hover:text-cyan2">{game.category}</Link>
           <ChevronRight size={14} /><span className="truncate font-bold text-navy">{game.title}</span>
         </nav>
-        <Link href="/games" className="mb-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-sm font-bold text-navy/75 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 sm:hidden">
-          <ArrowLeft size={16} /> All games
-        </Link>
-        <div className="mb-4">
+        <div className="hidden sm:mb-4 sm:block">
           <AdSlot label="728 × 90" className="hidden h-[90px] w-full max-w-[728px] sm:flex" />
           <AdSlot label="320 × 50" className="h-[50px] w-full max-w-[320px] sm:hidden" />
         </div>
@@ -154,14 +156,11 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
           <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
             <div className={`grid gap-6 ${theater ? "" : "lg:grid-cols-[minmax(0,1fr)_340px]"}`}>
               <section className="min-w-0">
-                <div className="no-scrollbar mb-3 flex w-full min-w-0 gap-3 overflow-x-auto lg:hidden" aria-label="Similar games">
-                  {similar.slice(0, 6).map((g) => (
-                    <div key={g.slug} className="row-tile"><GameCard game={g} span="h-full w-full" /></div>
-                  ))}
-                </div>
-                {/* Stage */}
-                <div ref={stageRef} style={{ aspectRatio: String(game.aspect), maxWidth: `min(${game.maxWidth ?? 1200}px, calc(72vh * ${game.aspect}), 100%)` }}
-                  className="game-stage group relative mx-auto w-full overflow-hidden rounded-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15 [overscroll-behavior:none]">
+                {/* Stage — related games are below the player on mobile */}
+                <div className={`stage-wrap ${pseudoFs ? "stage-pseudo" : ""}`} style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
+                <div ref={stageRef} style={{ aspectRatio: String(game.aspect) }}
+                  className="game-stage group relative w-full overflow-hidden rounded-t-[24px] bg-black shadow-[0_24px_70px_rgba(0,0,0,.55)] ring-1 ring-navy/15">
+                  {pseudoFs && <button onClick={() => setPseudoFs(false)} aria-label="Exit fullscreen" className="absolute right-3 top-3 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy shadow"><X size={18} /></button>}
                   {!started ? (
                     <>
                       <div className="absolute inset-0"><Preview game={game} /></div>
@@ -204,8 +203,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
                 {/* Control bar */}
-                <div className="mx-auto mt-4 flex min-w-0 flex-wrap items-center gap-1.5 overflow-hidden rounded-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
-                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl"><Preview game={game} square thumb /></span>
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 overflow-hidden rounded-b-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4">
+                  <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg sm:h-12 sm:w-12 sm:rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
                     <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
@@ -229,7 +228,8 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                 </div>
 
 
-                <section aria-label="How to play and controls" className="mx-auto mt-3 rounded-3xl bg-white p-4 shadow-tile sm:p-5" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
+                </div>
+                <section aria-label="How to play and controls" className="stage-wrap mt-3 rounded-3xl bg-white p-4 shadow-tile sm:p-5" style={{ ["--aspect" as string]: game.aspect, ["--maxw" as string]: `${game.maxWidth ?? 1200}px` }}>
                   <h3 className="mb-1.5 flex items-center gap-2 text-base font-black text-navy"><Keyboard size={17} className="text-cyan2" /> How to Play &amp; Controls</h3>
                   <p className="line-clamp-2 text-sm leading-relaxed text-navy/65">{game.howToPlay}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-navy/65">

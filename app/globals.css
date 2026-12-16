@@ -77,3 +77,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @keyframes loadbar{0%{width:8%}60%{width:72%}100%{width:94%}}
 .loadbar{animation:loadbar 2.4s ease-out forwards}
+
+/* Player stage: mobile 58dvh (360-460px), desktop aspect capped 600px tall; portrait whole game visible */
+.stage-wrap{width:min(100%,calc(clamp(360px,58dvh,460px) * var(--aspect)));margin-inline:auto}
+@media(min-width:640px){.stage-wrap{width:min(100%,calc(600px * var(--aspect)),var(--maxw))}}
+.game-stage{touch-action:manipulation;overscroll-behavior:none}
+.stage-pseudo{position:fixed!important;inset:0;z-index:70;width:100%!important;max-width:none!important;background:#000;display:flex;flex-direction:column;justify-content:center}

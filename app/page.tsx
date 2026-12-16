@@ -156,15 +156,15 @@ export default function HomePage() {
     return "h-full w-full";
   };
 
-  const iconBtn = "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
+  const iconBtn = "relative flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
     <div className="poki-bg min-h-screen pb-[84px] lg:pb-0">
       <h1 className="sr-only">Play Free Online Games at {brand.name} — no download, no sign-up</h1>
 
       {/* Floating white pill header */}
-      <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
-        <div className="relative mx-auto flex w-full min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+      <header className="sticky top-2.5 z-40 sm:top-3.5">
+        <div className="relative mx-auto flex w-[calc(100%-24px)] min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
           <Logo />
           {searchOpen ? (
             <div className="relative min-w-0 flex-1">

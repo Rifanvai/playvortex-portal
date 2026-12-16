@@ -227,12 +227,10 @@ export default function HomePage() {
             {[...games]
               /* Touch-friendly games first; keyboard/desktop-only last. */
               .sort((a, b) => {
-                /* Catalog games first (trending order), legacy flat-art
-                   games at the bottom; touch-friendly before keyboard. */
-                const legacy = (g: Game) => (g.thumb ? 0 : 1);
+                /* Touch-friendly games first, keyboard games last. */
                 const score = (g: Game) => g.desktopOnly ? 2
                   : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
-                return legacy(a) - legacy(b) || score(a) - score(b);
+                return score(a) - score(b);
               })
               .map((g, i) => (
                 <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 11} />

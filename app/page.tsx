@@ -235,7 +235,7 @@ export default function HomePage() {
                 return legacy(a) - legacy(b) || score(a) - score(b);
               })
               .map((g, i) => (
-                <GameCard key={g.slug} game={g} span={spanFor(i)} clean />
+                <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 11} />
               ))}
           </div>
 

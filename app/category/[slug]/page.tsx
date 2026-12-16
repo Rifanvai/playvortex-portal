@@ -28,9 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const cat = categories.find((c) => catSlug(c) === slug);
   if (!cat) return { title: `Category not found | ${brand.name}` };
-  const title = `${cat} Games — Play Free Online | ${brand.name}`;
-  const description = descriptions[cat];
-  return { title, description, alternates: { canonical: `/category/${slug}` }, openGraph: { title, description, type: "website", url: `/category/${slug}`, siteName: brand.name }, twitter: { card: "summary_large_image", title, description } };
+  const title = `Best Free ${cat} Games Online — Play Now | ${brand.name}`;
+  const description = `Explore the top free ${cat} games online at ${brand.name}. Play instantly in your browser on phone or PC with no downloads or sign-up.`;
+  const cover = games.find((g) => g.category === cat && g.thumb)?.thumb;
+  return { title, description, alternates: { canonical: `/category/${slug}` }, openGraph: { title, description, type: "website", url: `/category/${slug}`, siteName: brand.name, ...(cover ? { images: [{ url: cover, alt: `Best free ${cat} games online` }] } : {}) }, twitter: { card: "summary_large_image", title, description, ...(cover ? { images: [cover] } : {}) } };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {

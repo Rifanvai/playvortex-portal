@@ -9,6 +9,7 @@ import {
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
 import { brand } from "@/lib/brand";
+import { faqFor } from "@/lib/seo";
 import { catSlug, Footer } from "@/components/shell";
 import { QuickActions, BottomNav } from "@/components/quick";
 
@@ -324,39 +325,57 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
                 {/* Related games immediately below the player on mobile */}
                 <div className="mt-6 lg:hidden">
-                  <h3 className="mb-3 text-lg font-black text-navy">More Games You'll Like</h3>
+                  <h2 className="mb-3 text-lg font-black text-navy">More Games Like {game.title}</h2>
                   <div className="grid grid-cols-3 gap-3">
-                    {similar.slice(0, 9).map((g) => <GameCard key={g.slug} game={g} />)}
+                    {similar.slice(0, 12).map((g) => <GameCard key={g.slug} game={g} />)}
                   </div>
                 </div>
 
-                {/* SEO content */}
+                {/* Game guide & overview — semantic SEO content below the player */}
                 <div className="mt-6 space-y-4">
-                  <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6">
-                    <h3 className="mb-2 text-lg font-black">About {game.title}</h3>
+                  <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6" aria-label={`${game.title} game guide`}>
+                    <h2 className="mb-2 text-lg font-black text-navy">{game.title} — Game Guide &amp; Overview</h2>
                     <p className="text-sm leading-relaxed text-navy/65">{game.description}</p>
                     <p className="mt-2 text-sm leading-relaxed text-navy/65">
-                      Play {game.title} free online in your browser — no download and no sign-up.
+                      You can play {game.title} online free right here on {brand.name} — it is a
+                      no download HTML5 {game.category} game that runs instantly in your browser,
                       {game.desktopOnly
-                        ? " It needs a physical keyboard, so play it on a desktop or laptop — theater and fullscreen mode give you a bigger view."
-                        : " It works on phone, tablet and desktop, and you can switch to theater or fullscreen mode for a bigger view."}
+                        ? " on desktop or laptop with a keyboard. Switch to theater or fullscreen mode for a bigger view."
+                        : " and it is mobile & desktop compatible, so it works on phone, tablet and PC. Switch to theater or fullscreen mode for a bigger view."}
                     </p>
+                    <ul className="mt-4 grid gap-2 text-sm text-navy/70 sm:grid-cols-2">
+                      <li className="rounded-2xl bg-[#E6FFFA] px-3.5 py-2.5"><span className="font-black text-navy">Platform:</span> Web Browser — {game.desktopOnly ? "Desktop, Laptop" : "Mobile, Tablet, PC"}</li>
+                      <li className="rounded-2xl bg-[#E6FFFA] px-3.5 py-2.5"><span className="font-black text-navy">Genre:</span>{" "}
+                        <Link href={`/category/${catSlug(game.category)}`} className="font-bold text-cyan2 underline">{game.category} Games</Link></li>
+                      <li className="rounded-2xl bg-[#E6FFFA] px-3.5 py-2.5"><span className="font-black text-navy">Price:</span> 100% Free</li>
+                      <li className="rounded-2xl bg-[#E6FFFA] px-3.5 py-2.5"><span className="font-black text-navy">Controls:</span> {game.controls.join(", ")}</li>
+                    </ul>
+                    <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Game tags">
+                      <Link href={`/category/${catSlug(game.category)}`}
+                        className="rounded-full bg-navy px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-cyan2">
+                        {game.category}
+                      </Link>
+                      {[...new Set(game.tags)].slice(0, 8).map((t) => (
+                        <Link key={t} href={`/category/${catSlug(game.category)}`}
+                          className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-xs font-extrabold capitalize text-navy ring-1 ring-navy/10 transition hover:bg-cyan2 hover:text-white">
+                          {t}
+                        </Link>
+                      ))}
+                    </div>
                   </section>
                   <section className="rounded-3xl bg-white p-5 shadow-tile sm:p-6">
                     {game.tips.length > 0 && (<>
-                    <h3 className="mb-3 flex items-center gap-2 text-lg font-black"><Lightbulb size={18} className="text-amber-300" /> Tips</h3>
+                    <h3 className="mb-3 flex items-center gap-2 text-lg font-black text-navy"><Lightbulb size={18} className="text-amber-500" /> Tips</h3>
                     <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-navy/65">
                       {game.tips.map((t) => <li key={t}>{t}</li>)}
                     </ul>
                     </>)}
-                    <h3 className="mb-3 mt-6 flex items-center gap-2 text-lg font-black"><CircleHelp size={18} className="text-cyan-300" /> FAQ</h3>
+                    <h3 className={`mb-3 flex items-center gap-2 text-lg font-black text-navy ${game.tips.length > 0 ? "mt-6" : ""}`}><CircleHelp size={18} className="text-cyan2" /> {game.title} FAQ</h3>
                     <div className="space-y-3 text-sm">
-                      <div><p className="font-bold text-navy">Is {game.title} free to play?</p>
-                        <p className="mt-0.5 text-navy/60">Yes — it runs free in your browser with no download and no sign-up.</p></div>
-                      <div><p className="font-bold text-navy">Can I play on my phone?</p>
-                        <p className="mt-0.5 text-navy/60">{game.desktopOnly
-                          ? `No — ${game.title} needs a physical keyboard (${game.controls.join(", ")}), so it is desktop only.`
-                          : "Yes, the player is responsive and this game supports touch controls."}</p></div>
+                      {faqFor(game).map(({ q, a }) => (
+                        <div key={q}><p className="font-bold text-navy">{q}</p>
+                          <p className="mt-0.5 text-navy/60">{a}</p></div>
+                      ))}
                     </div>
                   </section>
                 </div>
@@ -364,9 +383,9 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
               {/* Similar games */}
               <aside className={`hidden lg:block ${theater ? "mt-2" : ""}`}>
-                <h3 className="mb-3 text-lg font-black text-navy">More Games You'll Like</h3>
+                <h2 className="mb-3 text-lg font-black text-navy">More Games Like {game.title}</h2>
                 <div className={`grid gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
-                  {(theater ? similar : similar.slice(3)).map((g) => <GameCard key={g.slug} game={g} />)}
+                  {similar.map((g) => <GameCard key={g.slug} game={g} />)}
                 </div>
               </aside>
             </div>

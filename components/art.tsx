@@ -230,7 +230,7 @@ function Scene({ game }: { game: Game }) {
   return (<>{common}{body}</>);
 }
 
-export function Preview({ game, thumb, square }: { game: Game; thumb?: boolean; square?: boolean }) {
+export function Preview({ game, thumb, square, eager }: { game: Game; thumb?: boolean; square?: boolean; eager?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g-${game.slug}-${uid}`;
   const [imgOk, setImgOk] = useState(true);
@@ -239,7 +239,7 @@ export function Preview({ game, thumb, square }: { game: Game; thumb?: boolean; 
       {game.thumb && imgOk && (
         // Official GameMonetize cover art; on error the SVG art below shows.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={game.thumb} alt="" loading="lazy" onError={() => setImgOk(false)}
+        <img src={game.thumb} alt={`Play ${game.title} online free`} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
           className="absolute inset-0 z-[1] h-full w-full object-cover" />
       )}
       <svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
@@ -295,7 +295,7 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
   );
 }
 
-export function GameCard({ game, span, clean }: { game: Game; span?: string; clean?: boolean }) {
+export function GameCard({ game, span, clean, eager }: { game: Game; span?: string; clean?: boolean; eager?: boolean }) {
   const badge = badgeFor(game);
   if (clean) {
     /* Poki-style home tile: pure artwork, no heart/badge covering it.
@@ -305,7 +305,7 @@ export function GameCard({ game, span, clean }: { game: Game; span?: string; cle
       <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:z-10 hover:scale-[1.04] hover:shadow-[0_10px_24px_rgba(7,59,90,0.18)] active:scale-[1.02] ${span ?? "aspect-square"}`}>
         <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
           className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
-          <Preview game={game} square />
+          <Preview game={game} square eager={eager} />
           {game.isNew && (
             <span className="absolute left-0 top-2 z-10 rounded-r-full bg-rose-500 py-0.5 pl-1.5 pr-2 text-[9px] font-black uppercase tracking-wide text-white shadow">New</span>
           )}
@@ -318,7 +318,7 @@ export function GameCard({ game, span, clean }: { game: Game; span?: string; cle
     <div className={`group relative overflow-hidden rounded-[18px] bg-white shadow-tile transition duration-200 hover:scale-[1.04] hover:shadow-pill active:scale-[.98] ${span ?? "aspect-square"}`}>
       <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
         className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
-        <Preview game={game} square />
+        <Preview game={game} square eager={eager} />
         {(badge || game.desktopOnly) && (
           <span className="absolute left-1.5 top-1.5 z-10 flex flex-col items-start gap-1 sm:left-2 sm:top-2">
             {badge && (

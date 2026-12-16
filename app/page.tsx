@@ -135,7 +135,7 @@ export default function HomePage() {
   const iconBtn = "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
-    <div className="poki-bg min-h-screen pb-24 lg:pb-0">
+    <div className="poki-bg min-h-screen pb-[84px] lg:pb-0">
       <h1 className="sr-only">Play Free Online Games at {brand.name} — no download, no sign-up</h1>
 
       {/* Floating white pill header */}

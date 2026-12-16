@@ -6,6 +6,7 @@ html { scroll-padding-top: 96px; }
 html, body { background: #62E3CF; color: #073B5A; }
 body {
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -72,3 +73,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .row-tile { width: calc((100vw - 84px) / 3); aspect-ratio: 1 / 1; flex-shrink: 0; }
 @media (min-width: 640px) { .row-tile { width: 180px; } }
 @media (min-width: 1024px) { .row-tile { width: min(224px, calc((100vw - 152px) / 6)); } }
+
+@keyframes loadbar{0%{width:8%}60%{width:72%}100%{width:94%}}
+.loadbar{animation:loadbar 2.4s ease-out forwards}

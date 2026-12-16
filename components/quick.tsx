@@ -7,6 +7,7 @@ import { Preview } from "@/components/art";
 
 export function QuickActions() {
   const [mode, setMode] = useState<"" | "search" | "fav">("");
+  const [picking, setPicking] = useState(false);
   const [query, setQuery] = useState("");
   const [favorites, setFavorites] = useState<Game[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,12 +26,13 @@ export function QuickActions() {
   const btn = "relative flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-[#E6FFFA]";
   return (
     <>
-      <button onClick={() => { const g = games[Math.floor(Math.random() * games.length)]; window.location.href = `/game/${g.slug}`; }} aria-label="Surprise me — random game" className={btn}><Gamepad2 size={22} /></button>
+      <button onClick={() => { setPicking(true); const g = games[Math.floor(Math.random() * games.length)]; setTimeout(() => { window.location.href = `/game/${g.slug}`; }, 650); }} aria-label="Surprise me — random game" className={btn}><Gamepad2 size={22} /></button>
       <button onClick={() => setMode("search")} aria-label="Search games" className={btn}><Search size={21} /></button>
       <button onClick={() => setMode("fav")} aria-label="Favorite games" className={btn}>
         <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
         {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white ring-2 ring-white">{favorites.length}</span>}
       </button>
+      {picking && <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-3 bg-[#62E3CF]"><Gamepad2 size={44} className="animate-bounce text-navy" /><p className="text-lg font-black text-navy">Picking a game for you…</p></div>}
       {mode && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/50 p-4 pt-20" onClick={() => setMode("")}>
           <div role="dialog" aria-modal="true" aria-label={mode === "search" ? "Search games" : "Favorite games"}
@@ -44,6 +46,13 @@ export function QuickActions() {
                 onKeyDown={(e) => { if (e.key === "Enter" && results[0]) window.location.href = `/game/${results[0].slug}`; if (e.key === "Escape") setMode(""); }}
                 placeholder="Search games…" aria-label="Search games"
                 className="mb-3 min-h-11 w-full rounded-full bg-[#E6FFFA] px-4 py-2.5 text-sm font-semibold text-navy outline-none placeholder:text-navy/40 focus:ring-2 focus:ring-cyan2" />
+            )}
+            {mode === "search" && !query && (
+              <div className="mb-3 flex flex-wrap gap-1.5">
+                {["2048","Puzzle","Racing","Chess","Bird","Pool"].map((t) => (
+                  <button key={t} onClick={() => setQuery(t)} className="rounded-full bg-[#E6FFFA] px-3 py-1.5 text-xs font-extrabold text-navy hover:bg-cyan2 hover:text-white">{t}</button>
+                ))}
+              </div>
             )}
             <div className="space-y-1">
               {(mode === "search" ? results : favorites).length === 0 ? (

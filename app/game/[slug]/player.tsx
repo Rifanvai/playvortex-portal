@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   Play, ThumbsUp, ThumbsDown, Heart, Share2, Maximize, Monitor, ArrowLeft, LoaderCircle,
   ChevronRight, Home, X, Check, Keyboard, MousePointerClick, Hand,
-  Lightbulb, CircleHelp, Gamepad2, Flag, Flame, Sparkles, Search,
+  Lightbulb, CircleHelp, Gamepad2, Flag, Flame, Sparkles, Search, History,
 } from "lucide-react";
 import type { Game } from "@/lib/games";
 import { Preview, GameCard, AdSlot } from "@/components/art";
@@ -21,6 +21,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [frameKey, setFrameKey] = useState(0);
   const [loading, setLoading] = useState(false);
   const [loadSlow, setLoadSlow] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -92,7 +93,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
   const btn = "flex h-11 w-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-card text-sm font-bold text-navy/80 ring-1 ring-navy/10 transition hover:bg-[#E6FFFA] hover:text-cyan2 active:scale-95 sm:w-auto sm:px-3.5";
 
   return (
-    <div className="min-h-screen poki-bg pb-24">
+    <div className="min-h-screen poki-bg pb-[84px] lg:pb-10">
       <header className="sticky top-2.5 z-40 px-3 sm:top-3.5 sm:px-5">
         <div className="mx-auto flex max-w-[1240px] items-center gap-3 rounded-full bg-white px-4 py-2 shadow-pill sm:px-5">
           <Link href="/" className="flex items-center gap-2">
@@ -156,7 +157,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     </>
                   ) : (
                     <>
-                    <iframe
+                    <iframe key={frameKey}
                       src={game.embedUrl}
                       title={`${game.title} — playable game`}
                       style={scale < 1 && game.virtualWidth ? {
@@ -171,8 +172,10 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                     />
                     {loading && (
                       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070B14]/92 p-5 text-center" role="status" aria-live="polite">
-                        <LoaderCircle size={34} className="animate-spin text-cyan2" />
-                        <p className="font-extrabold text-white">Loading {game.title}…</p>
+                        <span className="relative h-20 w-20 overflow-hidden rounded-2xl bg-white shadow-pill"><Preview game={game} square thumb /></span>
+                        <p className="text-lg font-black text-white">{game.title}</p>
+                        <span className="h-1.5 w-48 overflow-hidden rounded-full bg-white/20"><span className="loadbar block h-full rounded-full bg-cyan2" /></span>
+                        <p className="flex items-center gap-2 font-bold text-white/80"><LoaderCircle size={16} className="animate-spin" /> Loading…</p>
                         {loadSlow && <p className="max-w-sm text-sm text-white/70">This is taking longer than usual. Check your connection, or <a className="font-bold text-cyan-300 underline" href={game.embedUrl} target="_blank" rel="noreferrer">open the original game page</a>.</p>}
                       </div>
                     )}
@@ -182,6 +185,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
                 {/* Control bar */}
                 <div className="mx-auto mt-4 flex flex-wrap items-center gap-1.5 rounded-3xl bg-white p-3 shadow-tile sm:gap-2 sm:p-4" style={{ maxWidth: game.maxWidth ? `${game.maxWidth}px` : undefined }}>
+                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl"><Preview game={game} square thumb /></span>
                   <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <h2 className="truncate text-xl font-black tracking-tight sm:text-2xl">{game.title}</h2>
                     <p className="text-xs font-semibold uppercase tracking-wide text-navy/45">{game.category} game · by {game.source} · {game.license}</p>
@@ -195,6 +199,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
                   <button className={`${btn} ${fav ? "!bg-rose-500 !text-white ring-rose-500" : ""}`} onClick={toggleFav} aria-label={fav ? "Remove from favorites" : "Add to favorites"} aria-pressed={fav}>
                     <Heart size={16} fill={fav ? "currentColor" : "none"} /> <span className="hidden sm:inline">Favorite</span>
                   </button>
+                  <button className={btn} onClick={() => { setFrameKey((k) => k + 1); setLoading(true); }} aria-label="Restart game"><History size={16} /> <span className="hidden md:inline">Restart</span></button>
                   <button className={btn} onClick={() => setShare(true)}><Share2 size={16} /> <span className="hidden sm:inline">Share</span></button>
                   <button className={`${btn} ${theater ? "!bg-navy !text-white" : ""}`} onClick={() => setTheater(!theater)}>
                     <Monitor size={16} /> <span className="hidden md:inline">Theater</span>
@@ -248,7 +253,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
 
               {/* Similar games */}
               <aside className={theater ? "mt-2" : ""}>
-                <h3 className="sr-only">Similar Games</h3>
+                <h3 className="mb-3 text-lg font-black text-navy">More Games You'll Like</h3>
                 <div className={`grid grid-cols-3 gap-3 sm:gap-4 ${theater ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
                   {similar.map((g) => <GameCard key={g.slug} game={g} />)}
                 </div>

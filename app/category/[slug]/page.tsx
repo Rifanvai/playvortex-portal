@@ -4,7 +4,7 @@ import Link from "next/link";
 import { categories, games } from "@/lib/games";
 import { brand } from "@/lib/brand";
 import { Shell, catSlug } from "@/components/shell";
-import { AdSlot } from "@/components/art";
+import { AdSlot, GameCard } from "@/components/art";
 import CategoryGrid from "./grid";
 
 const descriptions: Record<string, string> = {
@@ -58,6 +58,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       </nav>
       <div className="mt-6">
         <CategoryGrid items={items} />
+      </div>
+      <h2 className="mb-4 mt-10 text-[22px] font-black tracking-tight text-navy">More Games</h2>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
+        {games.filter((g) => g.category !== cat).slice(0, 12).map((g) => <GameCard key={g.slug} game={g} />)}
       </div>
     </Shell>
   );

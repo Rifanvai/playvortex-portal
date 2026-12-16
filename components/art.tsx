@@ -272,14 +272,14 @@ export function GameCard({ game, span }: { game: Game; span?: string }) {
           <Sparkles size={11} className="text-cyan2" />{badge.label}
         </span>
       )}
-      <span className="sr-only">{game.title} — {game.category}</span>
+      <span className="absolute inset-x-0 bottom-0 z-10 truncate bg-gradient-to-t from-black/65 to-transparent px-2 pb-1.5 pt-5 text-left text-[11px] font-extrabold text-white sm:text-xs">{game.title}</span>
     </Link>
   );
 }
 
 export function AdSlot({ label, className }: { label: string; className?: string }) {
   return (
-    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-[18px] bg-white/45 text-[11px] font-semibold tracking-[.18em] text-navy/40 ${className ?? ""}`}
+    <div className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-[18px] bg-white/25 text-[11px] font-semibold tracking-[.18em] text-navy/40 ${className ?? ""}`}
       role="complementary" aria-label="Advertisement placeholder">
       <span className="absolute left-3 top-1.5 text-[8px] tracking-[.28em] text-navy/35">Advertisement</span>
       Ad · {label}

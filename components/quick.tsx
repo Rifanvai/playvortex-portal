@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, Heart, X } from "lucide-react";
+import { Search, Heart, X, Gamepad2 } from "lucide-react";
 import { games, type Game } from "@/lib/games";
 import { Preview } from "@/components/art";
 
@@ -25,6 +25,7 @@ export function QuickActions() {
   const btn = "relative flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-[#E6FFFA]";
   return (
     <>
+      <button onClick={() => { const g = games[Math.floor(Math.random() * games.length)]; window.location.href = `/game/${g.slug}`; }} aria-label="Surprise me — random game" className={btn}><Gamepad2 size={22} /></button>
       <button onClick={() => setMode("search")} aria-label="Search games" className={btn}><Search size={21} /></button>
       <button onClick={() => setMode("fav")} aria-label="Favorite games" className={btn}>
         <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />

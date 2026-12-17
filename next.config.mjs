@@ -1,4 +1,29 @@
 /** @type {import('next').NextConfig} */
+// Canonical host from env (mirrors lib/site-config.ts). When a custom
+// domain is set via NEXT_PUBLIC_SITE_URL, the old .vercel.app host and
+// the www/apex twin permanently redirect to it, so SEO authority moves
+// to one host with no duplicate content. HTTPS is enforced by Vercel.
+const canonicalRaw = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "";
+let canonicalHost = "";
+try {
+  canonicalHost = new URL(/^https?:\/\//i.test(canonicalRaw) ? canonicalRaw : `https://${canonicalRaw}`).host;
+} catch { canonicalHost = ""; }
+const hostRedirects = [];
+if (canonicalHost && !canonicalHost.endsWith(".vercel.app")) {
+  hostRedirects.push({
+    source: "/:path*",
+    has: [{ type: "host", value: "playvortex-portal.vercel.app" }],
+    destination: `https://${canonicalHost}/:path*`,
+    permanent: true,
+  });
+  const twin = canonicalHost.startsWith("www.") ? canonicalHost.slice(4) : `www.${canonicalHost}`;
+  hostRedirects.push({
+    source: "/:path*",
+    has: [{ type: "host", value: twin }],
+    destination: `https://${canonicalHost}/:path*`,
+    permanent: true,
+  });
+}
 const nextConfig = {
   compress: true,
   poweredByHeader: false,
@@ -12,6 +37,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...hostRedirects,
       // The original 20 open-source games were removed on 2026-12-16 at
       // the owner's order; old game URLs permanently redirect to the
       // matching category so shared/indexed links keep working.

@@ -6,6 +6,7 @@ import {
   LayoutGrid, Zap, Car, Puzzle, Crosshair, Trophy, Spade, Coins, Compass,
 } from "lucide-react";
 import { brand } from "@/lib/brand";
+import { BrandName } from "@/components/brand-name";
 import { games, visibleCategories, catSlug, type Game } from "@/lib/games";
 import { Preview } from "@/components/art";
 
@@ -97,7 +98,7 @@ export function Header() {
               <svg width="15" height="15" viewBox="0 0 16 16"><path d="M4 2.5 L13 8 L4 13.5 Z" fill="white" /></svg>
             </span>
             <span className="truncate text-lg font-black tracking-tight text-[#0B2239] sm:text-xl">
-              Play<span className="text-[#009CFF]">Vortex</span>
+              <BrandName accentClass="text-[#009CFF]" />
             </span>
           </Link>
           <span aria-hidden className="mx-2 h-7 w-px shrink-0 bg-gray-200 sm:mx-2.5" />

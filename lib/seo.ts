@@ -1,7 +1,8 @@
 import { brand } from "./brand";
+import { SITE_URL } from "./site-config";
 import type { Game } from "./games";
 
-export const siteUrl = brand.url.replace(/\/$/, "");
+export const siteUrl = SITE_URL;
 
 /** Shared FAQ copy — rendered on the game page AND in FAQPage JSON-LD,
  *  so the schema always matches the visible text exactly. */

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { LegalPage } from "@/components/shell";
+import { CONTACT_EMAIL } from "@/lib/site-config";
 export default function Page() {
   const [sent, setSent] = useState(false);
   return <LegalPage title="Contact Us">
@@ -15,7 +16,7 @@ export default function Page() {
         const f = new FormData(e.currentTarget);
         const subject = encodeURIComponent(String(f.get("subject") || "Message"));
         const body = encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`);
-        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
         setSent(true);
       }}>
         <label className="block text-sm font-bold text-navy">Your name</label><input name="name" aria-label="Your name" required placeholder="Your name" className="w-full rounded-xl bg-[#E6FFFA] px-4 py-3 text-navy ring-1 ring-navy/10 outline-none focus:ring-cyan2" />

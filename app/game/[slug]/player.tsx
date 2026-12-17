@@ -174,7 +174,14 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
           </span>
         </button>
         {/* The page's single h1, for search engines; the hero shows the title visually. */}
-        <h1 className="sr-only">{game.title} — Play Free Online Browser Game (No Download) | {brand.name}</h1>
+        <h1 className="sr-only">{game.title}</h1>
+        <nav aria-label="Breadcrumb" className="sr-only">
+          <ol>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href={`/category/${catSlug(game.category)}`}>{game.category}</Link></li>
+            <li aria-current="page">{game.title}</li>
+          </ol>
+        </nav>
 
         {keyboardBest && (
           <p className="mx-auto mt-3 flex w-fit items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-[11px] font-black text-white shadow sm:hidden">
@@ -306,7 +313,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
             allow="autoplay; fullscreen *; payment; focus-without-user-activation *; screen-wake-lock; gamepad; clipboard-read; clipboard-write; web-share; accelerometer; gyroscope"
             allowFullScreen
             /* allow-same-origin + allow-scripts is safe here: every embed is
-               a different origin from PlayVortex, so a game can only reach
+               a different origin from this site, so a game can only reach
                its own origin storage, never ours. allow-modals kept so
                games using alert/confirm work. */
             sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-pointer-lock allow-orientation-lock allow-modals"

@@ -8,6 +8,7 @@ import {
   Gamepad2, Coins, Compass, Heart, Home,
 } from "lucide-react";
 import { brand } from "@/lib/brand";
+import { BrandName } from "@/components/brand-name";
 import { Preview, GameCard } from "@/components/art";
 import { catSlug, Footer } from "@/components/shell";
 import { games, visibleCategories, type Game } from "@/lib/games";
@@ -59,7 +60,7 @@ function LazyRow({ children }: { children: React.ReactNode }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref}>{show ? children : <div aria-hidden className="h-[208px] sm:h-[228px]" />}</div>;
+  return <div ref={ref}>{show ? children : <div aria-hidden className="h-[176px] sm:h-[212px]" />}</div>;
 }
 
 function Logo() {
@@ -70,7 +71,7 @@ function Logo() {
         <path d="M16 12 L29 20 L16 28 Z" fill="white" />
       </svg>
       <span className="text-base font-black tracking-tight text-navy sm:text-xl">
-        Play<span className="text-cyan2">Vortex</span>
+        <BrandName accentClass="text-cyan2" />
       </span>
     </Link>
   );
@@ -84,7 +85,6 @@ export default function HomePage() {
   const [favorites, setFavorites] = useState<Game[]>([]);
   const [favDrawer, setFavDrawer] = useState(false);
   const [picking, setPicking] = useState(false);
-  const [showAll, setShowAll] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -115,14 +115,17 @@ export default function HomePage() {
   }, [query]);
 
 
-  /* Home grid order unchanged (touch games first); only the first 30
-     render initially for speed, the rest expand in place on tap. */
-  const homeGames = useMemo(() => [...games].sort((a, b) => {
-    const score = (g: Game) => g.desktopOnly ? 2
-      : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
-    return score(a) - score(b);
-  }), []);
-  const visibleHomeGames = showAll ? homeGames : homeGames.slice(0, 30);
+  /* Poki hybrid home: ONLY the top 14 featured/trending games in the
+     bento grid, then category sliders — never all 359 cards (anti-lag).
+     Every game stays reachable via its category page and /all-games. */
+  const visibleHomeGames = useMemo(() => {
+    const ranked = [...games].sort((a, b) =>
+      Number(b.featured ?? false) - Number(a.featured ?? false) ||
+      Number(b.trending ?? false) - Number(a.trending ?? false) ||
+      Number(b.isNew ?? false) - Number(a.isNew ?? false));
+    const seen = new Set<string>();
+    return ranked.filter((g) => !seen.has(g.slug) && seen.add(g.slug)).slice(0, 14);
+  }, []);
 
   const surprise = () => {
     if (picking) return;
@@ -139,7 +142,6 @@ export default function HomePage() {
      Mobile (3 cols) placement is explicit so C stacks on the left;
      larger screens flow dense with the same spans. */
   const spanFor = (i: number) => {
-    if (!showAll && i >= 22) return i === 22 ? "col-span-2 h-full w-full" : "h-full w-full";
     const pos = i % 11;
     /* Full literal class names so Tailwind generates them. */
     const cell: Record<number, string> = {
@@ -171,12 +173,12 @@ export default function HomePage() {
   const iconBtn = "relative flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full text-navy transition hover:bg-[#E6FFFA] active:scale-95 sm:h-11 sm:w-11";
 
   return (
-    <div className="home-canvas min-h-screen pb-[84px] lg:pb-0">
+    <div className="min-h-screen bg-gradient-to-b from-[#74E8E3] via-[#9DF3EF] to-[#C8FAF7] pb-[84px] lg:pb-0">
       <h1 className="sr-only">Play Free Online Games at {brand.name} — no download, no sign-up</h1>
 
       {/* Floating white pill header */}
-      <header className="sticky top-2.5 z-40 sm:top-3.5">
-        <div className="relative mx-auto flex w-[calc(100%-24px)] min-w-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-pill sm:w-fit sm:gap-2 sm:pl-5 sm:pr-2.5">
+      <header className="sticky top-3 z-50 mx-3 sm:mx-auto sm:max-w-3xl">
+        <div className="relative flex min-w-0 items-center justify-between gap-1.5 rounded-full bg-white px-4 py-2.5 shadow-md sm:gap-2">
           <Logo />
           <span aria-hidden className="mx-0.5 h-6 w-px shrink-0 bg-navy/10 sm:mx-1" />
           {searchOpen ? (
@@ -241,10 +243,7 @@ export default function HomePage() {
               <Link href="/games?section=new" className={iconBtn} aria-label="New games"><Sparkles size={21} /></Link>
               <button onClick={surprise} className={iconBtn} aria-label="Surprise me — random game"><Gamepad2 size={22} /></button>
               <button onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search games"><Search size={21} /></button>
-              <button onClick={() => setFavDrawer(true)} className={iconBtn} aria-label="Favorite games">
-                <Heart size={21} className={favorites.length ? "text-rose-500" : ""} fill={favorites.length ? "currentColor" : "none"} />
-                {favorites.length > 0 && <span className="absolute -right-0.5 -top-0.5 z-10 flex h-5 ring-2 ring-white min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-black text-white">{favorites.length}</span>}
-              </button>
+              <button onClick={() => setDrawer(true)} className={iconBtn} aria-label="Recently played games"><History size={21} /></button>
             </nav>
           )}
         </div>
@@ -255,58 +254,36 @@ export default function HomePage() {
           {/* One continuous Poki-style bento grid — all games, no row breaks */}
           <div id="home-grid" className="bento-grid mt-3.5 scroll-mt-24">
             {visibleHomeGames.map((g, i) => (
-              <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 6} />
+              <GameCard key={g.slug} game={g} span={spanFor(i)} clean plain quality={90} eager={i < 6} />
             ))}
           </div>
           <div className="mt-5 text-center">
-            <button type="button" aria-expanded={showAll} aria-controls="home-grid"
-              onClick={() => {
-                const next = !showAll;
-                setShowAll(next);
-                if (!next) document.getElementById("home-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-base font-extrabold text-navy shadow-pill transition hover:scale-[1.03] active:scale-95">
-              <LayoutGrid size={18} aria-hidden />
-              {showAll ? "Show Less" : `Show All ${games.length} Games`}
-            </button>
+            <Link href="/all-games" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-base font-extrabold text-navy shadow-md transition hover:scale-[1.03] active:scale-95">
+              <LayoutGrid size={18} aria-hidden /> All {games.length} Games
+            </Link>
           </div>
 
           {/* Category rows — transparent header, horizontal scroll of 112px cards */}
           {liveCats.map((c) => (
-            <LazyRow key={c}>
-            <section className="pt-7 sm:pt-9" aria-label={`${c} games`}>
+            <section key={c} className="pt-7 sm:pt-9" aria-label={`${c} games`}>
               <Link href={`/category/${catSlug(c)}`} className="mb-3 flex items-center gap-2" aria-label={`See all ${c} games`}>
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 [&>svg]:h-[18px] [&>svg]:w-[18px] ${catChips[c] ?? "text-cyan-700"}`}>{catIcons[c]}</span>
-                <span className="text-xl font-black tracking-tight text-navy sm:text-2xl">{c} Games</span>
+                <span className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">{c} Games</span>
                 <ChevronRight size={22} className="shrink-0 text-navy/60" aria-hidden />
               </Link>
               <div className="no-scrollbar -mx-3 flex snap-x scroll-pl-3 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-5 sm:scroll-pl-5 sm:px-5 lg:-mx-6 lg:scroll-pl-6 lg:px-6">
-                {games.filter((g) => g.category === c).slice(0, 14).map((g) => (
-                  <GameCard key={g.slug} game={g} clean span="aspect-square w-[112px] shrink-0 snap-start sm:w-[128px]" />
+                {games.filter((g) => g.category === c).slice(0, 7).map((g) => (
+                  <GameCard key={g.slug} game={g} clean plain span="aspect-square w-[29%] shrink-0 snap-start sm:w-[140px]" />
                 ))}
+                <Link href={`/category/${catSlug(c)}`} aria-label={`Show more ${c} games`}
+                  className="flex h-16 w-16 shrink-0 snap-start flex-col items-center justify-center self-center rounded-full bg-white text-navy shadow-md transition hover:scale-105 active:scale-95">
+                  <ChevronRight size={22} aria-hidden />
+                  <span className="text-[9px] font-extrabold leading-none">Show more</span>
+                </Link>
               </div>
             </section>
-            </LazyRow>
           ))}
 
-          {/* Category pills — white, 2 columns on mobile */}
-          <section className="pt-8 sm:pt-10" aria-label="Game categories">
-            <h2 className="mb-4 flex items-center gap-2 text-[22px] font-black tracking-tight text-navy sm:text-[28px]">
-              <LayoutGrid size={24} aria-hidden /> Categories
-            </h2>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-              {liveCats.map((c) => (
-                <Link key={c} href={`/category/${catSlug(c)}`}
-                  className="flex items-center gap-2.5 rounded-full bg-white py-2 pl-2 pr-4 shadow-sm transition hover:scale-[1.03] hover:shadow-[0_8px_20px_rgba(7,59,90,0.12)]">
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full [&>svg]:h-[18px] [&>svg]:w-[18px] ${catChips[c] ?? "bg-cyan-100 text-cyan-700"}`}>{catIcons[c]}</span>
-                  <span className="min-w-0 text-left">
-                    <span className="block truncate text-sm font-extrabold leading-tight text-navy">{c}</span>
-                    <span className="block text-[11px] font-semibold leading-tight text-navy/50">{countFor(c)} games</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
 
           {/* SEO editorial block */}
           <section className="mt-8 rounded-2xl bg-white p-5 text-sm leading-relaxed text-navy/70 shadow-sm sm:p-7">

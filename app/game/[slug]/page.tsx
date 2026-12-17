@@ -5,6 +5,8 @@ import { brand } from "@/lib/brand";
 import { faqFor, gameOgImage, siteUrl } from "@/lib/seo";
 import Player from "./player";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return games.map((g) => ({ slug: g.slug }));
 }
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const game = games.find((g) => g.slug === slug);
   if (!game) return { title: `Game not found | ${brand.name}` };
-  const title = `${game.title} — Play Free Online Browser Game (No Download) | ${brand.name}`;
+  const title = `Play ${game.title} Online Free — No Download | ${brand.name}`;
   const description = `Play ${game.title} online free on ${brand.name}! Instant browser gameplay with fullscreen mode, smooth controls, and no downloads required on mobile, tablet, or desktop.`;
   return {
     title,

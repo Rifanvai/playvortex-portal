@@ -1,8 +1,10 @@
-// Central brand config — working name from Md's prompt.
-// Domain/name availability is UNVERIFIED. Replace name, tagline and
-// logo here in one place once a verified brand is chosen.
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, CONTACT_EMAIL } from "./site-config";
+
+// Back-compat wrapper: existing components import { brand }.
+// Values come from lib/site-config.ts (env-driven), never hardcoded here.
 export const brand = {
-  name: "PlayVortex",
-  tagline: "Play free browser games — no download",
-  url: "https://playvortex-portal.vercel.app",
+  name: SITE_NAME,
+  tagline: SITE_TAGLINE,
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
 };

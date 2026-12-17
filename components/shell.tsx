@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { brand } from "@/lib/brand";
+import { BrandName } from "@/components/brand-name";
 import { visibleCategories, catSlug } from "@/lib/games";
 const liveCats = visibleCategories;
 
@@ -13,7 +14,7 @@ export function Footer() {
     <footer className="mt-10 bg-white text-sm text-navy/70">
       <div className="mx-auto grid grid-cols-2 gap-8 px-5 pb-10 pt-10 lg:grid-cols-4 lg:px-6">
         <div className="col-span-2 lg:col-span-1">
-          <p className="text-lg font-black text-navy">Play<span className="text-cyan2">Vortex</span></p>
+          <p className="text-lg font-black text-navy"><BrandName accentClass="text-cyan2" /></p>
           <p className="mt-2 max-w-xs leading-relaxed">Free browser games — action, racing, puzzle, arcade, adventure, sports, board, girls and tycoon games. No download, no sign-up.</p>
         </div>
         <nav aria-label="Categories">
@@ -33,6 +34,7 @@ export function Footer() {
         <nav aria-label="Company">
           <p className="mb-3 font-black text-navy">Company</p>
           <ul className="grid grid-cols-2 gap-x-3 gap-y-2 lg:grid-cols-1">
+            <li><Link href="/all-games" className="hover:text-cyan2">All Games</Link></li>
             <li><Link href="/about" className="hover:text-cyan2">About Us</Link></li>
             <li><Link href="/privacy-policy" className="hover:text-cyan2">Privacy Policy</Link></li>
             <li><Link href="/terms-of-service" className="hover:text-cyan2">Terms of Service</Link></li>

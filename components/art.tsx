@@ -231,7 +231,7 @@ function Scene({ game }: { game: Game }) {
   return (<>{common}{body}</>);
 }
 
-export function Preview({ game, thumb, square, eager, sizes }: { game: Game; thumb?: boolean; square?: boolean; eager?: boolean; sizes?: string }) {
+export function Preview({ game, thumb, square, eager, sizes, quality = 70 }: { game: Game; thumb?: boolean; square?: boolean; eager?: boolean; sizes?: string; quality?: number }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g-${game.slug}-${uid}`;
   const [imgOk, setImgOk] = useState(true);
@@ -245,7 +245,7 @@ export function Preview({ game, thumb, square, eager, sizes }: { game: Game; thu
         // on error the SVG art below shows instead.
         <Image src={game.thumb!} alt={`Play ${game.title} online free`} fill
           sizes={sizes ?? (thumb ? "64px" : "(max-width: 640px) 50vw, 256px")}
-          quality={70} loading={eager ? "eager" : "lazy"}
+          quality={quality} loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
           className="z-[1] object-cover" />
       )}
@@ -303,7 +303,7 @@ export function FavButton({ game, className = "" }: { game: Game; className?: st
   );
 }
 
-export function GameCard({ game, span, clean, eager }: { game: Game; span?: string; clean?: boolean; eager?: boolean }) {
+export function GameCard({ game, span, clean, eager, plain, quality }: { game: Game; span?: string; clean?: boolean; eager?: boolean; plain?: boolean; quality?: number }) {
   if (clean) {
     /* Homepage tile — unchanged design (Md: home was already fine):
        pure artwork, NEW ribbon, title pill on hover / tap / focus. */
@@ -311,11 +311,11 @@ export function GameCard({ game, span, clean, eager }: { game: Game; span?: stri
       <div className={`group relative overflow-hidden rounded-2xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.08)] transition duration-200 hover:z-10 hover:scale-[1.04] hover:shadow-[0_10px_24px_rgba(7,59,90,0.18)] active:scale-[1.02] ${span ?? "aspect-square"}`}>
         <Link href={`/game/${game.slug}`} title={game.title} aria-label={`Play ${game.title}`}
           className="absolute inset-0 block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
-          <Preview game={game} square eager={eager} />
-          {game.isNew && (
+          <Preview game={game} square eager={eager} quality={quality} />
+          {!plain && game.isNew && (
             <span className="absolute left-0 top-2 z-10 rounded-r-full bg-rose-500 py-0.5 pl-1.5 pr-2 text-[9px] font-black uppercase tracking-wide text-white shadow">New</span>
           )}
-          <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold capitalize text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>
+          {!plain && <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold capitalize text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>}
         </Link>
       </div>
     );

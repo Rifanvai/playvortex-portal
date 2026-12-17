@@ -1,13 +1,32 @@
 import type { MetadataRoute } from "next";
-import { games, visibleCategories } from "@/lib/games";
-import { brand } from "@/lib/brand";
-import { catSlug } from "@/components/shell";
+import { games, visibleCategories, catSlug } from "@/lib/games";
+import { SITE_URL } from "@/lib/site-config";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = brand.url.replace(/\/$/, "");
+  const base = SITE_URL;
+  const now = new Date();
   return [
-    { url: `${base}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    ...visibleCategories.map((c) => ({ url: `${base}/category/${catSlug(c)}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
-    ...games.map((g) => ({ url: `${base}/game/${g.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 })),
-    ...["about", "privacy-policy", "terms-of-service", "dmca", "contact"].map((p) => ({ url: `${base}/${p}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 })),
+    { url: `${base}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: `${base}/all-games`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
+    ...visibleCategories.map((c) => ({
+      url: `${base}/category/${catSlug(c)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+    { url: `${base}/games?section=trending`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
+    { url: `${base}/games?section=new`, lastModified: now, changeFrequency: "daily", priority: 0.85 },
+    ...games.map((g) => ({
+      url: `${base}/game/${g.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })),
+    ...["about", "privacy-policy", "terms-of-service", "dmca", "contact"].map((p) => ({
+      url: `${base}/${p}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.3,
+    })),
   ];
 }

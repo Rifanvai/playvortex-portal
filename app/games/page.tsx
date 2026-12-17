@@ -6,9 +6,12 @@ import { Home, Flame, Sparkles, LayoutGrid } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { GameCard } from "@/components/art";
 import { games } from "@/lib/games";
+import { SITE_NAME } from "@/lib/site-config";
 
 function Listing() {
-  const section = useSearchParams().get("section") ?? "all";
+  const params = useSearchParams();
+  const section = params.get("section") ?? "all";
+  const q = (params.get("q") ?? "").trim().toLowerCase();
   const map: Record<string, { title: string; items: typeof games }> = {
     trending: { title: "Trending Games", items: games.filter((g) => g.trending) },
     new: { title: "New Games", items: games.filter((g) => g.isNew) },
@@ -16,7 +19,11 @@ function Listing() {
     all: { title: "All Games", items: games },
   };
   const active = map[section] ? section : "all";
-  const { title, items } = map[active];
+  const searched = q
+    ? games.filter((g) => [g.title, g.category, ...g.tags].join(" ").toLowerCase().includes(q))
+    : null;
+  const title = searched ? `Search: ${params.get("q")}` : map[active].title;
+  const items = searched ?? map[active].items;
   const tabs = [
     { key: "home", label: `Home — All ${games.length} Games`, href: "/", icon: <Home size={16} /> },
     { key: "trending", label: "Trending", href: "/games?section=trending", icon: <Flame size={16} /> },
@@ -27,9 +34,11 @@ function Listing() {
     <Shell>
       <h1 className="text-3xl font-black tracking-tight text-navy sm:text-4xl">{title}</h1>
       <p className="mt-2 text-sm font-semibold text-navy/60">
-        {active === "all"
+        {searched
+          ? `${items.length} games matching your search — play instantly, no download.`
+          : active === "all"
           ? `${items.length} free games — play instantly, no download.`
-          : `${items.length} ${title.toLowerCase()} of ${games.length} games on PlayVortex — play instantly, no download.`}
+          : `${items.length} ${title.toLowerCase()} of ${games.length} games on ${SITE_NAME} — play instantly, no download.`}
       </p>
       {/* Clear way back: this filtered page must never feel like the whole site */}
       <nav aria-label="Game lists" className="mt-4 flex flex-wrap gap-2">

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { brand } from "@/lib/brand";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
-const description = "Play 100+ free online browser games at PlayVortex! Enjoy trending car, racing, stickman, puzzle and action games instantly on mobile and PC with zero downloads.";
+const description = `Play 350+ free online games instantly at ${SITE_NAME} — racing, puzzle, arcade, action and more in your browser on mobile and PC. No download, no sign-up.`;
+const title = `${SITE_NAME} — Play 350+ Free Online Games Instantly (No Download)`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -12,21 +14,21 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(brand.url),
-  title: { default: `${brand.name} — Play Free Online Games Instantly (No Download, No Sign-Up)`, template: `%s` },
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s` },
   description,
   keywords: ["free online games", "browser games", "play games online", "no download games", "puzzle games", "arcade games", "board games"],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: `${brand.name} — Play Free Online Games Instantly (No Download, No Sign-Up)`,
+    title,
     description,
     type: "website",
     url: "/",
     siteName: brand.name,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: `${brand.name} — Play Free Online Games Instantly (No Download, No Sign-Up)`, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -36,7 +38,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://html5.gamemonetize.co" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://html5.gamemonetize.co" />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: SITE_NAME,
+              url: `${SITE_URL}/`,
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/games?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

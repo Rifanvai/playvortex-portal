@@ -9,7 +9,7 @@ export type Category =
 
 // Only categories that actually have games on the site are listed, so no
 // menu, card, footer link or description ever promises a game type
-// (Action, Multiplayer (.io), Girls) that PlayVortex does not have.
+// (Action, Multiplayer (.io), Girls) that this site does not have.
 export const catSlug = (c: string) =>
   c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 

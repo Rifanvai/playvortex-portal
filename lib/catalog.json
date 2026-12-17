@@ -3560,7 +3560,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -3590,7 +3590,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -3646,7 +3646,7 @@
   "width": 900,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -3674,7 +3674,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -3852,7 +3852,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -4053,7 +4053,7 @@
   "width": 960,
   "height": 540,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -4373,7 +4373,7 @@
   "width": 720,
   "height": 1280,
   "orientation": "portrait",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -4738,7 +4738,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -5055,7 +5055,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -5257,7 +5257,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -5344,7 +5344,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -5484,7 +5484,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -5986,7 +5986,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -6040,7 +6040,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -6099,7 +6099,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -6232,6 +6232,2858 @@
   "width": 1290,
   "height": 720,
   "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "mega-ramp-stunt-racing-3d",
+  "title": "Mega Ramp Stunt Racing 3D",
+  "category": "Racing",
+  "tags": [
+   "2 player",
+   "2 player games",
+   "2026 games",
+   "3d",
+   "3d games",
+   "car",
+   "car tuning",
+   "race"
+  ],
+  "description": "Mega Ramp Stunt Racing 3D is an exciting racing game where you can compete alone or challenge a friend in 2-player mode. Race through massive ramps, perform crazy stunts, overcome challenging obstacles and reach the finish line first. Master your driving skills, stay on the track and use the ramps to gain speed. Can you complete every…",
+  "howToPlay": "WASD or the Arrow Keys can be used to control the vehicle Mobile touch controls are also available allowing the game to be played on both PC and mobile devices",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/w1vpt19ecav4gskdw7q7gilslwroj4kn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/w1vpt19ecav4gskdw7q7gilslwroj4kn/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "city-parking-master-3d",
+  "title": "City Parking Master 3D",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "car",
+   "carparking",
+   "city",
+   "driving",
+   "parking",
+   "racing"
+  ],
+  "description": "Test your precision driving skills in challenging city parking missions. Navigate traffic cones, tight corners, and busy parking areas, then stop perfectly inside the marked space without crashing. Web Dev <a href='https://www.crazygamesonline.com/'>https://www.crazygamesonline.com/</a>",
+  "howToPlay": "Use WASD or the Arrow keys to drive and steer Press Space for the brake Follow the parking guides and place the entire vehicle inside the highlighted bay",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/wlhii8os2iawrbgwwz0dpjr1ptghc3rj/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/wlhii8os2iawrbgwwz0dpjr1ptghc3rj/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "car-stunt-master-3d",
+  "title": "Car Stunt Master 3D",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "arcade",
+   "car",
+   "driving",
+   "jump",
+   "racing",
+   "stunts"
+  ],
+  "description": "Take control of a powerful sports car and conquer spectacular sky-high stunt tracks. Race across ramps, loops, and narrow platforms, perform daring jumps, and reach the finish without falling. Web Dev <a href='https://www.bestcrazygames.com/'>https://www.bestcrazygames.com/</a>",
+  "howToPlay": "Use WASD or the Arrow keys to drive and steer Press Space for the handbrake Follow the course control the car in the air and reach the finish line",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/whif0oyefcqgtgtoa8clf8rxrna53gui/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/whif0oyefcqgtgtoa8clf8rxrna53gui/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "extreme-quad-bike-racing",
+  "title": "Extreme Quad Bike Racing",
+  "category": "Racing",
+  "tags": [
+   "1 player",
+   "3d",
+   "bike",
+   "collecting",
+   "driving",
+   "mobile",
+   "obstacle",
+   "offroad"
+  ],
+  "description": "Extreme Quad Bike Racing is a fast 3D ATV racing game with 12 challenging levels and an endless mode. Choose from three quad bikes and race through four different environments. Steer through traffic and obstacles, collect coins, use nitro for extra speed, and complete each mission before you crash. Web Dev <a…",
+  "howToPlay": "A D or Left Right Arrow keys steer W Up Arrow or Right Ctrl nitro S Down Arrow or Space brake Mobile tilt to steer and use the on-screen nitro and brake buttons Mouse or touch navigate menus",
+  "controls": [
+   "Arrow Keys",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/g84ftbq2nemqjz0k5g1e21ftrlfw4u6c/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/g84ftbq2nemqjz0k5g1e21ftrlfw4u6c/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "dirt-bike-racing-adventure",
+  "title": "Dirt Bike Racing Adventure",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "bike",
+   "motorcycle",
+   "offroad",
+   "racing",
+   "sports",
+   "stunts"
+  ],
+  "description": "Race across wild motocross tracks packed with steep hills, dangerous gaps, and challenging obstacles. Control your dirt bike, balance through every jump, land smoothly, and push for faster times. Unlock exciting stages, improve your riding skills, and become the fearless champion of this fast, colorful and thrilling offroad racing…",
+  "howToPlay": "Use W or Up Arrow to accelerate S or Down Arrow to brake or reverse and A D or Left Right Arrow to balance the bike Press Left Shift for boost Use the mouse or touch controls for menus",
+  "controls": [
+   "Arrow Keys",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/7og2ttpvp6zj4u0edztfkanfv4zvb2ib/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/7og2ttpvp6zj4u0edztfkanfv4zvb2ib/",
+  "aspect": 1.778,
+  "width": 800,
+  "height": 450,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "car-parking-driving-game",
+  "title": "Car Parking Driving Game",
+  "category": "Racing",
+  "tags": [
+   "arcade",
+   "car",
+   "carparking",
+   "driving",
+   "parking",
+   "race",
+   "simulator"
+  ],
+  "description": "Test your driving precision in Car Parking Driving Game, where every level challenges your parking and control skills. Drive a variety of realistic vehicles through detailed environments, avoid obstacles, and park perfectly before time runs out. From narrow city streets to challenging parking lots, each mission requires patience,…",
+  "howToPlay": "W up arrow key accelerate A left arrow key turn left D right arrow key turn right S down arrow key brake B look back C change camera view Mouse Click To Interact",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/tw5q4hpa0iplg8vdpd1ztxohsofmdc63/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/tw5q4hpa0iplg8vdpd1ztxohsofmdc63/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "formula-car-circuit-racing",
+  "title": "Formula Car Circuit Racing",
+  "category": "Racing",
+  "tags": [
+   "3d games",
+   "cars",
+   "drifting",
+   "driving",
+   "racing"
+  ],
+  "description": "Experience the thrill of high-speed motorsport in Formula Car Real Racing! Jump behind the wheel of powerful formula racing cars and compete against skilled rivals on stunning race tracks. Push your driving skills to the limit as you overtake opponents, master sharp turns, and race for the championship title. Enjoy realistic racing…",
+  "howToPlay": "W up arrow key accelerate A left arrow key turn left D right arrow key turn right S down arrow key brake B look back C change camera view Mouse Click To Interact",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/jyuol9zck6ti6y3654qqs6pg0r857df8/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/jyuol9zck6ti6y3654qqs6pg0r857df8/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "car-stunt-racing-stylized",
+  "title": "Car Stunt Racing Stylized",
+  "category": "Racing",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "car",
+   "race",
+   "racing"
+  ],
+  "description": "Stylized Car Racing Game is a fast-paced arcade racer with a unique visual flair — think bold colors, cel-shaded graphics, and exaggerated speed effects. Zoom through winding tracks, drift around corners, and overtake rivals to reach the finish line first. The game features multiple cars to unlock, each with distinct handling. What makes…",
+  "howToPlay": "Beat rival cars to win races and unlock new tracks Your car accelerates automatically mdash focus on steering and drifting Desktop ndash Left right arrows to steer Spacebar for handbrake drift Down arrow to slow down Mobile ndash Tilt your devi",
+  "controls": [
+   "Arrow Keys",
+   "Space",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/wc1jkzey2mu15um074zx1mgujcp2nc8l/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/wc1jkzey2mu15um074zx1mgujcp2nc8l/",
+  "aspect": 1.5,
+  "width": 900,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "daily-street-racing-3d",
+  "title": "Daily Street Racing 3D",
+  "category": "Racing",
+  "tags": [
+   "2026 games",
+   "3d",
+   "car",
+   "cars",
+   "casual",
+   "hypercasual",
+   "idle",
+   "racing"
+  ],
+  "description": "Race, merge, and dominate in Everyday Racing — a fun and fast-paced merge racing game! In this exciting 2-in-1 racing challenge, you can combine two identical cars to upgrade them into stronger, faster rides. Build your dream garage, enter thrilling races, and win tons of rewards! During races, collect useful power-ups to boost your…",
+  "howToPlay": "Mouse click or tap to play Use the wasd arrow keys to move",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/6cyxbsqng97tkppnn0gbai0pgdfz4i25/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/6cyxbsqng97tkppnn0gbai0pgdfz4i25/",
+  "aspect": 0.562,
+  "width": 750,
+  "height": 1334,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "euro-truck-parking",
+  "title": "Euro Truck Parking",
+  "category": "Racing",
+  "tags": [
+   "1 player",
+   "best games",
+   "city",
+   "driving",
+   "fun",
+   "parking",
+   "simulation",
+   "truck"
+  ],
+  "description": "Euro Truck Parking is an exciting truck-driving and parking simulation game where players take control of powerful heavy-duty trucks and put their driving skills to the test. Navigate challenging parking areas, tight spaces, busy roads, and realistic environments while carefully positioning your truck into designated parking zones.…",
+  "howToPlay": "W A S D or Arrow Keys ndash Drive and steer",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/2kqz2682vdq33qp9rpptbolu4auchfig/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/2kqz2682vdq33qp9rpptbolu4auchfig/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "ramp-rider-mega-bike-racing",
+  "title": "Ramp Rider Mega Bike Racing",
+  "category": "Racing",
+  "tags": [
+   "bike",
+   "race",
+   "racing",
+   "simulation",
+   "stunts"
+  ],
+  "description": "Get ready for thrilling motorcycle racing in Ramp Rider Mega Bike Racing! Ride powerful bikes, conquer giant mega ramps, perform amazing jumps, and overcome challenging obstacles. Race across exciting 3D stunt tracks, master your riding skills, and reach the finish line!",
+  "howToPlay": "Left Right Arrows Turn the bike left or right Race Button W Accelerate Brake Button S Brake or slow down Keyboard Use WASD or the Arrow Keys to control the bike",
+  "controls": [
+   "WASD",
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/arvm2jzw8ylp05axwu6vccfynp239otc/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/arvm2jzw8ylp05axwu6vccfynp239otc/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "zombie-drift-steel-rage",
+  "title": "Zombie Drift: Steel Rage",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "3d games",
+   "action",
+   "apocalypse",
+   "arena",
+   "car",
+   "cars",
+   "drift"
+  ],
+  "description": "Zombie Drift: Steel Rage is a post-apocalyptic 3D action game that mixes arcade drifting with arena survival. Drive an armored battle car into a ruined city arena full of zombie hordes and mutant giants. Speed and controlled slides are your weapons: the sharper the drift, the faster your nitro rage builds and the harder your spiked…",
+  "howToPlay": "Keyboard W Up - throttle S Down - brake reverse A D - steer Space E - nitro Shift F - handbrake drift Esc P - pause Mouse menu upgrade cards drag to rotate the car in the garage Touch left side - floating stick DRIFT and NITRO b",
+  "controls": [
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/ngcyjdm54a42xt9vv7wyzvnqrzbu9leg/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ngcyjdm54a42xt9vv7wyzvnqrzbu9leg/",
+  "aspect": 1.778,
+  "width": 960,
+  "height": 540,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "stickman-hit-3d",
+  "title": "Stickman Hit 3D",
+  "category": "Action & Shooting",
+  "tags": [
+   "1 player",
+   "3d",
+   "3d games",
+   "action",
+   "gun"
+  ],
+  "description": "Welcome! Are you ready to embark on an unforgettable journey in this incredibly exciting 3D platform game? The story takes place in a fantastical world. Your character is a brave and fearless hero! He is trying to save the world from evil forces! Dive into this thrilling adventure from beginning to end! Throughout the game, you can…",
+  "howToPlay": "W A S D and Mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/nro69ekvo4i95f2sjmxpo2z0rv6v95t6/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/nro69ekvo4i95f2sjmxpo2z0rv6v95t6/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "blockscape-io",
+  "title": "Blockscape.io",
+  "category": "Action & Shooting",
+  "tags": [
+   ".io",
+   ".io games",
+   "2026 games",
+   "3d",
+   "action",
+   "block",
+   "blocky",
+   "jumping"
+  ],
+  "description": "Blockscape.io is a free browser-based voxel MMO. Mine ores, chop trees, fight monsters, and smith powerful weapons as you train 4 skills and level up. Collect rare gems, trade with other players, and explore a 3D multiplayer world — no download required.",
+  "howToPlay": "WASD - Move Space - Jump Left Click - Mine Attack V - Toggle camera perspective T - Open chat Tab - Open inventory 1-9 - Select hotbar slot E - Interact Sell Esc - Settings menu",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/z41q0ycg5i8u33rqy7sfjcedpak3e7zz/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/z41q0ycg5i8u33rqy7sfjcedpak3e7zz/",
+  "aspect": 1.5,
+  "width": 900,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "gun-mob-stickman-run",
+  "title": "Gun Mob: Stickman Run",
+  "category": "Action & Shooting",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "3d",
+   "army",
+   "battle",
+   "casual",
+   "destroy",
+   "helicopter"
+  ],
+  "description": "Start with one Commander and build a MASSIVE ARMY! ‍ Pass through the Blue (+) Gates to ADD more soldiers to your squad. The more gunners you have, the faster you destroy the enemy base! WATCH OUT FOR MINES! The road is trapped! Dodge the explosive landmines on the ground, or lose your soldiers! DESTROY ENEMY MACHINES: Face off against…",
+  "howToPlay": "HOW TO PLAY Mobile Swipe Left or Right to steer Computer Move Left A or Left Arrow larr Move Right D or Right Arrow rarr",
+  "controls": [
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/anyua87adg79v4fujeyyhvzjrnbzzrdu/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/anyua87adg79v4fujeyyhvzjrnbzzrdu/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "stickman-fighter-3d",
+  "title": "Stickman: Fighter 3D",
+  "category": "Action & Shooting",
+  "tags": [
+   "2 player",
+   "3d",
+   "action",
+   "arena",
+   "battle",
+   "fight",
+   "fighting",
+   "multiplayer"
+  ],
+  "description": "Enter the arena in Hamada Yedrab Stickman Fighter 3D Experience the classic stickman combat you love, now in a stunning 3D world with fluid physics and hard-hitting action. GAME MODES: Arcade Mode: Battle through 15 intense levels against increasingly smart AI opponents. 2-Player Versus: Challenge a friend on the same computer! BATTLE…",
+  "howToPlay": "Player 1 Left Side Move W A S D Punch F Kick G Jump Spacebar Player 2 Right Side Move Arrow Keys Punch K Kick L Jump Right Shift General Pause Menu ESC Key",
+  "controls": [
+   "Arrow Keys",
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/qvhiwy50v4wsn6vacktj5qjdx59ebcjg/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/qvhiwy50v4wsn6vacktj5qjdx59ebcjg/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "stickninja-mission",
+  "title": "StickNinja Mission",
+  "category": "Action & Shooting",
+  "tags": [
+   "1 player",
+   "2d",
+   "adventure",
+   "arcade",
+   "platform",
+   "stickman"
+  ],
+  "description": "Enter a fast-paced 2D platform adventure where every level is filled with danger! Control your ninja, defeat monsters in your path, collect the keys, and unlock mysterious doors to continue your mission. Jump across platforms, avoid deadly traps, fight dangerous enemies, and discover the right path through challenging levels. Improve…",
+  "howToPlay": "Move using the WASD keys Double Jump is available Use the Mouse to attack enemies Touch controls are available for mobile devices",
+  "controls": [
+   "WASD",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/5ktuaermslbv0gihcgyqb2zjm3zdvkce/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/5ktuaermslbv0gihcgyqb2zjm3zdvkce/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "pixel-shooter-puzzle",
+  "title": "Pixel Shooter Puzzle",
+  "category": "Action & Shooting",
+  "tags": [
+   "1 player",
+   "3d",
+   "cannon",
+   "color",
+   "logic",
+   "pixel"
+  ],
+  "description": "Pixel Shooter Puzzle is a colorful 3D puzzle game where every cannon choice counts. Choose cannons from the front of the queue to blast matching blocks from a rotating voxel model. Reveal the layers underneath, plan around limited slots, and clear 200 pixel puzzles. Rotate and zoom to inspect each model, and use optional boosts when you…",
+  "howToPlay": "Desktop Click cannons drag the model to rotate scroll to zoom Mobile Tap cannons swipe the model to rotate pinch to zoom Match cannon colors to exposed blocks and clear the model without filling your slots",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/kakx25nm868ya1cao4jw5gvkrmt86z35/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/kakx25nm868ya1cao4jw5gvkrmt86z35/",
+  "aspect": 0.562,
+  "width": 640,
+  "height": 1138,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "shooter-zombie-survival",
+  "title": "Shooter Zombie Survival",
+  "category": "Action & Shooting",
+  "tags": [
+   "3d",
+   "3d games",
+   "csgo",
+   "first person shooter",
+   "shoot",
+   "shoot 'em up",
+   "shooter",
+   "shooting"
+  ],
+  "description": "Play Shooter: Zombie Survival online. Fight zombie waves for cash, buy and upgrade weapons, then unlock the final wave by completing your arsenal.",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/t1mqe8cvqn6jxu1nalxly418789tcodl/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/t1mqe8cvqn6jxu1nalxly418789tcodl/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "9-ball-pool-3d",
+  "title": "9 Ball Pool 3D",
+  "category": "Sports",
+  "tags": [
+   "8 ball pool",
+   "ball",
+   "pool",
+   "stickman"
+  ],
+  "description": "9 Ball Pool 3D is a polished 3D pool game from Crazygamesup.com. Challenge computer opponents, compete in a three-round championship, beat the clock, or sharpen your skills in the practice room. Choose between isometric and top-down camera views, use the rising power meter for precise shots, and follow authentic 9-ball rules: strike the…",
+  "howToPlay": "Move the mouse to aim your cue Left click once to lock your aim and start the power meter Left click again to shoot On mobile drag to aim then tap once to lock your aim and tap again to shoot Hit the lowest-numbered ball first",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/76h776f513292abtxz26npz9em4phv2w/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/76h776f513292abtxz26npz9em4phv2w/",
+  "aspect": 1.5,
+  "width": 900,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "blocky-shooter-game",
+  "title": "Blocky Shooter Game",
+  "category": "Action & Shooting",
+  "tags": [
+   "2026 games",
+   "amazing",
+   "best games",
+   "casual",
+   "fun",
+   "puzzle"
+  ],
+  "description": "Blocky Shooter Game is an exciting action-packed shooting game featuring a colorful block-style world, challenging enemies, and fast-paced combat. Step into the battlefield, aim carefully, and use your shooting skills to defeat opponents and survive every encounter. Explore different combat environments filled with enemies and obstacles.…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/nsn74axhtl2tcff5bllguo1k63cwy2de/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/nsn74axhtl2tcff5bllguo1k63cwy2de/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "stickman-legion",
+  "title": "Stickman Legion",
+  "category": "Action & Shooting",
+  "tags": [
+   "adventure",
+   "arena",
+   "army",
+   "gun",
+   "survival"
+  ],
+  "description": "Lead a growing army of stickmen into battle! Fight off waves of enemies and turn them into your own soldiers. Level up, pick upgrades and evolve your gun into a minigun, railgun or rocket launcher. Call in drones, turrets and airstrikes, promote your troops, and take down huge bosses like tanks and fortresses. 10 stages, 2 islands, and…",
+  "howToPlay": "Move with WASD or the Arrow Keys drag on mobile Your Commander shoots automatically Click an upgrade to select it Press Esc or P to pause",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/anbulajofng53wnu2of8grq3i9zts94p/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/anbulajofng53wnu2of8grq3i9zts94p/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "zombie-shooter-evil-outbreak",
+  "title": "Zombie Shooter: Evil Outbreak",
+  "category": "Action & Shooting",
+  "tags": [
+   "3d",
+   "first person shooter",
+   "shoot",
+   "shoot 'em up",
+   "shooter",
+   "shooting",
+   "zombie"
+  ],
+  "description": "Survive five infected locations in Zombie Shooter: Evil Outbreak, a survival horror shooter with six weapons, breakable scenery and procedural maps.",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/g0ku6h0ru2l47js3xx1niwh0u5lodfzi/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/g0ku6h0ru2l47js3xx1niwh0u5lodfzi/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-lucky-block-heist",
+  "title": "Obby: Lucky Block Heist",
+  "category": "Action & Shooting",
+  "tags": [
+   "arcade",
+   "best",
+   "best games",
+   "brainrot",
+   "brainrot sahuuur",
+   "hot",
+   "multiplayer",
+   "obstacle"
+  ],
+  "description": "Build the ultimate base in this action-packed 3D Obby! Collect rare Brainrot items to generate passive income and grow your empire. Want the best loot? Sneak into heavily guarded zones to steal legendary Lucky Blocks! But beware: if the patrolling enemies catch you, youll be blasted back! Upgrade your speed and jump height to outmaneuver…",
+  "howToPlay": "WASD mdash Move Hold Right Mouse Button mdash Look around Rotate camera Space mdash Jump E Key mdash Interact Grab Place items Q Key mdash Sell Brainrot Your goal is to explore dangerous zones and upgrade your base",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/ewnvpyog4cz5pd8fexlrkw1eqaxzzx49/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ewnvpyog4cz5pd8fexlrkw1eqaxzzx49/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-1-double-jump",
+  "title": "Obby +1 Double Jump",
+  "category": "Action & Shooting",
+  "tags": [
+   "arcade",
+   "best",
+   "best games",
+   "brainrot",
+   "games",
+   "hot",
+   "multiplayer",
+   "obstacle"
+  ],
+  "description": "Jump, dash, and race against others in this fast-paced platformer! Conquer 10+ thrilling stages to earn Wins and unlock epic custom trails and skins—including the legendary Tung-Tung-Tung Sahur. Do you have what it takes to master the obby?",
+  "howToPlay": "Controls Use WASD to walk Space to jump and hold the Right Mouse Button to look around Jump for Wins Navigate floating platforms to reach the end of the stage and earn Wins Level Up Click or jump to gain XP Leveling up unlocks the Double Jump Cus",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/leq21bg4jnulanqjqs9usx3cnia6l8f9/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/leq21bg4jnulanqjqs9usx3cnia6l8f9/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-tsunami-runner",
+  "title": "Obby Tsunami Runner",
+  "category": "Action & Shooting",
+  "tags": [
+   "arcade",
+   "best",
+   "best games",
+   "brainrot",
+   "games",
+   "hot",
+   "multiplayer",
+   "obstacle"
+  ],
+  "description": "Run from the tsunami in Obby Tsunami Runner — a multiplayer browser game where every wave brings new danger. Dodge, survive, and earn wins to unlock characters and trails. Play as the legendary Tung-Tung-Tung Sahur! Compete with friends, push your limits, and see how far you can go. No downloads, just survival. Run. Unlock. Survive.",
+  "howToPlay": "WASD - To move Holding Right Mouse Button - look around Space - Jump",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/fvy4egxh3t3yfkzbb6dueku1mef5e8rh/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/fvy4egxh3t3yfkzbb6dueku1mef5e8rh/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "candy-sort",
+  "title": "Candy Sort",
+  "category": "Puzzle",
+  "tags": [
+   "brain",
+   "candy",
+   "matching",
+   "puzzle",
+   "skill",
+   "sort",
+   "sorting"
+  ],
+  "description": "Candy Sort is a colorful sorting puzzle where you move candies between tubes and group them by color. Place candies only in empty tubes or on the same-colored candy. Race against the clock, and when you need help, watch a short reward ad to add an extra tube or stop the timer for unlimited time.",
+  "howToPlay": "Use a mouse or touchpad to move candies between tubes Place a candy in an empty tube or on top of a candy of the same color",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/zlf196g4gsw1q0mn9da7hgz7pmze6ij0/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/zlf196g4gsw1q0mn9da7hgz7pmze6ij0/",
+  "aspect": 1.333,
+  "width": 1280,
+  "height": 960,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "block-puzzle-brain-blast",
+  "title": "Block Puzzle: Brain Blast",
+  "category": "Puzzle",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "2d",
+   "adventure",
+   "blocky",
+   "bricks"
+  ],
+  "description": "Challenge your brain with Block Puzzle: Brain Blast, a simple and addictive puzzle game where every move matters! Drag and place colorful blocks onto the board and complete full rows or columns to clear them. Plan your moves carefully, create powerful combinations, and try to achieve the highest score possible. Whether you have a few…",
+  "howToPlay": "Mouse click or tap to playMouse Touch Drag and place blocks on the board Left Mouse Button Select and move blocks Release Place the selected block",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/5ffvw6wtu21wks8rstfahyhmgkpccl9d/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/5ffvw6wtu21wks8rstfahyhmgkpccl9d/",
+  "aspect": 0.625,
+  "width": 600,
+  "height": 960,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "snake-puzzle-3d-game",
+  "title": "Snake Puzzle 3D Game",
+  "category": "Puzzle",
+  "tags": [
+   "adventure",
+   "amazing",
+   "arrows",
+   "best games",
+   "casual",
+   "snake"
+  ],
+  "description": "Enter the world of Snake Puzzle 3D, a fun and addictive brain-teasing puzzle game where every move matters! Guide your colorful snake through challenging 3D levels, collect all the required items, avoid obstacles, and find the perfect path to complete each stage. Think carefully before moving, as one wrong turn can block your way! With…",
+  "howToPlay": "To Play Game Use Mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/p7r8fcbrgcsuxbi1blzqg8hdeh8armks/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/p7r8fcbrgcsuxbi1blzqg8hdeh8armks/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "glam-guru-puzzle-collection",
+  "title": "Glam Guru Puzzle Collection",
+  "category": "Puzzle",
+  "tags": [
+   "beauty",
+   "dress up",
+   "fashion",
+   "matching"
+  ],
+  "description": "Glam Guru Puzzle Collection is packed with exciting mini-games that test your style sense, observation skills, and matching abilities. If you enjoy creative fashion adventures and clever puzzles, this amazing casual Collection is waiting for you!",
+  "howToPlay": "Click and drag to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/21eu6rt7ye7pem4rv5d6k2cjunhihhzn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/21eu6rt7ye7pem4rv5d6k2cjunhihhzn/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "cartoon-airplanes-jigsaw-puzzles",
+  "title": "Cartoon Airplanes: Jigsaw Puzzles",
+  "category": "Puzzle",
+  "tags": [
+   "airplane",
+   "cartoon",
+   "casual",
+   "html5",
+   "jigsaw",
+   "kids",
+   "logic",
+   "puzzle"
+  ],
+  "description": "Cartoon Airplanes: Jigsaw Puzzles is a colorful and relaxing puzzle game for kids and adults. Choose from different cartoon airplane pictures, select your puzzle, and enjoy a fun and calm gameplay experience. The game features bright artwork, simple controls, and easy-to-understand mechanics, making it perfect for casual players and…",
+  "howToPlay": "Use mouse click or tap to select a picture choose the difficulty and move puzzle pieces",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/g8ew6t2w53rvjhi59jy4sjfgejhfvakj/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/g8ew6t2w53rvjhi59jy4sjfgejhfvakj/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "water-sort-puzzle-italian-brainrot",
+  "title": "Water Sort Puzzle Italian Brainrot",
+  "category": "Puzzle",
+  "tags": [
+   "brainrot",
+   "brainrot italian",
+   "brainrot sahuuur",
+   "color",
+   "html5",
+   "html5 games",
+   "mobile",
+   "sort"
+  ],
+  "description": "Pour, sort, and relax! Water Sort Puzzle - Italian Brainrot is a casual, fun, and relaxing sorting game that brings you a splash of colorful excitement. Your goal is simple: sort the colored liquids into the bottles until each bottle contains only one color, and unlock beautiful collectible Italian Brainrot images. Test your logic, calm…",
+  "howToPlay": "Use mouse to play this colorful sorting games",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/00e7bfbvq86f5uwgkkow9aiwbjcsfamn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/00e7bfbvq86f5uwgkkow9aiwbjcsfamn/",
+  "aspect": 1.5,
+  "width": 1920,
+  "height": 1280,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "brain-train-puzzle-game",
+  "title": "Brain Train Puzzle Game",
+  "category": "Puzzle",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "amazing",
+   "hypercasual",
+   "puzzle"
+  ],
+  "description": "Brain Train ek fun aur addictive puzzle game hai jo aapke dimaag ko sharp aur focus ko strong banata hai. Is game mein aapko different types ke logic puzzles, memory challenges aur brain teasers milte hain jo har age ke players ke liye perfect hain. Game ka simple aur clean design aapko stress-free experience deta hai, jabke increasing…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/jlspxaiqg2lz82h7pzne3jcdb9qy0ieh/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/jlspxaiqg2lz82h7pzne3jcdb9qy0ieh/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "merge-blocks",
+  "title": "Merge Blocks",
+  "category": "Puzzle",
+  "tags": [
+   "2048",
+   "3d",
+   "logic",
+   "relaxation"
+  ],
+  "description": "Merge Blocks is an addictive puzzle game combining 2048 and match-3 mechanics. Drag blocks onto a 5x5 board, match 3 or more identical blocks to merge them into higher forms. Create chain reactions for massive combos! Features: - 8 levels of block evolution - 3 power-ups: Undo, Bomb, 2x Score - 3 themes: Light, Dark, Zen - Relaxing…",
+  "howToPlay": "Mouse drag Touch to place blocks Click power-up buttons to activate",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/1j7atg0orrnccj05jvljx0fomms2n3h7/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/1j7atg0orrnccj05jvljx0fomms2n3h7/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "sport-cars-puzzle-challenge",
+  "title": "Sport Cars Puzzle Challenge",
+  "category": "Puzzle",
+  "tags": [
+   "brain",
+   "car",
+   "fun",
+   "jigsaw",
+   "kids",
+   "puzzle",
+   "puzzleblock",
+   "relaxation"
+  ],
+  "description": "Sport Cars Puzzle Challenge is an exciting HTML5 jigsaw puzzle game made for car lovers and puzzle fans alike! Piece together stunning high-performance sports cars by solving beautifully designed puzzles across multiple difficulty levels. Drag and place each piece carefully to complete the image and unlock new challenges.",
+  "howToPlay": "Mouse to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/1af6nsck9kb4cijtxd5xa7vprmosg1pr/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/1af6nsck9kb4cijtxd5xa7vprmosg1pr/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "cube-merge-game-3d",
+  "title": "Cube Merge Game 3D",
+  "category": "Puzzle",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "best games",
+   "block",
+   "fun",
+   "number",
+   "puzzle"
+  ],
+  "description": "Cube Merge Game 3D is a fun and addictive 3D puzzle game where your goal is to merge matching cubes and create higher-value cubes. Test your strategy, timing, and problem-solving skills as you combine cubes, clear space, and aim for the highest score. The game features simple and intuitive controls, colorful 3D graphics, smooth gameplay,…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/jhtvyqbdit7929wpom7xlz85x2qu0gtz/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/jhtvyqbdit7929wpom7xlz85x2qu0gtz/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "animal-pair-card-match",
+  "title": "Animal Pair Card Match",
+  "category": "Puzzle",
+  "tags": [
+   "casual",
+   "relaxation"
+  ],
+  "description": "Animal Pair Card Match is a charming matching puzzle game that combines cute animal cards and relaxing elimination gameplay. In this delightful matching puzzle game, your task is to find animal pairs by opening two cards at a time and matching the same animal images. Each successful match helps you collect target animals and clear the…",
+  "howToPlay": "Click and drag to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/943achq6sxf10jbqe7tfm77p8p95lcbs/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/943achq6sxf10jbqe7tfm77p8p95lcbs/",
+  "aspect": 0.562,
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "block-sort-colormania",
+  "title": "Block Sort: Colormania",
+  "category": "Puzzle",
+  "tags": [
+   "block",
+   "brain",
+   "logic",
+   "puzzle",
+   "sort",
+   "sorting"
+  ],
+  "description": "Block Sort: Colormania is a fun color sort block puzzle game! Stack, match and solve puzzles. Challenge your mind, sort and stack colors, and enjoy thousands of unique levels designed to train your brain! Stack the same colors on top of each other. Sort all colors correctly to complete the level and unlock new challenges!",
+  "howToPlay": "Use Mouse to drag blocks",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/besjwykn1kcpwhxomfqeg1yqhwke8x5q/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/besjwykn1kcpwhxomfqeg1yqhwke8x5q/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "urban-farm-simulator-game",
+  "title": "Urban Farm Simulator Game",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "best games",
+   "driving",
+   "farm",
+   "tractor"
+  ],
+  "description": "Urban Farm Simulator is a fun and relaxing farming game where you can build and manage your own farm in the city. Grow crops, take care of your fields, harvest fresh produce, and expand your farm as you earn rewards. Plant seeds, manage your farm, complete tasks, and turn a small urban farm into a thriving agricultural business.",
+  "howToPlay": "W Arrow Up rarr Move Front S Arrow Down rarr Move Back A Arrow Left rarr Move Left D Arrow Right rarr Move Right - To click any button use mouse",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/dn1wiq5zo575nsrw9kilek1h8skj2c83/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/dn1wiq5zo575nsrw9kilek1h8skj2c83/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "real-cars-epic-stunts",
+  "title": "Real Cars Epic Stunts",
+  "category": "Racing",
+  "tags": [
+   "2 player",
+   "3d",
+   "3d games",
+   "car",
+   "supercars"
+  ],
+  "description": "Get ready for an adrenaline-fueled driving experience in Real Cars Epic Stunts! Take control of powerful supercars, customize and upgrade your vehicles, and perform spectacular stunts across challenging tracks. Race against the clock, master huge ramps, and complete dozens of exciting stunt courses. Collect coins and diamonds to unlock…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/v9vk2vsxf03vqpax1nyrqkl7xi848e2k/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/v9vk2vsxf03vqpax1nyrqkl7xi848e2k/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "gun-strike-runner",
+  "title": "Gun Strike Runner",
+  "category": "Action & Shooting",
+  "tags": [
+   "gun",
+   "mobile",
+   "obstacle",
+   "shooting"
+  ],
+  "description": "Gun Strike Runner is an action-packed game that blends fast-paced shooting with weapon evolution. Dash through levels, eliminate obstacles, and take down enemies using a growing arsenal of guns. Merge gun pieces to enhance your firepower, allowing you to tackle increasingly difficult challenges. Test your aim and reflexes in this nonstop…",
+  "howToPlay": "Use WASD mouse or arrow keys to move",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/3eh7y4r1cjh6z4c9jvcrhh6xrgllxb6o/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/3eh7y4r1cjh6z4c9jvcrhh6xrgllxb6o/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-traps-and-jumps",
+  "title": "Obby: Traps and Jumps",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "3d",
+   "casual",
+   "free games for your site",
+   "free games for your website",
+   "free html5 games for your website",
+   "fun",
+   "games for your website"
+  ],
+  "description": "20 levels. 3 stages each. Collect all stars. Jump, sprint, and survive through 20 levels of platforming chaos. Each level has 3 stages — each with 3 stars to earn. The further you go, the harder it gets. Disappearing platforms, deadly traps, and precision jumps await. ‍ 3 ways to earn stars: • Finish the stage • Beat the time limit •…",
+  "howToPlay": "Pc wasd mdash move space mdash jump shift mdash sprint r mdash restart right mouse button - look around Mobile joystick mdash move jump amp sprint buttons",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/jzxxdr3hvkp7s3zcwhmicrot1q7rmpvi/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/jzxxdr3hvkp7s3zcwhmicrot1q7rmpvi/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "fire-truck-rescue-simulator",
+  "title": "Fire Truck Rescue Simulator",
+  "category": "Arcade",
+  "tags": [
+   "2026 games",
+   "driving",
+   "firefighters",
+   "rescue",
+   "simulator"
+  ],
+  "description": "Become a city firefighter and take control of a powerful fire truck in this exciting 3D driving simulator! Drive through busy streets, follow emergency routes, reach dangerous fires on time, and use your water cannon to complete rescue missions. Test your driving skills across challenging levels, unlock new fire trucks, and earn rewards…",
+  "howToPlay": "PC Use WASD or Arrow Keys to drive and steer Press Space to brake Follow the on-screen instructions and use the mouse to interact with buttons and firefighting controls Mobile Use the on-screen steering wheel direction buttons pedals and action bu",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/v4wn27tcble7q3vn0jimq5668xupmw4b/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/v4wn27tcble7q3vn0jimq5668xupmw4b/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "tanks-for-the-nation",
+  "title": "Tanks for the Nation",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "2025 games",
+   "2026 games",
+   "2d",
+   "action",
+   "arcade",
+   "army",
+   "attack"
+  ],
+  "description": "Tanks for the Nation is a fast-paced 2D tank battle game set in the era of World War II. Choose from dozens of legendary war machines — from light Pz. I and T-26 tanks to mighty Tigers, Panthers and IS-3 heavies. Upgrade your garage, buy new models, collect coins and fight across four different battlefields. Command 4 vehicle classes —…",
+  "howToPlay": "Use W A S D or arrow keys to move your tank Aim and tap the Fire button to shoot On mobile use the on-screen joystick and fire button Pinch with two fingers to zoom in and out",
+  "controls": [
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/19hoau81b2xvsjtkbw5ogp9evz3wfi67/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/19hoau81b2xvsjtkbw5ogp9evz3wfi67/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "snake-warz",
+  "title": "Snake Warz",
+  "category": "Arcade",
+  "tags": [
+   "snake"
+  ],
+  "description": "Take control of your snake and feast to grow bigger and stronger. But watch out — other snakes are hunting too! Avoid their attacks, outmaneuver your rivals, and fight to become the largest snake in the arena.",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/uxv01zwcngh7d3xm1aqdg9t91qfuh59n/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/uxv01zwcngh7d3xm1aqdg9t91qfuh59n/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "dark-runner",
+  "title": "Dark Runner",
+  "category": "Arcade",
+  "tags": [
+   "action",
+   "classic",
+   "click",
+   "clicker",
+   "fun",
+   "funny",
+   "jump",
+   "jumping"
+  ],
+  "description": "You are THE RUNNER, the ultimate runner of the galaxy ! Run and jump into amazing lands, forests, cities, and much more... This game is super difficult, but you can play for FREE!",
+  "howToPlay": "You are THE RUNNER the ultimate runner of the galaxy Run and jump into amazing lands forests cities and much more This game is super difficult but you can play for FREE",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/rgeolikmb6ud41wkfj3hotromkio3myu/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/rgeolikmb6ud41wkfj3hotromkio3myu/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "hero-jump-city-nights",
+  "title": "Hero Jump City Nights",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "action",
+   "arcade",
+   "casual",
+   "jump",
+   "jumping",
+   "platform"
+  ],
+  "description": "Hero Jump: City Nights is an addictive arcade platformer where you control a hero jumping through a neon-lit cityscape! Charge your jump power, leap between skyscraper platforms, collect glowing stars, and dodge incoming rockets.",
+  "howToPlay": "middot Tap amp Hold Charge jump power red power bar fills up middot Release Execute jump with charged power",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/bjmmlm9ug876ddnboospf4cambxdvcbx/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/bjmmlm9ug876ddnboospf4cambxdvcbx/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "zombies-4-weapon-merge",
+  "title": "Zombies 4 Weapon Merge",
+  "category": "Arcade",
+  "tags": [
+   "brain",
+   "fight",
+   "shoot",
+   "strategy"
+  ],
+  "description": "Zombies are swarming. Are you ready to fight back? Zombies 4 – Weapon Merge is an exciting shooting and strategy game where every decision matters. Match and merge weapons to create powerful guns, then aim and shoot endless waves of zombies.",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/z8tt6e1i2tup3y3zf0el73fbjvu0end8/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/z8tt6e1i2tup3y3zf0el73fbjvu0end8/",
+  "aspect": 0.562,
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "miniride-city-transport",
+  "title": "MiniRide: City Transport",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "driving",
+   "simulation",
+   "transport"
+  ],
+  "description": "Drive your mini car through busy city streets, pick up passengers, and drop them off safely at their destinations. Complete transport missions, improve your driving skills, and become the ultimate city driver in MiniRide: City Transport!",
+  "howToPlay": "WASD or Arrow Keys ndash Drive and steer Spacebar ndash Brake Follow the markers to pick up and drop off passengers",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/nzfsf26urbg71skhyhxm8h66l67mzaff/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/nzfsf26urbg71skhyhxm8h66l67mzaff/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "sunmeadow-farm",
+  "title": "Sunmeadow Farm",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "1 player",
+   "3d",
+   "animal",
+   "casual",
+   "farm",
+   "fishing",
+   "garden",
+   "management"
+  ],
+  "description": "Your first carrot is twelve seconds away. Turn the soil, drop in a seed and give it a splash of water. Then decide where that first harvest goes. Sell it at the market, save it for a neighbors soup or help build a honey cottage that raises prices across the farm. Sunmeadow Farm is a cozy 3D farming game with seven crops and thirteen…",
+  "howToPlay": "Move WASD arrow keys Shift run Drag look around E work 1-4 tools V view M market B backpack F map Touch joystick to move action button",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/gzdh10hfvwcs3650j5t1umfdookq274m/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/gzdh10hfvwcs3650j5t1umfdookq274m/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "soccer-trainer",
+  "title": "Soccer Trainer",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "2d",
+   "arcade",
+   "soccer"
+  ],
+  "description": "Soccer Trainer is a casual football game that tests your reaction and hand speed Players can make a very interesting football competition game on their mobile phones. Players can experience very exciting football,",
+  "howToPlay": "You can now play freely on your mobile phone train two players with two fingers and let them pass through various obstacles It will take you into a new model of the football world",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/enig3z8uyyo9qdvjmqz1k4qylcch1x6e/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/enig3z8uyyo9qdvjmqz1k4qylcch1x6e/",
+  "aspect": 0.562,
+  "width": 750,
+  "height": 1334,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "wiggly-worm-race",
+  "title": "Wiggly Worm Race",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "2 player",
+   "2 player games",
+   "2026 games",
+   "fun",
+   "funny",
+   "race",
+   "racing"
+  ],
+  "description": "Wiggly Worm Race is a simple and super fun racing game for kids! Pick your worm, tap your button as fast as you can, and be the first to cross the finish line. Choose between 3 levels and Play solo or race against up to 3 friends on the same screen. Whos the fastest worm in town? Thankyou very much for playing. Feedbacks are always…",
+  "howToPlay": "Player 1 Arrow Keys Touch Right and Left Side Player 2 A amp S Keys Player 3 V amp B Keys Player 4 L amp K Keys",
+  "controls": [
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/l0nqbs09szfpxezuy44h886ecqpomll5/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/l0nqbs09szfpxezuy44h886ecqpomll5/",
+  "aspect": 1.667,
+  "width": 800,
+  "height": 480,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "finger-soccer-footbal-game",
+  "title": "Finger Soccer: Football Game",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "2 player",
+   "2 player games",
+   "2026 games",
+   "3d games",
+   "action",
+   "casual",
+   "hypercasual"
+  ],
+  "description": "Play an exciting 2D finger soccer game with smooth drag-and-flick controls! Score amazing goals, challenge friends in 2-player mode, and compete in tournaments to become a football legend. Features Simple and addictive drag controls 2 Player offline matches World Cup and Career modes Penalty shootouts and crazy game modes Character…",
+  "howToPlay": "Smooth drag-and-flick soccer controls Single Player and 2 Player modes Tournament and Penalty Shootout modes Fun 2D football gameplay Realistic ball physics and animations Character customization options Fast and addictive matches Play offline anytime an",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/qdtdwowmsnj1ff0sltbhx688xkvk7j92/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/qdtdwowmsnj1ff0sltbhx688xkvk7j92/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "scars",
+  "title": "Scars",
+  "category": "Arcade",
+  "tags": [
+   "ai games",
+   "cars",
+   "mapi games",
+   "race",
+   "racing",
+   "sports",
+   "supercars"
+  ],
+  "description": "SCARS is a fast-paced 2D arcade racing game focused on instant action and precision driving. Take control of a compact turbo city car in high-intensity races across urban streets, night circuits, and futuristic tracks. Simple controls, sharp drifting, and strategic boosts are key to outpacing opponents. The game features clean stylized…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/58y1xntwl90xz6oo8fkz86m291gamywc/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/58y1xntwl90xz6oo8fkz86m291gamywc/",
+  "aspect": 0.562,
+  "width": 480,
+  "height": 854,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "zigzag-puzzle",
+  "title": "ZigZag Puzzle",
+  "category": "Puzzle",
+  "tags": [
+   ".io games",
+   "1 player",
+   "2026 games",
+   "3d games",
+   "best games",
+   "free games for your site",
+   "free games for your website",
+   "free html5 games for your website"
+  ],
+  "description": "Stay on the wall and do as many zigzags as you can! Just tap the screen to change the direction of the ball. Try not to fall off the edges! How far can you go?",
+  "howToPlay": "click on screen and tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/ey8mnhy7slwe8ce1wp5manoq1r8qnkxx/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ey8mnhy7slwe8ce1wp5manoq1r8qnkxx/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "yt-merge",
+  "title": "YT Merge",
+  "category": "Puzzle",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "2d",
+   "android",
+   "best games",
+   "celebrity",
+   "highscore"
+  ],
+  "description": "Drop and merge famous streamer characters in this fun physics-based puzzle! Combine identical creators to evolve them into bigger stars with massive subscribers. Plan drops carefully to avoid overflowing the box and reach the ultimate mega-influencer. Easy to learn, hard to master. Can you climb the leaderboard and build the biggest…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/9269k9m7bht8vsec1cpuf5wwln4ihfd0/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/9269k9m7bht8vsec1cpuf5wwln4ihfd0/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "halloween-football-championship",
+  "title": "Halloween Football Championship",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "action",
+   "halloween",
+   "zombie"
+  ],
+  "description": "Halloween Football Championship is a supernatural 3D soccer showdown! Lead zombies, vampires, witches, or skeletons in fast-paced 5v5 matches. Outsmart defenders with quick dodges, clever passes, and unique monster abilities. Collect souls to charge your powers and strike during Blood Moon Frenzy, when every goal counts double. Jump into…",
+  "howToPlay": "Score more goals than your opponents before time runs out Collect glowing souls to charge your monster ability dodge incoming tackles and manage your stamina During Blood Moon Frenzy goals count double Desktop controls bull WASD Arrow Keys amp",
+  "controls": [
+   "WASD",
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/vd79gg8lfqhvmmeraa677cbugdip3n9d/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/vd79gg8lfqhvmmeraa677cbugdip3n9d/",
+  "aspect": 1.5,
+  "width": 900,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "chubby-duck-jump",
+  "title": "Chubby Duck Jump",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "2d",
+   "arcade",
+   "casual",
+   "jump"
+  ],
+  "description": "Chubby Duck Jump is a one-button charge-and-jump arcade game starring a chubby yellow duckling on a quest across an endless sky. Hold to charge the jump meter, release to leap to the next floating plank - charge too little and the duck splashes into the meadow below, hold too long and it overshoots into thin air. Every landing scores a…",
+  "howToPlay": "Hold mouse tap SPACE to charge the jump - a ring meter shows the power Release to jump The longer the hold the longer the jump read the gap to the next plank and let go at the right moment Nothing else to learn",
+  "controls": [
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/bqp870scog1zytubznmkveipim9jw8ok/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/bqp870scog1zytubznmkveipim9jw8ok/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "head-football-3d",
+  "title": "Head Football 3D",
+  "category": "Sports",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "best games",
+   "football",
+   "sport",
+   "sports"
+  ],
+  "description": "Get ready for an action-packed football experience in Head Football 3D! Step onto the field and enjoy exciting one-on-one soccer matches where skill, timing, and strategy are the keys to victory. Control your favorite football character, score amazing goals, and compete against challenging opponents in fast-paced matches designed to keep…",
+  "howToPlay": "Arrow Left rarr Move Left Arrow Right rarr Move Right",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/xfl7v3wmq9sfr3smizfho6k4zn22h1qq/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/xfl7v3wmq9sfr3smizfho6k4zn22h1qq/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "basketball-goat",
+  "title": "Basketball GOAT",
+  "category": "Sports",
+  "tags": [
+   "adventure",
+   "basketball",
+   "best games",
+   "puzzle",
+   "sports"
+  ],
+  "description": "Step onto the court and prove that you have what it takes to become the Basketball GOAT! Experience fast-paced basketball action, exciting challenges, and skill-based gameplay designed for players of all ages. Whether youre a casual gamer or a true basketball fan, Basketball GOAT delivers endless fun with smooth controls, realistic ball…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/5wnj7eq5j718vi5zur2rm64ld4jguwl7/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/5wnj7eq5j718vi5zur2rm64ld4jguwl7/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "offroad-mud-truck",
+  "title": "Offroad Mud Truck",
+  "category": "Racing",
+  "tags": [
+   "action",
+   "adventure",
+   "car",
+   "jeep",
+   "offroad",
+   "race",
+   "racing"
+  ],
+  "description": "Offroad Mud Truck is an exciting 3D truck driving game where you take powerful trucks through muddy roads, rocky trails, steep hills, and challenging off-road environments. Transport heavy cargo, overcome difficult terrain, and complete challenging missions without getting stuck. Test your driving skills as you carefully control the…",
+  "howToPlay": "W A S D or Arrow Keys ndash Drive and steer",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/8u790f9z8e028caf1yreszybxp7jvwjg/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/8u790f9z8e028caf1yreszybxp7jvwjg/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "tracing-games",
+  "title": "Tracing Games",
+  "category": "Puzzle",
+  "tags": [
+   "adventure",
+   "kid",
+   "kids",
+   "puzzle"
+  ],
+  "description": "Tracing Game is a fun and educational learning game designed for toddlers, preschoolers, and kindergarten kids. Children can practice tracing uppercase and lowercase letters, numbers, shapes, and simple lines using colorful guides and interactive animations. The game helps improve handwriting, fine motor skills, hand-eye coordination,…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/yc3jlusvpwbv4qehg857fu5mjfyc9psn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/yc3jlusvpwbv4qehg857fu5mjfyc9psn/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "shadowgun-war-game",
+  "title": "Shadowgun War Game",
+  "category": "Action & Shooting",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "best games",
+   "gun",
+   "shooting",
+   "war"
+  ],
+  "description": "Shadowgun War Shooting Game is a high-intensity action shooting game that takes place in a modern city environment filled with danger, enemies, and challenging missions. In this game, you step into the role of a skilled gun fighter whose goal is to survive intense combat situations and complete action-packed missions. Every level is…",
+  "howToPlay": "W Arrow Up rarr Move Front S Arrow Down rarr Move Back A Arrow Left rarr Move Left D Arrow Right rarr Move Right - To click any button use mouse",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/7ti5d19e7syonvvsmruhb36ph9mmzihp/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/7ti5d19e7syonvvsmruhb36ph9mmzihp/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "zombie-highway-car-game",
+  "title": "Zombie Highway Car Game",
+  "category": "Racing",
+  "tags": [
+   "car",
+   "cars",
+   "driving",
+   "road",
+   "zombie"
+  ],
+  "description": "Experience the thrill of high-speed racing blended with the intense challenge of zombie car game. Navigate through chaotic roads filled with undead hordes, where strategy, speed, and firepower are your keys to survival. One-Hand Control, Infinite Strategies: Easy-to-learn controls allow for a seamless gaming experience, while strategic…",
+  "howToPlay": "Mouse click to turn car - To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/ow2zx4g1b2b6yzepox0m3su5xxrp84px/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ow2zx4g1b2b6yzepox0m3su5xxrp84px/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "terrifying-zombies-tower-defense-ii",
+  "title": "Terrifying Zombies: Tower Defense II",
+  "category": "Adventure",
+  "tags": [
+   "2026 games",
+   "2d",
+   "action",
+   "adventure",
+   "amazing",
+   "android",
+   "best games",
+   "blood"
+  ],
+  "description": "No download required! Play instantly in your browser, build your defenses, and show the zombie horde who rules the apocalypse! Key Features: Action Defense: Get max XP by shooting zombies yourself; defense kills yield less XP. Free Upgrades: Fences auto-upgrade Max HP & Regen every round. Dynamic Threat: Zombie damage scales with…",
+  "howToPlay": "WASD or Arrow Keys Move Left Click Shoot Select and Place Towers P Pause Game amp Save Menu",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/6t3tx9vqtuutj66q2cs9itvdf7g8ugih/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/6t3tx9vqtuutj66q2cs9itvdf7g8ugih/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "tank-war-battle-game",
+  "title": "Tank War Battle Game",
+  "category": "Adventure",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "best games",
+   "tank"
+  ],
+  "description": "Tank War Battle Game is an exciting action-packed tank combat game where you take control of a powerful battle tank and enter intense war zones filled with dangerous enemies, challenging missions, and explosive battles. Get ready to drive, aim, shoot, and destroy enemy tanks while proving your skills on the battlefield. Take control of…",
+  "howToPlay": "W Arrow Up rarr Move Front S Arrow Down rarr Move Back A Arrow Left rarr Move Left D Arrow Right rarr Move Right - To click any button use mouse",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/8oqnvc7gyw9qjzhbp12lre5lgave5hxz/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/8oqnvc7gyw9qjzhbp12lre5lgave5hxz/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-rainbow-parkour-two-player",
+  "title": "Obby Rainbow Parkour Two Player",
+  "category": "Adventure",
+  "tags": [
+   "2 player",
+   "2 player games"
+  ],
+  "description": "Jump, run, and overcome colorful parkour obstacles in Obby Rainbow Parkour Two Player! Play alone or team up with a friend and complete challenging obstacle courses together.Move through colorful rainbow levels, avoid tricky obstacles, make precise jumps, and reach the finish line. Can you and your friend complete every level?",
+  "howToPlay": "Use W A S D to move middot Use SPACE to jump middot Use SHIFT to sprint middot Use Q to shove Use Arrow Key to move middot Use L to jump middot Use SHIFT to sprint middot Use to shove",
+  "controls": [
+   "Arrow Keys",
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/028jiue9mmiuwc0bk73kq2dvnjjryfmd/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/028jiue9mmiuwc0bk73kq2dvnjjryfmd/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "ramp-car-game",
+  "title": "Ramp Car Game",
+  "category": "Racing",
+  "tags": [
+   "action",
+   "adventure",
+   "best games",
+   "car",
+   "race",
+   "racing"
+  ],
+  "description": "Ramp Car Game is an action-packed 3D driving adventure where your skills are put to the ultimate test. Race across massive ramps, perform incredible jumps, dodge dangerous obstacles, and complete thrilling stunt challenges. Drive high-speed sports cars through exciting tracks filled with moving barriers, loops, and explosive surprises.…",
+  "howToPlay": "W A S D or Arrow Keys ndash Drive and steer",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/vuey9pdhe0lm6j3h8trb47bxjwr57wv4/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/vuey9pdhe0lm6j3h8trb47bxjwr57wv4/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "oil-tanker-game",
+  "title": "Oil Tanker Game",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "amazing",
+   "best games",
+   "driving",
+   "truck"
+  ],
+  "description": "Oil Tanker: Ultimate Expedition puts you behind the wheel of a powerful fuel tanker truck in a realistic driving adventure. Transport oil safely across highways, city roads, and challenging off-road routes while completing exciting delivery missions. Navigate sharp turns, avoid traffic, and drive carefully to keep your cargo secure. Earn…",
+  "howToPlay": "W A S D or Arrow Keys ndash Drive and steer the tanker",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/ylqlpf3d9ccsmaro881rph5ri6l4f51r/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ylqlpf3d9ccsmaro881rph5ri6l4f51r/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "farming-simulation-game",
+  "title": "Farming Simulation Game",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "family",
+   "farm"
+  ],
+  "description": "Farming Simulation Game lets you experience the life of a modern farmer. Drive powerful tractors, cultivate fields, plant crops, and harvest your produce while completing exciting farming missions. Manage your farm, improve your equipment, and enjoy realistic agricultural gameplay in a peaceful countryside environment. Every task brings…",
+  "howToPlay": "W A S D or Arrow Keys ndash Drive and steer the tractor",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/4wqbtp9q2umsv9k703yokgau6c8abtra/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/4wqbtp9q2umsv9k703yokgau6c8abtra/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "klondike-solitaire-treasures",
+  "title": "Klondike Solitaire Treasures",
+  "category": "Board & Card",
+  "tags": [
+   "board",
+   "brain",
+   "card",
+   "casual",
+   "classic",
+   "hypercasual",
+   "puzzle",
+   "solitaire"
+  ],
+  "description": "Klondike Solitaire Treasures is classic Klondike solitaire with a collection to build. HOW TO PLAY Move all 52 cards onto the four foundations, Ace to King. Build the tableau downwards in alternating colours; empty columns start with a King. The stock draws one card at a time. MODES Play freely, or switch on Winnable games only and every…",
+  "howToPlay": "Mouse click or drag a card Double-click sends it to the foundation Touch tap or drag a card Double-tap sends it to the foundation Zoom pinch with two fingers or Ctrl mouse wheel Card spacing Shift mouse wheel While zoomed drag an empty are",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/aenvhp88x7soz7a53q3t20wv7qb9vprm/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/aenvhp88x7soz7a53q3t20wv7qb9vprm/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "tile-stack-mahjong",
+  "title": "Tile Stack: Mahjong",
+  "category": "Board & Card",
+  "tags": [
+   "arcade",
+   "board",
+   "brain",
+   "fun",
+   "hypercasual",
+   "kids",
+   "mahjong",
+   "matching"
+  ],
+  "description": "Tile Stack Mahjong is a fun and challenging Mahjong puzzle game where strategy and careful planning are the keys to victory. Place tiles into the right columns, create matching groups, and complete the board while managing every move.",
+  "howToPlay": "Mouse to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/3kdr0hlqokdwp6pjviv1naw7k7b4zv3d/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/3kdr0hlqokdwp6pjviv1naw7k7b4zv3d/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "solitaire-treasures",
+  "title": "Solitaire Treasures",
+  "category": "Board & Card",
+  "tags": [
+   "board",
+   "brain",
+   "card",
+   "casual",
+   "classic",
+   "puzzle",
+   "solitaire"
+  ],
+  "description": "Classic Klondike Solitaire (Draw 1) where every deal is guaranteed winnable. Collect animated card decks, backs, backgrounds & companions from treasure chests. Daily rewards, quests & high scores. 30 languages. Relax, collect and win — one card at a time!",
+  "howToPlay": "Mouse or touch Click tap and drag cards or double-click a card to auto-move it to its foundation Click the deck to draw a card",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/cvo7qzcqvzazded1373rfy54p2jzvqcw/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/cvo7qzcqvzazded1373rfy54p2jzvqcw/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "solitaire-quest",
+  "title": "Solitaire Quest",
+  "category": "Board & Card",
+  "tags": [
+   "brain",
+   "card",
+   "fun",
+   "hypercasual",
+   "kids",
+   "logic",
+   "puzzle",
+   "skill"
+  ],
+  "description": "Solitaire Quest is a classic and relaxing card game that challenges you to organize cards, build sequences, and clear the tableau. Put your card skills to the test as you work your way through the deck and try to complete every suit in the correct order. Whether youre a longtime Solitaire fan or just looking for a fun and relaxing card…",
+  "howToPlay": "Mouse to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/ov53isk6l7wuu983tqsphpldmshrn1dn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ov53isk6l7wuu983tqsphpldmshrn1dn/",
+  "aspect": 1.779,
+  "width": 854,
+  "height": 480,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "mahjong-bird-tiles",
+  "title": "Mahjong Bird Tiles",
+  "category": "Board & Card",
+  "tags": [
+   "bird",
+   "block",
+   "mahjong",
+   "matching"
+  ],
+  "description": "Mahjong Bird Tiles is a relaxing Mahjong solitaire game where your objective is to clear every layered board by matching pairs of identical free tiles. A tile is considered free when it has no tile covering it and at least one side is open, so choosing the right match is the key to success.",
+  "howToPlay": "Use a mouse or touchpad to select two matching free Mahjong tiles A tile is free if it has no tile on top and at least one side is open Match all pairs to clear the board and complete the level",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/i3eg65u2gdp73rrxdlycvue65qxik1ha/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/i3eg65u2gdp73rrxdlycvue65qxik1ha/",
+  "aspect": 1.778,
+  "width": 800,
+  "height": 450,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "chess-3d",
+  "title": "Chess 3D",
+  "category": "Board & Card",
+  "tags": [
+   "2026 games",
+   "amazing",
+   "arcade",
+   "board",
+   "casual",
+   "fun"
+  ],
+  "description": "Challenge your mind with Chess 3D, a beautifully designed strategy board game that brings the timeless game of chess to life with stunning 3D graphics and smooth gameplay. Whether youre a beginner learning the basics or an experienced player sharpening your tactics, Chess 3D offers an engaging experience for every skill level.",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/kad9w33p7vtygydqcaeu5acmipv46aok/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/kad9w33p7vtygydqcaeu5acmipv46aok/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "aichessgame",
+  "title": "AI Chess Game",
+  "category": "Board & Card",
+  "tags": [
+   "1 player",
+   "ai games",
+   "battle",
+   "board",
+   "brain",
+   "card",
+   "casual",
+   "classic"
+  ],
+  "description": "Play Chess against a powerful AI engine. Choose to play as White or Black, get real-time position evaluation, and use the Take back feature to undo moves. A clean, fast chess experience for all skill levels.",
+  "howToPlay": "Click a piece to select it then click the destination square to move Legal moves are highlighted automatically Use the Take back button to undo your last move The eval bar on the left shows who is winning",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/5huu0n7am62jtq14es7ncpdf1mjom3o2/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/5huu0n7am62jtq14es7ncpdf1mjom3o2/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "solitaire-world",
+  "title": "Solitaire World",
+  "category": "Board & Card",
+  "tags": [
+   "1 player",
+   "2d",
+   "best",
+   "brain",
+   "card",
+   "classic",
+   "fun",
+   "logic"
+  ],
+  "description": "Solitaire World 125 types of games is inspired by the world’s most popular single-player card games, offering classic solitaire gameplay with modern enhancements. Players can enjoy relaxing yet strategic card sorting gameplay designed to keep users engaged for long sessions. Step into Solitaire World, your all-in-one destination for the…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/9dlilr7dau64qvsartn01t7hy30sqtsr/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/9dlilr7dau64qvsartn01t7hy30sqtsr/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "new-mahjong-2026",
+  "title": "New Mahjong 2026",
+  "category": "Board & Card",
+  "tags": [
+   "1 player",
+   "board",
+   "brain",
+   "casual",
+   "free html5 games for your website",
+   "html5",
+   "logic",
+   "mahjong"
+  ],
+  "description": "A modern and captivating interpretation of the classic Eastern puzzle. Immerse yourself in an atmosphere of tranquility and focus as you progress through dozens of levels filled with ancient symbols and magical artifacts. Your path will take you from a simple Apprentice to the legendary Immortal. Collect tiles, unlock rare trophies, and…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/dc922e213zbyl32xnapwgfrgxi3h9n14/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/dc922e213zbyl32xnapwgfrgxi3h9n14/",
+  "aspect": 0.75,
+  "width": 600,
+  "height": 800,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "klondike-solitaire-game",
+  "title": "Klondike Solitaire Game",
+  "category": "Board & Card",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "best games",
+   "casino",
+   "puzzle"
+  ],
+  "description": "Relax and challenge your mind with Klondike Solitaire, one of the most popular and beloved card games of all time. Enjoy the timeless solitaire experience with smooth gameplay, intuitive controls, and endless hours of entertainment. Whether youre a casual player looking to unwind or a card game enthusiast seeking a strategic challenge,…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/6x0xqkw7pu0i90uzxq1fwag7o8aqn7wp/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/6x0xqkw7pu0i90uzxq1fwag7o8aqn7wp/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "shadow-war-idle",
+  "title": "Shadow War Idle",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "action",
+   "endless",
+   "fighting",
+   "running",
+   "survival"
+  ],
+  "description": "Unleash dark power in a Endless Runner game. Survive the enemies, and customize your gear to conquer the shadow realm world. Collect diamonds and buy new weapons and reach the glory",
+  "howToPlay": "Use the mouse or touch or keyboard to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/96i3099giub4zocl0g8kbltqscfyox5k/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/96i3099giub4zocl0g8kbltqscfyox5k/",
+  "aspect": 1.667,
+  "width": 800,
+  "height": 480,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "idle-city",
+  "title": "Idle City",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "2025 games",
+   "3d games",
+   "best games",
+   "build",
+   "builder",
+   "casual",
+   "city",
+   "idle"
+  ],
+  "description": "Experience City Building Like Never Before Discover Idle City builder Island, an innovative city-builder game by Sparkling Society. As the mayor of a small town on a single island, youll embark on a journey to explore the world, unlocking breathtaking new islands to establish thriving cities. Idle City Builder offers a unique experience…",
+  "howToPlay": "Use the mouse to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/x7nv36d7jthze7yt16n6s5xnys72qsxy/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/x7nv36d7jthze7yt16n6s5xnys72qsxy/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "million-coin-vault",
+  "title": "Million Coin Vault",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "3d games",
+   "casual",
+   "clicker",
+   "dragon",
+   "gold",
+   "idle",
+   "simulator"
+  ],
+  "description": "Sneak into the bank and take EVERYTHING. Million Coin Vault is a cozy first-person coin-scooping game where every coin in the pile is a real coin, and the pile visibly shrinks as you take it. Start with your bare hands in a little corner-bank safe holding 10,000 coins. Fill your bag, carry it to the deposit machine and watch the counter…",
+  "howToPlay": "Desktop WASD move mouse look left mouse grab or dig 1-4 or wheel tools Q Coin Burst P Pocket Bank C Coin Chute E use K skills U shop J album Esc menu Mobile left stick move drag right side to look GRAB to act BURST for a power grab tap",
+  "controls": [
+   "WASD",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/15dlchr2fii2zuffq5h10vm8k5f5xjk2/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/15dlchr2fii2zuffq5h10vm8k5f5xjk2/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "crush-yard-tycoon",
+  "title": "Crush Yard Tycoon",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "casual",
+   "clicker",
+   "idle",
+   "mapi games",
+   "simulation"
+  ],
+  "description": "**Crush Yard Tycoon** is a fast and satisfying 3D car crushing game! Run your own junkyard, smash cars with a powerful hydraulic press, earn cash and upgrade your Power, Speed and Value. Unlock new vehicles, expand your scrapyard and build the ultimate recycling empire. Keep crushing, upgrading and earning as every new car brings bigger…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/sf271vzoj4z4ob0u3mutddq1efuyh9ie/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/sf271vzoj4z4ob0u3mutddq1efuyh9ie/",
+  "aspect": 0.562,
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "idle-dairy-tycoon",
+  "title": "Idle Dairy Tycoon",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "android",
+   "click",
+   "clicker",
+   "idle",
+   "mouse"
+  ],
+  "description": "Build your own dairy empire from a single cow! Collect fresh milk, sell it for coins, unlock powerful upgrades, automate your farm, and craft valuable dairy products like butter, cheese, and yogurt. Expand your farm, increase production, and become the ultimate dairy tycoon. Works In any resolution",
+  "howToPlay": "Touch or Left Click - Collect milk Touch or Left Click - Buy upgrades and interact with the UI",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/tj3yozx40pxvq7dmnh2u6gx62pzf2mww/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/tj3yozx40pxvq7dmnh2u6gx62pzf2mww/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "resource-empire",
+  "title": "Resource Empire",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "1 player",
+   "2025 games",
+   "2026 games",
+   "2d",
+   "best games",
+   "business",
+   "clicker",
+   "idle"
+  ],
+  "description": "Resource Empire is an addictive idle mining tycoon. Start with a single shaft and grow it into a massive mining empire! Hire miners, elevator operators and warehouse workers. Upgrade mining speed, capacity and profit. Hire managers to automate each mine, so they keep earning even while you are away. Mine coal, gold and diamonds. Bring in…",
+  "howToPlay": "Tap or click the workers to mine haul and ship resources Tap Upgrade to boost speed and profit Hire Manager to automate a mine Mouse touch only",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/suh0t5ba29tw7m38daqzscuhfspi93e1/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/suh0t5ba29tw7m38daqzscuhfspi93e1/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "caveman-grill",
+  "title": "Caveman Grill",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "3d games",
+   "android",
+   "animal",
+   "business",
+   "casual",
+   "clicker",
+   "cooking"
+  ],
+  "description": "Caveman Grill is a cheerful 3D Stone Age diner sim: hunt with a club, grill meat over the fire, feed your tribe and expand your camp. Welcome to the Stone Age! You run the first diner in history. Grab your club and go hunting: boars roam the forest, mammoths graze on the meadow, and speedy ostriches hide in the palm grove. Bring your…",
+  "howToPlay": "Phone hold and drag your finger anywhere on the screen PC mouse or WASD arrow keys Walk up to animals to hunt carry meat to the fire put cooked meat on the stall collect coins at the register Step on price pads to build and upgrade",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/q38kw4ym9duor6h36jqddv4eokvy8qmf/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/q38kw4ym9duor6h36jqddv4eokvy8qmf/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "roll-rush-ice-cream-tycoon",
+  "title": "Roll Rush: Ice Cream Tycoon",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "casual",
+   "cooking",
+   "food",
+   "kids",
+   "mobile",
+   "restaurant",
+   "simulation"
+  ],
+  "description": "Roll Rush: Ice Cream Tycoon is a cozy 3D tycoon game where you run your own rolled ice cream stand on a sunny beach! GAMEPLAY: Scrape creamy ice cream rolls off the frozen plate, stock your display and sell to customers at the till. Customers bargain, so check what each order is worth before you accept! LEVELS & UPGRADES: Unlock 16…",
+  "howToPlay": "PC WASD or arrow keys to move Walk onto the ice cream to scrape a roll then onto the circles to stock sell and shop Y Enter to accept an offer N to refuse Mobile drag anywhere to move tap ACCEPT or NO",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/ww0dsw2lfk90n0cge996awo5p9bh0sf4/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ww0dsw2lfk90n0cge996awo5p9bh0sf4/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "obby-cut-the-grass-for-egg",
+  "title": "Obby Cut the Grass for Egg",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "adventure",
+   "animal",
+   "clicker",
+   "egg",
+   "farm",
+   "multiplayer"
+  ],
+  "description": "Cut the grass to grow stronger, find the eggs hidden in the meadow and carry them home past the boss. Hatch creatures on your farm, earn gold, buy better blades and auras, and rebirth for permanent bonuses. Travel to new worlds and play online with other cutters.",
+  "howToPlay": "Move with WASD and look with the mouse Click or tap to cut grass and gain Strength follow the arrows to the eggs and bring them home Press E to interact with shops and your farm B to return to base On phones use the joystick and the on-screen butto",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/49xxs28kzx9wsfmqym5tw1fp5j63fdn0/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/49xxs28kzx9wsfmqym5tw1fp5j63fdn0/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "eggcavation",
+  "title": "Eggcavation",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "casual",
+   "clicker",
+   "destruction",
+   "egg",
+   "funny",
+   "idle",
+   "mobile"
+  ],
+  "description": "There is an egg. It is very big. Your job: crack it open. Chip the giant egg plate by plate in first person, fill your bucket and sell the shards at the terminal. Spend the cash on bigger tools (pickaxe, sledgehammer, jackhammer, plasma drill, laser cutter), dynamite, drones and gear. But careful: hit the same spot too hard and the egg…",
+  "howToPlay": "Desktop WASD move mouse look hold left click to hit Q or right-click dynamite E lift 1-7 shop and menus in the shop 1-8 buy Esc pause Mobile left side move drag right side to look HIT BOOM LIFT buttons",
+  "controls": [
+   "WASD",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/68njb4nnjsy7smsg53nnbsuddiu4tkuk/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/68njb4nnjsy7smsg53nnbsuddiu4tkuk/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "frost-fashion",
+  "title": "Frost: Fashion",
+  "category": "Girls",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "baby games",
+   "best games",
+   "dress up",
+   "fashion",
+   "girls"
+  ],
+  "description": "Step into a sparkling winter kingdom where fashion meets mystery! Dress up your ice princess in stunning outfits, mix and match magical styles, and create the perfect royal look. Then explore beautifully designed palace rooms filled with hidden objects waiting to be discovered. Search carefully, stay focused, and beat the clock as the…",
+  "howToPlay": "How to Play Dress Up Mode Choose your princess Select outfits hairstyles and accessories Mix and match to create your favorite royal look Hidden Object Mode Enter a palace room Look at the list of objects to find Tap or click on the hidden items i",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/4vlpkxlqeby1st3hru6n1ps7smm82dlo/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/4vlpkxlqeby1st3hru6n1ps7smm82dlo/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "chips-bakery-simulator",
+  "title": "Chips Bakery Simulator",
+  "category": "Girls",
+  "tags": [
+   "2d",
+   "arcade",
+   "clicker",
+   "cooking",
+   "unity3d",
+   "webgl"
+  ],
+  "description": "Slice, fry, and season your way to snack empire glory! Run a full potato chip factory—wash raw potatoes, slice them ultra-thin, fry to golden perfection, and toss with mouthwatering seasonings. Bag your crispy creations and sell them to hungry customers in this addictive culinary simulator! Web Dev <a…",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/fxnulzgmozp8rlcnf35nnqgr6k9wc6xt/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/fxnulzgmozp8rlcnf35nnqgr6k9wc6xt/",
+  "aspect": 0.583,
+  "width": 350,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "bridal-makeup-salon-game",
+  "title": "Bridal Makeup Salon Game",
+  "category": "Girls",
+  "tags": [
+   "2026 games",
+   "amazing",
+   "fun",
+   "girl",
+   "makeover"
+  ],
+  "description": "Welcome to Bridal Makeup Salon Game, the ultimate beauty and fashion experience for girls who love makeup, dress-up, and wedding styling games. Get ready to become a professional bridal makeup artist and help beautiful brides look stunning on their special wedding day.",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/81rc80hju33gyqvnx5j9nc7hsr6fb2ga/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/81rc80hju33gyqvnx5j9nc7hsr6fb2ga/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "spring-magic-enchanted-wardrobe",
+  "title": "Spring Magic Enchanted Wardrobe",
+  "category": "Girls",
+  "tags": [
+   "animal",
+   "dress up",
+   "fairy",
+   "fashion",
+   "girls",
+   "hair",
+   "magic",
+   "makeover"
+  ],
+  "description": "Immerse yourself in the magical world of the game, where two amazing heroines are waiting for you - a centaur princess and a fairy princess, each of whom has her own special fashion style. Create unique looks for them by choosing from a variety of makeup options, hairstyles, accessories and a variety of spring outfits inspired by nature…",
+  "howToPlay": "The magical world of fairies and centaurs welcomes spring and you as a fashion stylist will make this event bright and memorable The result of your labors can be saved as a PNG image at the end of the game Depending on the gaming device either a cli",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/8f7qmli4mp1gtd1serlfc2xupd48b7d8/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/8f7qmli4mp1gtd1serlfc2xupd48b7d8/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "cheerleader-magazine-dressup",
+  "title": "Cheerleader Magazine Dressup",
+  "category": "Girls",
+  "tags": [
+   "beauty",
+   "casual",
+   "dress up",
+   "fashion",
+   "girl",
+   "girls",
+   "hypercasual",
+   "makeover"
+  ],
+  "description": "Design trendy cheerleader outfits, apply glamorous makeovers, style hair, and create stunning looks for photoshoots in this fun fashion dress-up game!",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/tbn54jgvhuc0xw5k6liq3gtaf72qo9ad/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/tbn54jgvhuc0xw5k6liq3gtaf72qo9ad/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "glam-dressup-girls-games",
+  "title": "Glam Dressup Girls Games",
+  "category": "Girls",
+  "tags": [
+   "beauty",
+   "casual",
+   "dress up",
+   "fashion",
+   "girl",
+   "girls",
+   "hypercasual"
+  ],
+  "description": "Create millions of glam outfits for 6 diverse dolls. This free dress up game offers hundreds of clothing items, hairstyles, and accessories. Perfect for training fashion designer skills and dreaming of supermodel fame.",
+  "howToPlay": "Mouse click or tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/ojcu1qtx2urwezeze9s1ui5c201kkthd/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ojcu1qtx2urwezeze9s1ui5c201kkthd/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "hospital-surgeon-doctor-game",
+  "title": "Hospital Surgeon: Doctor Game",
+  "category": "Girls",
+  "tags": [
+   "adventure",
+   "doctor",
+   "sim",
+   "simulation",
+   "simulator",
+   "surgery"
+  ],
+  "description": "Become a skilled heart surgeon and take on challenging medical emergencies! Diagnose patients, use realistic surgical tools, perform heart operations, treat critical conditions, and help patients recover. Manage different hospital departments, complete exciting missions, and make important decisions under pressure. From heart surgery and…",
+  "howToPlay": "Tap and drag medical tools follow on-screen instructions and complete each surgery",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/swn9gkhk80lrrdtytvxxs5pvtfcqq2fz/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/swn9gkhk80lrrdtytvxxs5pvtfcqq2fz/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "mother-simulator-husband-wife-games",
+  "title": "Mother Simulator Husband Wife Games",
+  "category": "Girls",
+  "tags": [
+   "3d",
+   "driving",
+   "family",
+   "house",
+   "management"
+  ],
+  "description": "Step into the shoes of a virtual mother and experience the busy but exciting life of a wife and mom in Mother Simulator Husband Wife Games! Take care of your virtual family, manage household responsibilities, complete daily tasks, drive your car around the city, go shopping, and enjoy fun family activities in this 3D family life…",
+  "howToPlay": "Desktop WASD Player Movement Mouse Camera Move Left Shift Sprint Ctrl Settings N Skip Level P Pause F Action I Controls Mobile Joystick to move player",
+  "controls": [
+   "WASD",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/5weiv0t4xx5c3oelzc7tox5f9jwppnyx/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/5weiv0t4xx5c3oelzc7tox5f9jwppnyx/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "besties-chinese-new-year-celebration",
+  "title": "Besties Chinese New Year Celebration",
+  "category": "Girls",
+  "tags": [
+   "cute",
+   "dress up",
+   "fashion",
+   "girls"
+  ],
+  "description": "Besties Chinese New Year Celebration invites you into a joyful world of color, tradition, and friendship as you help best friends prepare for the Lunar New Year. Dress them up in beautiful traditional outfits, elegant modern looks, and festive accessories inspired by Chinese New Year celebrations.",
+  "howToPlay": "left mouse button click and tap to play",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/iwqmmm7nz3r1uy7y4kcrzmz37tmtsotz/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/iwqmmm7nz3r1uy7y4kcrzmz37tmtsotz/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": false,
+  "trending": false,
+  "featured": false
+ },
+ {
+  "slug": "phone-call-simulator-monsters",
+  "title": "Phone Call Simulator: Monsters",
+  "category": "Arcade",
+  "tags": [
+   "click",
+   "clicker",
+   "farm",
+   "huggy",
+   "iphone",
+   "kid",
+   "kids",
+   "labubu"
+  ],
+  "description": "Your phone is ringing! Answer calls and chat with Labubu, Huggy Wuggy, Kissy Missy, Skibidi Toilet, Cameraman, Santa, Grandma and Officer Labubu. Reply to funny messages, dial numbers on the keypad, tap the toilet to earn coins, unlock new photos and wallpapers, and customize your phone. A fake phone simulator full of prank calls and…",
+  "howToPlay": "Tap the green button to answer a call red to hang up Open Chats to reply to messages Use the Keypad to dial 911 or a friends number Tap the Toilet to earn coins and buy upgrades photos and wallpapers",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/sbcftigswfoabh3cwa2auuo3pvk0icrx/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/sbcftigswfoabh3cwa2auuo3pvk0icrx/",
+  "aspect": 0.562,
+  "width": 540,
+  "height": 960,
+  "orientation": "portrait",
   "isNew": false,
   "trending": false,
   "featured": false

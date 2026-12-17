@@ -96,14 +96,14 @@ export default function HomePage() {
   }, [query]);
 
 
-  /* Home grid order unchanged (touch games first); only the first 24
+  /* Home grid order unchanged (touch games first); only the first 30
      render initially for speed, the rest expand in place on tap. */
   const homeGames = useMemo(() => [...games].sort((a, b) => {
     const score = (g: Game) => g.desktopOnly ? 2
       : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
     return score(a) - score(b);
   }), []);
-  const visibleHomeGames = showAll ? homeGames : homeGames.slice(0, 24);
+  const visibleHomeGames = showAll ? homeGames : homeGames.slice(0, 30);
 
   const surprise = () => {
     if (picking) return;

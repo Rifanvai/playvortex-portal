@@ -1,6 +1,6 @@
 import catalog from "./catalog.json";
 
-// Catalogue: 229 games from GameMonetize's official publisher feed
+// Catalogue: 329 games from GameMonetize's official publisher feed
 // (build-time snapshot lib/catalog.json). No pirated commercial copies,
 // no fake ratings or play counts anywhere.
 export type Category =

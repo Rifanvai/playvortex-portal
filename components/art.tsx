@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Play, Sparkles, Heart } from "lucide-react";
 import type { Game } from "@/lib/games";
 
@@ -230,19 +231,25 @@ function Scene({ game }: { game: Game }) {
   return (<>{common}{body}</>);
 }
 
-export function Preview({ game, thumb, square, eager }: { game: Game; thumb?: boolean; square?: boolean; eager?: boolean }) {
+export function Preview({ game, thumb, square, eager, sizes }: { game: Game; thumb?: boolean; square?: boolean; eager?: boolean; sizes?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g-${game.slug}-${uid}`;
   const [imgOk, setImgOk] = useState(true);
+  const showThumb = Boolean(game.thumb && imgOk);
   return (
-    <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden>
-      {game.thumb && imgOk && (
-        // Official GameMonetize cover art; on error the SVG art below shows.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={game.thumb} alt={`Play ${game.title} online free`} width={512} height={384} decoding="async" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
-          className="absolute inset-0 z-[1] h-full w-full object-cover" />
+    <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105" aria-hidden
+      style={showThumb ? { background: `linear-gradient(135deg,hsl(${game.hue} 82% 46%),hsl(${(game.hue + 86) % 360} 72% 20%))` } : undefined}>
+      {showThumb && (
+        // Official GameMonetize cover, resized to tile size as WebP by the
+        // image optimizer (512px originals were ~80KB each on 112px tiles);
+        // on error the SVG art below shows instead.
+        <Image src={game.thumb!} alt={`Play ${game.title} online free`} fill
+          sizes={sizes ?? (thumb ? "64px" : "(max-width: 640px) 50vw, 256px")}
+          quality={70} loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
+          className="z-[1] object-cover" />
       )}
-      <svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
+      {!showThumb && (<svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor={`hsl(${game.hue} 82% 46%)`} />
@@ -258,7 +265,7 @@ export function Preview({ game, thumb, square, eager }: { game: Game; thumb?: bo
         <rect width="400" height="300" fill={`url(#${id}-glow)`} />
         <Scene game={game} />
         {!thumb && <rect width="400" height="300" fill="none" stroke="white" strokeOpacity=".14" strokeWidth="2" />}
-      </svg>
+      </svg>)}
     </div>
   );
 }

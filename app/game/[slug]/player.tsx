@@ -160,7 +160,7 @@ export default function Player({ game, similar }: { game: Game; similar: Game[] 
         <button type="button" onClick={launch} aria-label={`Play ${game.title} now`}
           className="group relative mx-auto mt-3 block aspect-square w-full max-w-md cursor-pointer overflow-hidden rounded-2xl bg-[#0B2239] text-left shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-navy/60">
           <span className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
-            <Preview game={game} square eager />
+            <Preview game={game} square eager sizes="(max-width: 640px) 100vw, 512px" />
           </span>
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
           <span aria-hidden className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-transform group-active:scale-90">

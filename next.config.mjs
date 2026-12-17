@@ -3,6 +3,13 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    formats: ["image/webp"],
+    deviceSizes: [64, 128, 256, 384, 512, 640, 828],
+    imageSizes: [64, 128, 256],
+    minimumCacheTTL: 2592000,
+    remotePatterns: [{ protocol: "https", hostname: "img.gamemonetize.com" }],
+  },
   async redirects() {
     return [
       // The original 20 open-source games were removed on 2026-12-16 at

@@ -43,6 +43,25 @@ const catChips: Record<string, string> = {
   Girls: "bg-pink-100 text-pink-600",
 };
 
+/* Category rows render only when scrolled near (600px ahead), so the
+   first load carries 30 tiles instead of 156 thumbnails. Same design,
+   same order — placeholder keeps the exact row height, no jump. */
+function LazyRow({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setShow(true); return; }
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) { setShow(true); io.disconnect(); } },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref}>{show ? children : <div aria-hidden className="h-[208px] sm:h-[228px]" />}</div>;
+}
+
 function Logo() {
   return (
     <Link href="/" aria-label={`${brand.name} home`} className="flex shrink-0 items-center gap-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan2">
@@ -236,7 +255,7 @@ export default function HomePage() {
           {/* One continuous Poki-style bento grid — all games, no row breaks */}
           <div id="home-grid" className="bento-grid mt-3.5 scroll-mt-24">
             {visibleHomeGames.map((g, i) => (
-              <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 11} />
+              <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 6} />
             ))}
           </div>
           <div className="mt-5 text-center">
@@ -254,7 +273,8 @@ export default function HomePage() {
 
           {/* Category rows — transparent header, horizontal scroll of 112px cards */}
           {liveCats.map((c) => (
-            <section key={c} className="pt-7 sm:pt-9" aria-label={`${c} games`}>
+            <LazyRow key={c}>
+            <section className="pt-7 sm:pt-9" aria-label={`${c} games`}>
               <Link href={`/category/${catSlug(c)}`} className="mb-3 flex items-center gap-2" aria-label={`See all ${c} games`}>
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 [&>svg]:h-[18px] [&>svg]:w-[18px] ${catChips[c] ?? "text-cyan-700"}`}>{catIcons[c]}</span>
                 <span className="text-xl font-black tracking-tight text-navy sm:text-2xl">{c} Games</span>
@@ -266,6 +286,7 @@ export default function HomePage() {
                 ))}
               </div>
             </section>
+            </LazyRow>
           ))}
 
           {/* Category pills — white, 2 columns on mobile */}

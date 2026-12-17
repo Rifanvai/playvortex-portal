@@ -1,5 +1,856 @@
 [
  {
+  "slug": "ruin-roll",
+  "title": "Ruin Roll",
+  "category": "Arcade",
+  "tags": [
+   "3d",
+   "3d games",
+   "adventure",
+   "arcade",
+   "ball",
+   "casual",
+   "jungle",
+   "levels"
+  ],
+  "description": "Ruin Roll is a 3D rolling-ball adventure inside an ancient jungle temple. Your stone ball rolls forward on its own: steer left and right to stay on the narrow path through torch-lit galleries, sunny courtyards with water channels, aqueduct arches and temple gates. Ride water slides, spiral around temple towers, race through tubes and…",
+  "howToPlay": "Desktop Left Right arrows or A D to steer the ball rolls forward by itself P or Esc to pause Mobile drag left right anywhere on the screen to steer or choose Tilt in the menu Controls and tilt your phone",
+  "controls": [
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/zusgs0f9oeg22fm2i23tzgfjy1lpls7g/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/zusgs0f9oeg22fm2i23tzgfjy1lpls7g/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "auto",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "desert-convoy-nitro-iron",
+  "title": "Desert Convoy: Nitro & Iron",
+  "category": "Adventure",
+  "tags": [
+   "1 player",
+   "adventure",
+   "car"
+  ],
+  "description": "Drive an armored car across the desert! Dodge obstacles, shoot raiders, grab coins and upgrade 10 different cars. Fight bosses, survive sandstorms, and ride with your escort convoy. How far can you go?",
+  "howToPlay": "Desktop A D steer W S speed SPACE nitro SHIFT gadget ESC pause Mobile touch left right side to steer on-screen NITRO GADGET buttons",
+  "controls": [
+   "Space",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/29ckx96qyx3kcrk3d3j5egkioofhwhn9/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/29ckx96qyx3kcrk3d3j5egkioofhwhn9/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "auto",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "fox-escape",
+  "title": "Fox Escape",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "3d",
+   "amazing",
+   "android",
+   "animal",
+   "escape",
+   "hypercasual"
+  ],
+  "description": "Help a clever fox escape from its captor in this fast-paced hypercasual adventure! Dodge obstacles, avoid dangerous traps, and make quick decisions to stay ahead of danger. Each level brings new challenges that test your timing and reflexes as you guide the fox to safety. Simple controls, smooth gameplay, and exciting escape missions…",
+  "howToPlay": "W Up Arrow Move Forward S Down Arrow Move Backward A Left Arrow Move Left D Right Arrow Move Right",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/chrm6rd7itlg7sx3hhg7yxg0aawm54qd/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/chrm6rd7itlg7sx3hhg7yxg0aawm54qd/",
+  "aspect": 0.625,
+  "width": 600,
+  "height": 960,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "scary-hospital-horror-escape",
+  "title": "Scary Hospital: Horror Escape",
+  "category": "Arcade",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "3d",
+   "amazing",
+   "escape",
+   "horror",
+   "hospital"
+  ],
+  "description": "Enter the terrifying world of Scary Hospital: Horror Escape, a thrilling horror adventure where danger waits around every dark corner. You are trapped inside an abandoned hospital filled with creepy rooms, mysterious sounds, dark corridors, and terrifying surprises. Explore the hospital, search for useful items, solve simple puzzles, and…",
+  "howToPlay": "W A S D or Arrow Keys Move Mouse Look around Left Click Interact Pick up items",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/4oozp60cgitdxqig8mktdrvjywv5bmtv/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/4oozp60cgitdxqig8mktdrvjywv5bmtv/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "pass-it-up",
+  "title": "Pass It Up",
+  "category": "Arcade",
+  "tags": [
+   "2d",
+   "arcade",
+   "casual",
+   "new",
+   "skill"
+  ],
+  "description": "The Speedrun Delivery Challenge In this 2D speedrun game, a package drops from above. Your goal is to pass the package all the way to its final destination. Press Space at the right moment to pass the package up from one floor to the next. On each level, a person is waiting to receive it, but timing is everything. Miss the timing and…",
+  "howToPlay": "Press Space to pass the package to the next floor Press R to restart your current run at any time Mobile Tap on screen to pass the package up",
+  "controls": [
+   "Space",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/tujcmdrz9p2h9ilue67luim1v2stwzmk/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/tujcmdrz9p2h9ilue67luim1v2stwzmk/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "auto",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "ultimate-car-parking-master-3d",
+  "title": "Ultimate Car Parking Master 3D",
+  "category": "Racing",
+  "tags": [
+   "3d",
+   "3d games",
+   "car",
+   "carparking",
+   "parking",
+   "unity games"
+  ],
+  "description": "Get ready to test your driving and parking skills in Ultimate Car Parking Master 3D! Take control of amazing cars and complete challenging parking missions. Drive carefully through narrow roads, avoid obstacles, make sharp turns, and park your vehicle perfectly in the highlighted parking space. Improve your driving skills, master…",
+  "howToPlay": "W Up Arrow Accelerate S Down Arrow Brake Reverse A Left Arrow Steer Left D Right Arrow Steer Right And UI Buttons",
+  "controls": [
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/epxa6w4qovo7sc1xkji5l0glefofvx56/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/epxa6w4qovo7sc1xkji5l0glefofvx56/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "stealth-master-thief-simulator",
+  "title": "Stealth Master Thief Simulator",
+  "category": "Action & Shooting",
+  "tags": [
+   "1 player",
+   "simulator",
+   "slither"
+  ],
+  "description": "Become the ultimate master thief in Stealth Master Thief Simulator! Sneak into guarded locations, steal valuable treasures, avoid security, and complete exciting missions. Use clever strategies, precise timing, and stealth skills to outsmart guards and escape without getting caught. Are you ready to become the ultimate stealth master?",
+  "howToPlay": "WASD Arrow Keys Move Mouse Look around and control the camera Spacebar Jump Shift Run E Interact with objects and steal items Left Mouse Button Perform actions",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/sa5dh51trsowfdyqc82zyiiv5lst2scn/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/sa5dh51trsowfdyqc82zyiiv5lst2scn/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "gravity-golf-3d-cosmic-links",
+  "title": "Gravity Golf 3D: Cosmic Links",
+  "category": "Sports",
+  "tags": [
+   "3d",
+   "3d games",
+   "webgl"
+  ],
+  "description": "Gravity Golf 3D: Cosmic Links is a 3D WebGL arcade mini-golf puzzle game across 5 planetary PBR courses: Lunar Crater Links, Mars Canyon Dunes, Cryo Europa Glaciers, Magma Forge Foundry, and Nebula Core Citadel (Boss: The Graviton Warden). Master bank shots, dodge patrolling guard drones, wind fans, and gravity wells, chain trick-shot…",
+  "howToPlay": "Desktop amp Mobile Drag from ball to aim amp set shot power release to putt Use A D or CAM buttons to rotate camera Q W E or SPIN buttons for curve",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/nin9rpco3pn2zcd0npjmvov2nhi2wqf2/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/nin9rpco3pn2zcd0npjmvov2nhi2wqf2/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "blockquest-mystery-islands",
+  "title": "BlockQuest: Mystery Islands",
+  "category": "Puzzle",
+  "tags": [
+   "3d",
+   "adventure",
+   "blocky",
+   "build",
+   "craft",
+   "crafting",
+   "island",
+   "quest"
+  ],
+  "description": "BlockQuest: Mystery Islands is a cozy block adventure in a colorful voxel world. Mine, build and explore floating islands at your own pace, or relax in a big Free World. On every island your goal is to find the 3 magic crystals, place them on the pedestals and open the portal to the next world. Crystals hide in caves, treasure chests and…",
+  "howToPlay": "Find 3 crystals place them on the pedestals and open the portal PC WASD to move mouse to look Space to jump Shift to run hold left click to mine right click to place E to use 1-8 items I inventory Mobile joystick drag to look buttons",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/if5dw5z859phnw4kpqws4jr9t8wrnauu/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/if5dw5z859phnw4kpqws4jr9t8wrnauu/",
+  "aspect": 1.778,
+  "width": 960,
+  "height": 540,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "cozy-coffee-shop",
+  "title": "Cozy Coffee Shop",
+  "category": "Girls",
+  "tags": [
+   "1 player",
+   "3d",
+   "3d games",
+   "collecting",
+   "shopping",
+   "simulator"
+  ],
+  "description": "Cozy Coffee Shop is a relaxing management game where you build and grow your very own coffee business! Start with a small shop, serve your customers, and earn money to improve your café. Keep everything running smoothly, unlock upgrades, and turn your cozy little coffee shop into a thriving business. Enjoy colorful 3D graphics, simple…",
+  "howToPlay": "Desktop WASD or Arrow Keys mdash Move your character Walk up to objects to interact with them Use the on-screen buttons to purchase upgrades and open settings Mobile Use touch controls to move your character Tap the on-screen buttons to interact w",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/bi4rndrwqfyt3rdnt2fywkq7ovus2nko/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/bi4rndrwqfyt3rdnt2fywkq7ovus2nko/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "stop-doomsday",
+  "title": "Stop Doomsday!",
+  "category": "Adventure",
+  "tags": [
+   "action",
+   "adventure",
+   "battle",
+   "fighting",
+   "rpg",
+   "superhero",
+   "survival",
+   "top down"
+  ],
+  "description": "STOP DOOMSDAY! is an action-packed superhero RPG where you must save the multiverse from the mysterious Paradox King. Master 12 powerful abilities, discover 18 unique power combinations, recruitt heroic allies, and evolve your character through eight epic transformations Fight your way through 32 missions across four different worlds,…",
+  "howToPlay": "Desktop - WASD or arrow keys Move - Mouse Move or select an enemy - 1 and 2 Special abilities - 3 Power fusion - Space Dash - R Ultimate ability - P Pause Mobile - Touch and drag to move - Tap the on-screen ability buttons Basic attacks are aut",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/1ifvo3hktpwrsrsk7mt3xmmw0cxostm4/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/1ifvo3hktpwrsrsk7mt3xmmw0cxostm4/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "hidden-object-puzzle",
+  "title": "Hidden Object Puzzle",
+  "category": "Puzzle",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "best games",
+   "casual",
+   "fun",
+   "puzzle"
+  ],
+  "description": "Hidden Object Puzzle is a fun and challenging search-and-find adventure that puts your observation skills to the ultimate test. Explore beautifully designed scenes filled with hidden items and uncover objects cleverly concealed throughout each level. Every stage offers a unique puzzle experience that challenges your focus, concentration,…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/02vrmq0jt0k3zb20yjvy6bg060vdzavd/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/02vrmq0jt0k3zb20yjvy6bg060vdzavd/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "tallest-towers-game",
+  "title": "Tallest Towers Game",
+  "category": "Puzzle",
+  "tags": [
+   "2026 games",
+   "adventure",
+   "amazing",
+   "best games",
+   "casual",
+   "fun",
+   "tower defense"
+  ],
+  "description": "Welcome to Tallest Towers Game, an exciting tower-building and stacking challenge that tests your timing, precision, and construction skills. Build the tallest tower possible by carefully placing blocks, floors, and structures on top of each other. Every level becomes more challenging as you aim to create massive skyscrapers that reach…",
+  "howToPlay": "- To click any button use mouse",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/hgaqk6vc0k16ugr3c2v41c0i3lgts7aw/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/hgaqk6vc0k16ugr3c2v41c0i3lgts7aw/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "my-tiny-city",
+  "title": "My Tiny City",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "2d",
+   "android",
+   "best games",
+   "city",
+   "click",
+   "clicker"
+  ],
+  "description": "This is a single-player idle game about developing a city. Tap to collect in-game coins, purchase upgrades, and gradually unlock new parts of the city. Increase the number of coins received per tap and the rate of automatic coin generation, add residents, and improve comfort. The game is suitable for short sessions: actions are quick,…",
+  "howToPlay": "Tap the city to collect in-game coins Use them in the upgrade shop some upgrades increase the number of coins per tap while others speed up automatic coin generation or unlock new objects Compare prices and choose the most useful upgrade The more upg",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/pdqzkv549off2882gm2lvmgweuyhxap7/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/pdqzkv549off2882gm2lvmgweuyhxap7/",
+  "aspect": 0.562,
+  "width": 1080,
+  "height": 1920,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "hunger-trails",
+  "title": "Hunger Trails",
+  "category": "Puzzle",
+  "tags": [
+   "animal",
+   "classic",
+   "escape",
+   "fun"
+  ],
+  "description": "Guide a cute little snail through 15 challenging puzzle levels by swiping in four directions. Plan every move carefully, avoid getting stuck, and collect all the delicious apples along the way. Each stage tests your logic, strategy, and problem-solving skills with tricky paths and clever obstacles. Think ahead, find the perfect route,…",
+  "howToPlay": "Use mouse to play",
+  "controls": [
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/qihlbbl9vxui00a6mrhym7rxpkuxh6k3/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/qihlbbl9vxui00a6mrhym7rxpkuxh6k3/",
+  "aspect": 1.778,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "highway-car-traffic-rush",
+  "title": "Highway Car Traffic Rush",
+  "category": "Racing",
+  "tags": [
+   "2026 games",
+   "action",
+   "adventure",
+   "best games",
+   "car",
+   "fun",
+   "racing"
+  ],
+  "description": "Get ready for an exciting driving experience with Highway Traffic Rush, a thrilling highway traffic racing game for players who love fast cars, high-speed driving, and challenging road adventures. Drive through busy highways, navigate through traffic, test your driving skills, and enjoy the excitement of endless road racing.",
+  "howToPlay": "W Arrow Up rarr Move Front S Arrow Down rarr Move Back A Arrow Left rarr Move Left D Arrow Right rarr Move Right - To click any button use mouse",
+  "controls": [
+   "Arrow Keys",
+   "Mouse"
+  ],
+  "thumb": "https://img.gamemonetize.com/hpesli7xwxfg2tj483ox2m0f902f6n5z/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/hpesli7xwxfg2tj483ox2m0f902f6n5z/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "the-haunted-house-escape",
+  "title": "The Haunted House Escape",
+  "category": "Adventure",
+  "tags": [
+   "action",
+   "attack",
+   "horror",
+   "shooting",
+   "unity games",
+   "unity3d",
+   "zombie"
+  ],
+  "description": "Welcome to The Haunted House, a spine-chilling horror adventure that will test your courage and survival skills. You find yourself trapped inside an abandoned house filled with terrifying mysteries, haunted rooms, and supernatural entities. As you explore the darkness, youll uncover hidden clues, solve challenging puzzles, and reveal the…",
+  "howToPlay": "Keyboard and Mosce Drag",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/ug43kibvu63z547eru0iojhsn3pozqes/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ug43kibvu63z547eru0iojhsn3pozqes/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "a7-parking-puzzle",
+  "title": "A7 Parking Puzzle",
+  "category": "Racing",
+  "tags": [
+   "bike",
+   "parking",
+   "puzzle"
+  ],
+  "description": "Guide your scooter through a charming tile-based puzzle world, collect keys, unlock gates, and reach the finish in as few moves as possible.",
+  "howToPlay": "Guide your scooter through a charming tile-based puzzle world collect keys unlock gates and reach the finish in as few moves as possible",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/08nzlxtju8051nooeybbktmbuct1b5pl/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/08nzlxtju8051nooeybbktmbuct1b5pl/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "glam-girl-clash-2player-style-studio",
+  "title": "Glam Girl Clash: 2Player Style Studio",
+  "category": "Girls",
+  "tags": [
+   "2 player",
+   "cute",
+   "design",
+   "dress up"
+  ],
+  "description": "Glam Girl Clash: 2Player Style Studio is a fun multiplayer dress-up game where players compete against AI or other players in creative fashion and room-design battles. With its character styling and beauty-focused customization, it also brings a playful makeup game feeling to every challenge.",
+  "howToPlay": "Tap Drag to play",
+  "controls": [
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/544mthni6ducf4hbljxnzy2imke8s0yk/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/544mthni6ducf4hbljxnzy2imke8s0yk/",
+  "aspect": 2.222,
+  "width": 1600,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "limovex-precision-parking",
+  "title": "LimoVex: Precision Parking",
+  "category": "Racing",
+  "tags": [
+   "3d games",
+   "driving",
+   "parking",
+   "simulation",
+   "unity3d"
+  ],
+  "description": "Experience the ultimate luxury limousine parking challenge! Drive a long limousine through tricky tracks, avoid obstacles, and park perfectly inside the green parking zone. Use your driving and braking skills to complete exciting levels and become a master limousine driver!",
+  "howToPlay": "W uarr ndash Accelerate S darr ndash Brake Reverse A larr ndash Steer Left D rarr ndash Steer Right Space ndash Handbrake C ndash Change Camera View",
+  "controls": [
+   "Space"
+  ],
+  "thumb": "https://img.gamemonetize.com/ba39orrg19b4gzl20ychn2v82w7kad2k/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/ba39orrg19b4gzl20ychn2v82w7kad2k/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "strike-rush-football-challenge",
+  "title": "Strike Rush — Football Challenge",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "2d",
+   "football",
+   "soccer",
+   "sport"
+  ],
+  "description": "Strike Rush is an exciting arcade football game that challenges your timing, precision, and shooting skills. Aim carefully, overcome moving obstacles, beat goalkeepers, and score spectacular goals across colorful football stadiums. Play through 24 challenging career levels, master perfect shots and dip shots, and build scoring streaks to…",
+  "howToPlay": "Click or press Space to shoot when the aiming indicator points toward the goal On mobile devices tap the screen to shoot Time your shots carefully to avoid moving obstacles and goalkeepers Score goals complete level objectives earn coins and unlock",
+  "controls": [
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/png6ow3rr4rgqpu1c7t64rhq77ev82hu/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/png6ow3rr4rgqpu1c7t64rhq77ev82hu/",
+  "aspect": 1.6,
+  "width": 960,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "horde-hunter",
+  "title": "Horde Hunter",
+  "category": "Action & Shooting",
+  "tags": [
+   "2d",
+   "action",
+   "arena",
+   "battle",
+   "fantasy",
+   "mobile",
+   "shooting",
+   "survival"
+  ],
+  "description": "Hold your ground against hundreds of goblins, skeletons, orcs and dragons while your weapons fire on their own. Clear 30 waves, beat a boss every fifth wave and evolve or mutate your weapons into storms of fire, ice and lightning. Spend your gold on new heroes, weapons and permanent upgrades.",
+  "howToPlay": "WASD Arrows Drag move Automatic your weapons fire on their own 1 2 3 4 pick an upgrade Collect gems to level up and beat the boss of every fifth wave",
+  "controls": [
+   "WASD",
+   "Arrow Keys"
+  ],
+  "thumb": "https://img.gamemonetize.com/alwzsfldc291f389qw7rigu20ncpzexl/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/alwzsfldc291f389qw7rigu20ncpzexl/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "bake-a-giant-cake",
+  "title": "Bake a Giant Cake",
+  "category": "Girls",
+  "tags": [
+   "cake",
+   "casual",
+   "cook",
+   "cooking",
+   "cute",
+   "food",
+   "girls",
+   "kids"
+  ],
+  "description": "Bake a giant cake up to the clouds! Fresh sponge layers swing out of a big pink oven arm and you tap to drop each one onto your growing cake. Land PERFECT drops to keep the cake wide and trigger frosting squirts, while sloppy drops get sliced off and gobbled up by Muffin the bakery pup. Stack higher than the bakery ceiling, past the…",
+  "howToPlay": "Mouse click to drop the swinging cake layer click buttons and decorations to choose them Touch tap anywhere to drop a layer tap buttons and decorations One-finger play portrait orientation",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/vrj3bd2o15syvxcxjtos17m0dcovb9rm/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/vrj3bd2o15syvxcxjtos17m0dcovb9rm/",
+  "aspect": 0.562,
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "funambule",
+  "title": "Funambule",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "arcade",
+   "clicker",
+   "games ai",
+   "mobile",
+   "sport"
+  ],
+  "description": "A clumsy tightrope walker crosses ropes above a circus, skyscrapers, a canyon, lava and even space. Release to walk, hold to stop and find your balance. Every few seconds something happens: a gust of wind, a hole in the rope, a bird landing on your pole, a pigeon stealing your cap, a balloon full of coins, rain that makes the rope…",
+  "howToPlay": "Controls mdash Desktop Space or left click hold to stop and balance release to walk Tap fast fight the wind or chase a bird Long press then release jump over a hole 2-player duel Player 1 A Player 2 L P pause Controls mdash Mobile Touch and",
+  "controls": [
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/qhnaug1z6u7gthq2ai5dg596715lqofl/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/qhnaug1z6u7gthq2ai5dg596715lqofl/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "blockcraft-shooter-2027",
+  "title": "Blockcraft Shooter 2027",
+  "category": "Action & Shooting",
+  "tags": [
+   "attack",
+   "first person shooter",
+   "multiplayer"
+  ],
+  "description": "Fight alongside your team in Team Deathmatch and work together to reach 20 eliminations before the opposing side. Keep your Block Carbine loaded, react quickly when enemies appear, and use buildings and walls to control sightlines and avoid incoming fire. The small village layout keeps battles close and active, rewarding accurate…",
+  "howToPlay": "Desktop WASD move Mouse aim Left click shoot Right click aim down sights Shift sprint C or Ctrl crouch press while sprinting to slide Space jump R reload G grenade Q Overdrive 1 2 switch weapon Tab scoreboard Esc pause Mobile use the le",
+  "controls": [
+   "WASD",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/gih1dwd2w1lv1jdui1rehq7flm1y89rk/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/gih1dwd2w1lv1jdui1rehq7flm1y89rk/",
+  "aspect": 1.5,
+  "width": 900,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "teleport-blade-ninja-strike",
+  "title": "Teleport Blade: Ninja Strike",
+  "category": "Action & Shooting",
+  "tags": [
+   "3d",
+   "action",
+   "arcade",
+   "assassin",
+   "fighting",
+   "html5",
+   "mobile",
+   "ninja"
+  ],
+  "description": "Throw your blade and teleport to it! Teleport Blade: Ninja Strike is a fast one-touch action game. Aim, throw your weapon, and your ninja instantly teleports to wherever it lands. Time slows down while you aim, so line up the perfect strike and take out every enemy before they take you down. LEVELS: 25 handcrafted stages that keep…",
+  "howToPlay": "Mouse press and hold the left mouse button anywhere to aim time slows down drag to set the throw direction release to throw your blade and teleport to it Touch touch and hold to aim drag to set the direction lift your finger to throw and teleport",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/imnoige3vyg79yslpzh8qhgayys9bh3y/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/imnoige3vyg79yslpzh8qhgayys9bh3y/",
+  "aspect": 0.562,
+  "width": 540,
+  "height": 960,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "needle-rush",
+  "title": "Needle Rush",
+  "category": "Tycoon & Idle",
+  "tags": [
+   "3d",
+   "3d games",
+   "build",
+   "business",
+   "casual",
+   "clicker",
+   "collecting",
+   "farm"
+  ],
+  "description": "Somebody lost their needles in a haystack. A really, really big haystack. Grab a beeping metal detector and dig! The closer you get, the faster it beeps. Sell the hay, buy better tools and research Fork Arms, conveyor belts, magnet scanners, balers, vacuum towers and drones to build a hay factory that eats a 286,000-bundle haystack for…",
+  "howToPlay": "Desktop WASD arrows move mouse look hold Left Click to dig Space jump B build mode R rotate X remove T research U shop J album Tab frees the mouse Mobile left thumb moves drag the right side to look DIG and JUMP buttons hammer button fo",
+  "controls": [
+   "WASD",
+   "Arrow Keys",
+   "Space",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/h5775frghqj0eznzryr6zzhh7khems8p/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/h5775frghqj0eznzryr6zzhh7khems8p/",
+  "aspect": 1.778,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "slope-goal-3d",
+  "title": "Slope Goal 3D",
+  "category": "Sports",
+  "tags": [
+   "1 player",
+   "3d",
+   "ball",
+   "football",
+   "running",
+   "soccer"
+  ],
+  "description": "Slope Goal 3D is a fast-paced 3D arcade football runner. Roll your soccer ball down endless downhill stadium tracks, steer through goal gates to build combos, dodge defenders, goalkeepers, and spinning blades, and ride 360-degree pipe tunnels. Collect Goals to unlock 25+ unique balls, upgrade 2X Goal and Shield power-ups, and unlock 6…",
+  "howToPlay": "Desktop A D or Left Right Arrow keys or drag with mouse to steer Mobile Touch and drag left right or use on-screen buttons",
+  "controls": [
+   "Arrow Keys",
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/tjvujf35zdpw9js15rwa2tln2gv0dp6y/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/tjvujf35zdpw9js15rwa2tln2gv0dp6y/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "autumn-cottage-connect",
+  "title": "Autumn Cottage Connect",
+  "category": "Board & Card",
+  "tags": [
+   "1 player",
+   "2026 games",
+   "2d",
+   "adult",
+   "best games",
+   "brain",
+   "casual",
+   "classic"
+  ],
+  "description": "Autumn Cottage Connect is a cozy tile-connecting puzzle game filled with the warmth and charm of autumn. Match colorful seasonal items, clear the board, and race against the clock while enjoying a peaceful cottage atmosphere surrounded by falling leaves, homemade treats, harvest fruits, and cozy decorations. Use helpful boosters when you…",
+  "howToPlay": "Connect two identical tiles with a clear path to remove them from the board Keep matching pairs until all tiles are cleared Work quickly mdash the timer is always running Use Hint Shuffle and Freeze Time boosters when you need a little help",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/fdwuxvpo90e4jjqll24ryczdzfow8kzk/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/fdwuxvpo90e4jjqll24ryczdzfow8kzk/",
+  "aspect": 1.333,
+  "width": 800,
+  "height": 600,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
+  "slug": "sands-of-anubis",
+  "title": "Sands of Anubis",
+  "category": "Board & Card",
+  "tags": [
+   "brain",
+   "casual",
+   "logic",
+   "mahjong",
+   "match 3",
+   "matching",
+   "puzzle",
+   "tomb"
+  ],
+  "description": "Sands of Anubis is an Egyptian tile matching puzzle. Tap a tile to move it into your tray. Collect three matching tiles to clear them. Only tiles that are not covered by another tile can be picked, so plan your moves. If the tray fills up with 7 tiles, the level starts over. Play almost 5000 levels among the pyramids. Stuck? Use…",
+  "howToPlay": "Click or tap a tile to move it into the tray",
+  "controls": [
+   "Mouse",
+   "Touch"
+  ],
+  "thumb": "https://img.gamemonetize.com/p2my1v1gytx425ym0gd1rqh66x2cpe85/512x384.jpg",
+  "embedUrl": "https://html5.gamemonetize.co/p2my1v1gytx425ym0gd1rqh66x2cpe85/",
+  "aspect": 0.562,
+  "width": 540,
+  "height": 960,
+  "orientation": "portrait",
+  "isNew": true,
+  "trending": true,
+  "featured": true
+ },
+ {
   "slug": "blockcraft-racing-championship",
   "title": "Blockcraft Racing Championship",
   "category": "Racing",
@@ -6503,7 +7354,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -6530,7 +7381,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -6561,7 +7412,7 @@
   "width": 960,
   "height": 540,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -6707,7 +7558,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -7217,7 +8068,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": true,
   "featured": true
  },
@@ -7523,7 +8374,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -7554,7 +8405,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -7697,7 +8548,7 @@
   "width": 1920,
   "height": 1080,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -7723,7 +8574,7 @@
   "width": 900,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8237,7 +9088,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8296,7 +9147,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8327,7 +9178,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8358,7 +9209,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8389,7 +9240,7 @@
   "width": 1280,
   "height": 720,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8533,7 +9384,7 @@
   "width": 800,
   "height": 600,
   "orientation": "landscape",
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false
  },
@@ -8669,7 +9520,7 @@
   "thumb": "https://img.gamemonetize.com/r8ve10ze5mfqf3b1fjmurucpaxca8tjx/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/r8ve10ze5mfqf3b1fjmurucpaxca8tjx/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8696,7 +9547,7 @@
   "thumb": "https://img.gamemonetize.com/hskllc2nglqj5xofl28tepztd6xt5jt9/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/hskllc2nglqj5xofl28tepztd6xt5jt9/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8722,7 +9573,7 @@
   "thumb": "https://img.gamemonetize.com/im55bt02jescjpyxk82fvueu09bzh2aj/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/im55bt02jescjpyxk82fvueu09bzh2aj/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8744,7 +9595,7 @@
   "thumb": "https://img.gamemonetize.com/d60jkt00m2t52dhxh1j6675o8qw5x8xe/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/d60jkt00m2t52dhxh1j6675o8qw5x8xe/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8770,7 +9621,7 @@
   "thumb": "https://img.gamemonetize.com/7wt5hd0wmsiw2f7uz7pr6h9sgi6jyxqx/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/7wt5hd0wmsiw2f7uz7pr6h9sgi6jyxqx/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8800,7 +9651,7 @@
   "thumb": "https://img.gamemonetize.com/mhp35jy4xz6nx1fg8cdl4lpkyzlslgyp/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/mhp35jy4xz6nx1fg8cdl4lpkyzlslgyp/",
   "aspect": 1.6,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8827,7 +9678,7 @@
   "thumb": "https://img.gamemonetize.com/ey6bvggkn69a83t3tsz1yo5775eol7u4/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/ey6bvggkn69a83t3tsz1yo5775eol7u4/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8855,7 +9706,7 @@
   "thumb": "https://img.gamemonetize.com/vjazso3yhuz1yqpviemgmd4wivnjn0xd/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/vjazso3yhuz1yqpviemgmd4wivnjn0xd/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8885,7 +9736,7 @@
   "thumb": "https://img.gamemonetize.com/ah1lt9o7jpaflvz3im5m5pc64g6t3o09/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/ah1lt9o7jpaflvz3im5m5pc64g6t3o09/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8911,7 +9762,7 @@
   "thumb": "https://img.gamemonetize.com/2jf9p5xxpnguwaxr62f3cs7gfbws731v/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/2jf9p5xxpnguwaxr62f3cs7gfbws731v/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8937,7 +9788,7 @@
   "thumb": "https://img.gamemonetize.com/zv5k1upewo6luydyzylabbsr9oweqx2g/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/zv5k1upewo6luydyzylabbsr9oweqx2g/",
   "aspect": 0.6,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "portrait"
@@ -8964,7 +9815,7 @@
   "thumb": "https://img.gamemonetize.com/eo5dpn3jyn42e3yuj00wjwoiws9jlsms/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/eo5dpn3jyn42e3yuj00wjwoiws9jlsms/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -8993,7 +9844,7 @@
   "thumb": "https://img.gamemonetize.com/njagdl43bt1w94fglx7kwt1n0c8copvd/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/njagdl43bt1w94fglx7kwt1n0c8copvd/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -9021,7 +9872,7 @@
   "thumb": "https://img.gamemonetize.com/l21uddmi4x5so2w337wltebdhxljusid/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/l21uddmi4x5so2w337wltebdhxljusid/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -9043,7 +9894,7 @@
   "thumb": "https://img.gamemonetize.com/wzzucr1z3ecpu0wbhicjgf8w96jeibbl/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/wzzucr1z3ecpu0wbhicjgf8w96jeibbl/",
   "aspect": 1.333,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"
@@ -9073,7 +9924,7 @@
   "thumb": "https://img.gamemonetize.com/sg890lkxnhvim6flxcsslw8wlgx8f01p/512x384.jpg",
   "embedUrl": "https://html5.gamemonetize.co/sg890lkxnhvim6flxcsslw8wlgx8f01p/",
   "aspect": 1.778,
-  "isNew": true,
+  "isNew": false,
   "trending": false,
   "featured": false,
   "orientation": "landscape"

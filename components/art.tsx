@@ -182,13 +182,13 @@ function Scene({ game }: { game: Game }) {
     <rect x="48" y="254" width="304" height="16" rx="8" fill="#334155"/>
   </>);
   else if (game.category === "Board & Card") body = (<>
-    <g transform="rotate(-12 150 160)"><rect x="88" y="70" width="124" height="178" rx="18" fill="#F8FAFC"/><circle cx="150" cy="142" r="38" fill="#EF4444"/><text x="150" y="156" textAnchor="middle" fontSize="42" fontWeight="900" fill="white">7</text></g>
+    <g transform="rotate(-12 150 160)"><rect x="88" y="70" width="124" height="178" rx="18" fill="#F8FAFC"/><circle cx="150" cy="142" r="38" fill="#EF4444"/><path d="M150 116 l12 26 28 3-21 19 6 28-25-15-25 15 6-28-21-19 28-3Z" fill="white"/></g>
     <g transform="rotate(11 262 160)"><rect x="200" y="70" width="124" height="178" rx="18" fill="#111827" stroke="#FDE68A" strokeWidth="5"/><path d="M262 104 l18 42 44 4-34 28 12 44-40-26-40 26 12-44-34-28 44-4Z" fill="#FDE68A"/></g>
   </>);
   else if (game.category === "Tycoon & Idle") body = (<>
     <circle cx="184" cy="154" r="82" fill="#B45309"/><circle cx="184" cy="154" r="70" fill="#D97706"/>
     {[[150,112],[214,104],[238,166],[176,198],[126,170]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="13" fill="#451A03"/>)}
-    {[0,1,2].map(i=><g key={i}><circle cx={292+i*18} cy={226-i*28} r="27" fill="#F59E0B" stroke="#FDE68A" strokeWidth="6"/><text x={292+i*18} y={235-i*28} textAnchor="middle" fontSize="26" fontWeight="900" fill="#78350F">$</text></g>)}
+    {[0,1,2].map(i=><g key={i}><circle cx={292+i*18} cy={226-i*28} r="27" fill="#F59E0B" stroke="#FDE68A" strokeWidth="6"/><circle cx={292+i*18} cy={226-i*28} r="14" fill="none" stroke="#78350F" strokeWidth="4" opacity=".55"/></g>)}
     <path d="M74 252 Q150 214 238 244" stroke="#FDE68A" strokeWidth="8" fill="none" opacity=".7"/>
   </>);
   else if (s === "dress-up-studio") body = (<>
@@ -239,7 +239,7 @@ export function Preview({ game, thumb, square, eager }: { game: Game; thumb?: bo
       {game.thumb && imgOk && (
         // Official GameMonetize cover art; on error the SVG art below shows.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={game.thumb} alt={`Play ${game.title} online free`} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
+        <img src={game.thumb} alt={`Play ${game.title} online free`} width={512} height={384} decoding="async" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} onError={() => setImgOk(false)}
           className="absolute inset-0 z-[1] h-full w-full object-cover" />
       )}
       <svg className="h-full w-full" viewBox={square ? "50 0 300 300" : "0 0 400 300"} preserveAspectRatio="xMidYMid slice">
@@ -265,6 +265,7 @@ export function Preview({ game, thumb, square, eager }: { game: Game; thumb?: bo
 
 export function badgeFor(game: Game) {
   if (game.isNew) return { label: "NEW", icon: <Sparkles size={11} />, cls: "bg-cyan-400 text-[#04202B]" };
+  if (game.trending) return { label: "TRENDING", icon: <Sparkles size={11} />, cls: "bg-rose-500 text-white" };
   return null;
 }
 
@@ -307,7 +308,7 @@ export function GameCard({ game, span, clean, eager }: { game: Game; span?: stri
           {game.isNew && (
             <span className="absolute left-0 top-2 z-10 rounded-r-full bg-rose-500 py-0.5 pl-1.5 pr-2 text-[9px] font-black uppercase tracking-wide text-white shadow">New</span>
           )}
-          <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>
+          <span className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-16px)] translate-y-1 truncate rounded-full bg-[linear-gradient(to_top,rgba(0,0,0,0.88),rgba(0,0,0,0.55))] px-2.5 py-1 text-left text-[11px] font-extrabold capitalize text-white opacity-0 shadow transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-active:translate-y-0 group-active:opacity-100 sm:text-xs">{game.title}</span>
         </Link>
       </div>
     );

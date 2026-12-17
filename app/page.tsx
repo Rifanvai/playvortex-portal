@@ -65,6 +65,7 @@ export default function HomePage() {
   const [favorites, setFavorites] = useState<Game[]>([]);
   const [favDrawer, setFavDrawer] = useState(false);
   const [picking, setPicking] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -95,6 +96,15 @@ export default function HomePage() {
   }, [query]);
 
 
+  /* Home grid order unchanged (touch games first); only the first 24
+     render initially for speed, the rest expand in place on tap. */
+  const homeGames = useMemo(() => [...games].sort((a, b) => {
+    const score = (g: Game) => g.desktopOnly ? 2
+      : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
+    return score(a) - score(b);
+  }), []);
+  const visibleHomeGames = showAll ? homeGames : homeGames.slice(0, 24);
+
   const surprise = () => {
     if (picking) return;
     setPicking(true);
@@ -110,6 +120,7 @@ export default function HomePage() {
      Mobile (3 cols) placement is explicit so C stacks on the left;
      larger screens flow dense with the same spans. */
   const spanFor = (i: number) => {
+    if (!showAll && i >= 22) return i === 22 ? "col-span-2 h-full w-full" : "h-full w-full";
     const pos = i % 11;
     /* Full literal class names so Tailwind generates them. */
     const cell: Record<number, string> = {
@@ -223,18 +234,22 @@ export default function HomePage() {
       <main>
         <div className="mx-auto px-3 sm:px-5 lg:px-6">
           {/* One continuous Poki-style bento grid — all games, no row breaks */}
-          <div className="bento-grid mt-3.5">
-            {[...games]
-              /* Touch-friendly games first; keyboard/desktop-only last. */
-              .sort((a, b) => {
-                /* Touch-friendly games first, keyboard games last. */
-                const score = (g: Game) => g.desktopOnly ? 2
-                  : g.controls.some((c) => /touch|swipe|mouse|on-screen/i.test(c)) ? 0 : 1;
-                return score(a) - score(b);
-              })
-              .map((g, i) => (
-                <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 11} />
-              ))}
+          <div id="home-grid" className="bento-grid mt-3.5 scroll-mt-24">
+            {visibleHomeGames.map((g, i) => (
+              <GameCard key={g.slug} game={g} span={spanFor(i)} clean eager={i < 11} />
+            ))}
+          </div>
+          <div className="mt-5 text-center">
+            <button type="button" aria-expanded={showAll} aria-controls="home-grid"
+              onClick={() => {
+                const next = !showAll;
+                setShowAll(next);
+                if (!next) document.getElementById("home-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-base font-extrabold text-navy shadow-pill transition hover:scale-[1.03] active:scale-95">
+              <LayoutGrid size={18} aria-hidden />
+              {showAll ? "Show Less" : `Show All ${games.length} Games`}
+            </button>
           </div>
 
           {/* Category rows — transparent header, horizontal scroll of 112px cards */}

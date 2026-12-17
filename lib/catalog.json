@@ -721,7 +721,7 @@
  },
  {
   "slug": "mahjong-master-tile-sort-and-match",
-  "title": "mahjong master tile sort and match",
+  "title": "Mahjong Master Tile Sort And Match",
   "category": "Board & Card",
   "tags": [
    "matching",
@@ -1044,7 +1044,7 @@
  {
   "slug": "petrol-station-manager-simulator",
   "title": "Petrol Station Manager Simulator",
-  "category": "Adventure",
+  "category": "Tycoon & Idle",
   "tags": [
    "3d",
    "business",
@@ -1579,7 +1579,7 @@
  },
  {
   "slug": "city-disaster-simulator",
-  "title": "city disaster simulator",
+  "title": "City Disaster Simulator",
   "category": "Adventure",
   "tags": [
    "simulation"
@@ -1683,7 +1683,7 @@
  {
   "slug": "santa-sleigh-racing",
   "title": "Santa Sleigh Racing",
-  "category": "Sports",
+  "category": "Racing",
   "tags": [
    "christmas",
    "driving",
@@ -2142,7 +2142,7 @@
  {
   "slug": "car-wash-business-simulator",
   "title": "Car Wash Business Simulator",
-  "category": "Adventure",
+  "category": "Tycoon & Idle",
   "tags": [
    "3d",
    "business",
@@ -2662,7 +2662,7 @@
  },
  {
   "slug": "blockcraft-sniper",
-  "title": "blockcraft sniper",
+  "title": "Blockcraft Sniper",
   "category": "Action & Shooting",
   "tags": [
    "sniper"
@@ -3140,7 +3140,7 @@
  {
   "slug": "wreck-kings-car",
   "title": "Wreck Kings Car",
-  "category": "Sports",
+  "category": "Racing",
   "tags": [
    "car",
    "destruction",
@@ -3191,7 +3191,7 @@
  {
   "slug": "trailbalance",
   "title": "TrailBalance",
-  "category": "Sports",
+  "category": "Racing",
   "tags": [
    "3d",
    "bicycle",
@@ -3221,7 +3221,7 @@
  {
   "slug": "velocity-rift-world-tour",
   "title": "VELOCITY RIFT: World Tour",
-  "category": "Sports",
+  "category": "Racing",
   "tags": [
    "car",
    "driving"
